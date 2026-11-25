@@ -125,25 +125,6 @@
   "real_time_owner": "Existing local critical/Break/lifecycle/STOP modules; never per-frame Codex decisions",
   "model_timeout_policy": "pause_new_actions; no game close/restart authorized",
   "evidence_ids": [
-    "capabilities",
-    "sl_acceptance",
-    "bridge_acceptance",
-    "observation_contract",
-    "connection_guide",
-    "local_acceptance",
-    "protocol_result",
-    "codex_readonly_result",
-    "source_baseline",
-    "integration_acceptance",
-    "integration_contract",
-    "integration_result",
-    "task_service_contract",
-    "task_service_demo",
-    "stage06_acceptance",
-    "stage06_result",
-    "t1_session_contract",
-    "t1_session_result",
-    "owner_bootstrap_contract",
-    "owner_bootstrap_result"
+    "capabilities"
   ]
 }

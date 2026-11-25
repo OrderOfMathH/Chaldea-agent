@@ -2,7 +2,7 @@
 
 Chaldea-agent 把 FGO 剧本、画面与操作回执接在一起，让 Codex 能通过 FGO Automata 观察游戏、决定下一步、验证动作效果，并在失败时从原操作对账。FGO Automata 是本工程中的独立程序。审查和基础测试可以只用 Windows、Python 和合成数据完成。
 
-**本版是第一阶段开发交接版，标签为 `codex-handoff-v1.0`。** 在骑阶戴冠战已有真实八技能、双宝具、绿卡与单场结算记录，下载中断期间玩家手动介入。有珠实例已分段实测助战和编队。最近一次在零点击的单帧窗口里确认御主礼装 210、Lv.10 已装备。从实际采集到完整结果提交为 1000 ms，结果凭据公布为 1015 ms。该场次的返回编队、入场、完整 T1、SL 与 T2 仍待实测。[有珠与骑阶实测摘要](docs/evidence/field-observations.json) · [隔离验收正反例](docs/evidence/sqlite-offline-acceptance.json) · [详细状态](CURRENT_STATUS.md)
+**本版是第一阶段开发交接版，标签为 `codex-handoff-v1.0.1`。** 在骑阶戴冠战已有真实八技能、双宝具、绿卡与单场结算记录，下载中断期间玩家手动介入。有珠实例已分段实测助战和编队。最近一次在零点击的单帧窗口里确认御主礼装 210、Lv.10 已装备。从实际采集到完整结果提交为 1000 ms，结果凭据公布为 1015 ms。该场次的返回编队、入场、完整 T1、SL 与 T2 仍待实测。[有珠与骑阶实测摘要](docs/evidence/field-observations.json) · [隔离验收正反例](docs/evidence/sqlite-offline-acceptance.json) · [详细状态](CURRENT_STATUS.md)
 
 ## 从干净副本开始
 
