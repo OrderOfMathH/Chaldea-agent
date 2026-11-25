@@ -1,0 +1,79 @@
+{
+  "Alice S0": {
+    "scene": "support_list",
+    "capture_to_actual_consumption_ms": 1250,
+    "actual_consumption_persisted": true,
+    "owner_released": true
+  },
+  "Alice S1": {
+    "send_age_ms": 1078,
+    "after_frame_start_since_return_ms": 359,
+    "selected_in_team": null,
+    "team_consumption": null,
+    "owner_released": true
+  },
+  "Alice S2 first window": {
+    "actual_inputs": 1,
+    "team_frame_to_committed_consumption_ms": 1485,
+    "selector_frame_to_actual_dispatch_ms": 1078,
+    "after_frame_capture_after_input_return_ms": 454,
+    "return_dispatches": 0,
+    "enter_dispatches": 0,
+    "battle_frame_observed": false,
+    "ap_spend_by_this_task": 0
+  },
+  "Alice S2 detail review": {
+    "status": "live_open_equipment_effect_verified_no_input",
+    "fields": {
+      "master.equipped": true,
+      "master.id": 210,
+      "master.level": 10,
+      "master.return.control": true,
+      "scene": "team_master_equipment_details"
+    },
+    "stage_age_ms": {
+      "capture_started": 0,
+      "native_completed": 125,
+      "published": 406,
+      "consumer_readable": 421,
+      "semantic_checked": 968,
+      "checkpoint_commit_started": 1000,
+      "checkpoint_commit_returned": 1000,
+      "publication_returned": 1015,
+      "disconnected": 1046
+    },
+    "counts": {
+      "connections": 1,
+      "native_frames": 1,
+      "disconnects": 1,
+      "game_inputs": 0,
+      "lifecycle": 0,
+      "resource_delta": {
+        "ap": 0,
+        "close": 0,
+        "command_spells": 0,
+        "entries": 0,
+        "launch": 0,
+        "max_inputs": 0,
+        "quartz": 0,
+        "refills": 0,
+        "retreats": 0,
+        "support_refreshes": 0,
+        "timeout_ms": 30000
+      }
+    },
+    "scope_issue_to_disconnect_ms": 6421,
+    "owner_released": true
+  },
+  "Rider crown, separate quest": {
+    "scope": "Instance 1 rider crown, resumed same game after download failure",
+    "card_order": [
+      "Taigong NP slot 1",
+      "support Lilith NP slot 3",
+      "Odysseus Quick slot 4"
+    ],
+    "scope_stop": "battle_settlement_stop_no_repeat"
+  },
+  "Alice W1T1 completion": null,
+  "Alice T2 no-input, live": null
+}

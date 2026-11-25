@@ -1,0 +1,208 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "automata-adapter-effect-1"
+    },
+    "operation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "action_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "request_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "owner": {
+      "type": "object",
+      "properties": {
+        "owner_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "device_session_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "lease_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "lease_generation": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "host_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "boot_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "domain_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "owner_id",
+        "device_session_id",
+        "lease_id",
+        "lease_generation",
+        "host_id",
+        "boot_id",
+        "domain_id"
+      ],
+      "additionalProperties": false
+    },
+    "post_binding": {
+      "type": "object",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "plan_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "quest_attempt_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "wave": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "turn": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "phase": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "state_version": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "identity_generation": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "card_generation": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "session_id",
+        "plan_sha256",
+        "quest_attempt_id",
+        "wave",
+        "turn",
+        "phase",
+        "state_version",
+        "identity_generation",
+        "card_generation"
+      ],
+      "additionalProperties": false
+    },
+    "post_frame": {
+      "type": "object",
+      "properties": {
+        "frame_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "frame_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "captured_ms": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "frame_id",
+        "frame_sha256",
+        "captured_ms"
+      ],
+      "additionalProperties": false
+    },
+    "post_observation_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "field_evidence_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      }
+    },
+    "outcome": {
+      "enum": [
+        "observed",
+        "unknown",
+        "conflict"
+      ]
+    },
+    "source": {
+      "const": "observed_frame"
+    },
+    "local_verifier_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "checkpoint_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "required": [
+    "schema_version",
+    "operation_id",
+    "action_id",
+    "request_sha256",
+    "owner",
+    "post_binding",
+    "post_frame",
+    "post_observation_sha256",
+    "field_evidence_ids",
+    "outcome",
+    "source",
+    "local_verifier_id",
+    "checkpoint_sha256"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

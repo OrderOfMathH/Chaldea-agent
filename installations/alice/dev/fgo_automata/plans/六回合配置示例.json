@@ -1,0 +1,120 @@
+{
+  "schema_version": "automata-plan-1",
+  "plan_id": "e73ce4eb45f3474fbb1a339ec1756ed9",
+  "revision": 1,
+  "executable": false,
+  "title": "六回合配置示例（待填写，非可执行攻略）",
+  "party": [
+    {
+      "party_member_id": "member1",
+      "display_name": "",
+      "initial_slot": 1
+    },
+    {
+      "party_member_id": "member2",
+      "display_name": "",
+      "initial_slot": 2
+    },
+    {
+      "party_member_id": "member3",
+      "display_name": "",
+      "initial_slot": 3
+    },
+    {
+      "party_member_id": "member4",
+      "display_name": "",
+      "initial_slot": 4
+    },
+    {
+      "party_member_id": "member5",
+      "display_name": "",
+      "initial_slot": 5
+    },
+    {
+      "party_member_id": "member6",
+      "display_name": "",
+      "initial_slot": 6
+    }
+  ],
+  "turns": [
+    {
+      "turn_id": "7a3ec84deada4134803bb4f262986eab",
+      "turn": 1,
+      "wave": 1,
+      "regular_actions": [],
+      "groups": [],
+      "sl_actions": [],
+      "result_requirements": {
+        "require_break": null,
+        "break_target": null
+      }
+    },
+    {
+      "turn_id": "95bed194cde349609c6fb242564be174",
+      "turn": 2,
+      "wave": 1,
+      "regular_actions": [],
+      "groups": [],
+      "sl_actions": [],
+      "result_requirements": {
+        "require_break": null,
+        "break_target": null
+      }
+    },
+    {
+      "turn_id": "45abc70841934860bb35e81589c246b9",
+      "turn": 3,
+      "wave": 1,
+      "regular_actions": [],
+      "groups": [],
+      "sl_actions": [],
+      "result_requirements": {
+        "require_break": null,
+        "break_target": null
+      }
+    },
+    {
+      "turn_id": "c72d53607ba24678959b3da0a27b1a00",
+      "turn": 4,
+      "wave": 1,
+      "regular_actions": [],
+      "groups": [],
+      "sl_actions": [],
+      "result_requirements": {
+        "require_break": null,
+        "break_target": null
+      }
+    },
+    {
+      "turn_id": "51c11dd52012471ebb4ad6b221435651",
+      "turn": 5,
+      "wave": 1,
+      "regular_actions": [],
+      "groups": [],
+      "sl_actions": [],
+      "result_requirements": {
+        "require_break": null,
+        "break_target": null
+      }
+    },
+    {
+      "turn_id": "cfc7f02b757c45308cf37d95801f0a4f",
+      "turn": 6,
+      "wave": 1,
+      "regular_actions": [],
+      "groups": [],
+      "sl_actions": [],
+      "result_requirements": {
+        "require_break": null,
+        "break_target": null
+      }
+    }
+  ],
+  "inactive_turns": [],
+  "recovery": {
+    "missing_cards": "retreat_and_restart_quest",
+    "unknown_observation": "pause_for_review",
+    "failed_attempt": "retry_groups_then_next_sl_skill",
+    "exhausted": "retreat_and_restart_quest"
+  }
+}

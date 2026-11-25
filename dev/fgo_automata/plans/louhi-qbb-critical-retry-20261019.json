@@ -1,0 +1,219 @@
+{
+  "schema_version": "automata-plan-1",
+  "plan_id": "48aedeb68ea64577ac29e38e9baf2e86",
+  "revision": 1,
+  "executable": false,
+  "title": "Louhi QBB all critical; retry once with skill2",
+  "party": [
+    {
+      "party_member_id": "member1",
+      "display_name": "ロウヒ",
+      "initial_slot": 1,
+      "is_support": true,
+      "data_ref": {
+        "provider": "atlasacademy",
+        "region": "JP",
+        "svt_id": 705000,
+        "collection_no": 429,
+        "display_ascension": "4",
+        "combat_ascension": null,
+        "skill_ids": [
+          2440450,
+          2441550,
+          2442450
+        ],
+        "skill_selection_status": "candidates_only_unconfirmed",
+        "np_ids": [
+          705001
+        ],
+        "revision_sha256": "9a6a4f91298403f8d7837e06ce2ba6fedfca516f088ce044b2f07784a65fca50"
+      },
+      "recognition_ref": null,
+      "skill_config": {
+        "1": {
+          "skill_id": 2440450,
+          "level": 10,
+          "source_sha256": "9a6a4f91298403f8d7837e06ce2ba6fedfca516f088ce044b2f07784a65fca50"
+        },
+        "3": {
+          "skill_id": 2442450,
+          "level": 10,
+          "source_sha256": "9a6a4f91298403f8d7837e06ce2ba6fedfca516f088ce044b2f07784a65fca50"
+        }
+      }
+    },
+    {
+      "party_member_id": "member2",
+      "display_name": "久远寺有珠",
+      "initial_slot": 2,
+      "is_support": false,
+      "data_ref": {
+        "provider": "atlasacademy",
+        "region": "JP",
+        "svt_id": 505500,
+        "collection_no": 415,
+        "display_ascension": "4",
+        "combat_ascension": null,
+        "skill_ids": [
+          2358550,
+          2359350,
+          2344150
+        ],
+        "np_ids": [
+          505501
+        ],
+        "revision_sha256": "1555f2cf6b94976601b8bdcd06bb21ba5b6d64405c57a19d9ce47a4711d25ccb"
+      },
+      "recognition_ref": null,
+      "skill_config": {
+        "1": {
+          "skill_id": 2358550,
+          "level": 10,
+          "source_sha256": "9a6a4f91298403f8d7837e06ce2ba6fedfca516f088ce044b2f07784a65fca50"
+        },
+        "2": {
+          "skill_id": 2359350,
+          "level": 10,
+          "source_sha256": "9a6a4f91298403f8d7837e06ce2ba6fedfca516f088ce044b2f07784a65fca50"
+        },
+        "3": {
+          "skill_id": 2344150,
+          "level": 10,
+          "source_sha256": "9a6a4f91298403f8d7837e06ce2ba6fedfca516f088ce044b2f07784a65fca50"
+        }
+      }
+    },
+    {
+      "party_member_id": "member3",
+      "display_name": "アルトリア・ペンドラゴン",
+      "initial_slot": 3,
+      "is_support": false,
+      "data_ref": {
+        "provider": "atlasacademy",
+        "region": "JP",
+        "svt_id": 302000,
+        "collection_no": 119,
+        "display_ascension": "3",
+        "combat_ascension": null,
+        "skill_ids": [
+          92550,
+          5450,
+          135650,
+          875551,
+          2216451
+        ],
+        "skill_selection_status": "candidates_only_unconfirmed",
+        "np_ids": [
+          302001
+        ],
+        "revision_sha256": "9a6a4f91298403f8d7837e06ce2ba6fedfca516f088ce044b2f07784a65fca50"
+      },
+      "recognition_ref": null
+    }
+  ],
+  "turns": [
+    {
+      "turn_id": "1cd5983678244d77be9e0825659c2164",
+      "turn": 1,
+      "wave": 1,
+      "regular_actions": null,
+      "groups": [],
+      "sl_actions": null,
+      "result_requirements": {
+        "require_break": null,
+        "break_target": null
+      }
+    },
+    {
+      "turn_id": "2a17577deeb54169a870f7f1b2bf2d89",
+      "turn": 2,
+      "wave": 1,
+      "regular_actions": null,
+      "groups": [],
+      "sl_actions": null,
+      "result_requirements": {
+        "require_break": null,
+        "break_target": null
+      }
+    },
+    {
+      "turn_id": "27a14df87e9f49aeb06fe49ce2522db5",
+      "turn": 3,
+      "wave": 3,
+      "regular_actions": [],
+      "groups": [
+        {
+          "group_id": "527398828c8b4390891e8366c188eef8",
+          "owner_ref": "member1",
+          "required_counts": {
+            "Q": 1,
+            "B": 2
+          },
+          "gate_order": "QBB",
+          "attack_sequence": [
+            {
+              "owner_ref": "member1",
+              "card_kind": "normal",
+              "color": "Q",
+              "require_critical": true
+            },
+            {
+              "owner_ref": "member1",
+              "card_kind": "normal",
+              "color": "B",
+              "require_critical": true
+            },
+            {
+              "owner_ref": "member1",
+              "card_kind": "normal",
+              "color": "B",
+              "require_critical": true
+            }
+          ]
+        }
+      ],
+      "sl_actions": [
+        {
+          "action_id": "754fbd5f48e64e2180e5466c9a23ccb2",
+          "kind": "skill",
+          "actor_ref": "member1",
+          "skill": 2,
+          "target_ref": null
+        }
+      ],
+      "result_requirements": {
+        "require_break": false,
+        "break_target": null
+      }
+    }
+  ],
+  "inactive_turns": [],
+  "recovery": {
+    "missing_cards": "pause_for_review",
+    "unknown_observation": "pause_for_review",
+    "failed_attempt": "retry_groups_then_next_sl_skill",
+    "exhausted": "pause_for_review"
+  },
+  "review_notes": [
+    "Actual test is game Wave3 Turn3. Prior T1/T2 are unknown placeholders, not reconstructed or authorized for replay.",
+    "Exact order QBB, all owned by Louhi, all actual critical required.",
+    "First confirmed noncritical must close before enemy starts; after same-turn verified restore use Louhi2 once then retry QBB once.",
+    "No attack performed: actual critical detector and early-failure lifecycle coupling not ready."
+  ],
+  "supervised_test": {
+    "game_wave": 3,
+    "game_turn": 3,
+    "screen_slots_observed": [
+      5,
+      1,
+      3
+    ],
+    "max_attack_attempts": 2,
+    "failure_trigger": "first_confirmed_noncritical_required_card",
+    "close_deadline": "before_enemy_action",
+    "authorized_sl_skill": "member1_skill2",
+    "status": "not_started_no_critical_detector",
+    "auto_dispatch_enabled": false,
+    "current_turn_index": 2
+  }
+}

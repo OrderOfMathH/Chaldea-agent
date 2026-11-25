@@ -1,0 +1,43 @@
+{
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "automata-committed-entry-effect-input06-1"
+    },
+    "parent_task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expected_entry_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "expected_effect_receipt_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "operator": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authorization_ref": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "schema",
+    "parent_task_id",
+    "request_id",
+    "expected_entry_sha256",
+    "expected_effect_receipt_sha256",
+    "operator",
+    "authorization_ref"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

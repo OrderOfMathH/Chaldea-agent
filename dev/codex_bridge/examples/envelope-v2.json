@@ -1,0 +1,280 @@
+{
+  "schema_version": "automata-observation-envelope-2",
+  "producer": {
+    "module": "03",
+    "producer_id": "SYNTHETIC-03",
+    "adapter_sha256": "4444444444444444444444444444444444444444444444444444444444444444"
+  },
+  "binding": {
+    "session_id": "SYNTHETIC-session",
+    "plan_sha256": "dfa40aa2a15ee37f30a6edfb5b1935e0cdb96b8455026f2407abbfb217082875",
+    "quest_attempt_id": "SYNTHETIC-attempt",
+    "wave": 1,
+    "turn": 1,
+    "phase": "awaiting_observation",
+    "state_version": 1,
+    "identity_generation": 0,
+    "card_generation": 0
+  },
+  "clock": {
+    "host_id": "1111111111111111111111111111111111111111111111111111111111111111",
+    "boot_id": "2222222222222222222222222222222222222222222222222222222222222222",
+    "domain_id": "3333333333333333333333333333333333333333333333333333333333333333",
+    "source": "windows.GetTickCount64",
+    "unit": "ms",
+    "captured_ms": 1000,
+    "published_ms": 1020,
+    "unix_ms": 1792800000000
+  },
+  "lifecycle": {
+    "collector_id": "SYNTHETIC-existing-collector",
+    "capture_session_id": "SYNTHETIC-capture-1",
+    "generation": 1,
+    "device_session_id": "SYNTHETIC-device-session",
+    "status": "running",
+    "started_ms": 900,
+    "heartbeat_ms": 1025,
+    "ended_ms": null
+  },
+  "frame": {
+    "frame_id": "SYNTHETIC-frame-1",
+    "sequence": 1,
+    "sha256": "3a62be1885dac7a7a09473298dafa78d41c545569f2395881dfab55faa131547",
+    "relative_path": "synthetic-frame.bin",
+    "width": 1280,
+    "height": 720,
+    "evidence_kind": "synthetic_test_double"
+  },
+  "fields": {
+    "scene": {
+      "status": "candidate",
+      "value": "battle_attack_marker",
+      "verified_by": null,
+      "evidence": [
+        {
+          "evidence_id": "SYNTHETIC-scene",
+          "frame_id": "SYNTHETIC-frame-1",
+          "frame_sha256": "3a62be1885dac7a7a09473298dafa78d41c545569f2395881dfab55faa131547",
+          "producer_id": "SYNTHETIC-03",
+          "method": "synthetic_fixture",
+          "model_sha256": null,
+          "confidence": null
+        }
+      ]
+    },
+    "battle_context": {
+      "status": "candidate",
+      "value": {
+        "wave": 1,
+        "turn": 1
+      },
+      "verified_by": null,
+      "evidence": [
+        {
+          "evidence_id": "SYNTHETIC-battle_context",
+          "frame_id": "SYNTHETIC-frame-1",
+          "frame_sha256": "3a62be1885dac7a7a09473298dafa78d41c545569f2395881dfab55faa131547",
+          "producer_id": "SYNTHETIC-03",
+          "method": "synthetic_fixture",
+          "model_sha256": null,
+          "confidence": null
+        }
+      ]
+    },
+    "party_slots": {
+      "status": "candidate",
+      "value": {
+        "member1": 1,
+        "member2": 2,
+        "member3": 3,
+        "member4": 4,
+        "member5": 5,
+        "member6": 6
+      },
+      "verified_by": null,
+      "evidence": [
+        {
+          "evidence_id": "SYNTHETIC-party_slots",
+          "frame_id": "SYNTHETIC-frame-1",
+          "frame_sha256": "3a62be1885dac7a7a09473298dafa78d41c545569f2395881dfab55faa131547",
+          "producer_id": "SYNTHETIC-03",
+          "method": "synthetic_fixture",
+          "model_sha256": null,
+          "confidence": null
+        }
+      ]
+    },
+    "cards": {
+      "status": "candidate",
+      "value": [
+        {
+          "slot": 1,
+          "owner": "member2",
+          "color": "Q",
+          "selectable": true,
+          "entity_id": null
+        },
+        {
+          "slot": 2,
+          "owner": "member2",
+          "color": "A",
+          "selectable": true,
+          "entity_id": null
+        },
+        {
+          "slot": 3,
+          "owner": "member2",
+          "color": "A",
+          "selectable": true,
+          "entity_id": null
+        },
+        {
+          "slot": 4,
+          "owner": "member2",
+          "color": "B",
+          "selectable": true,
+          "entity_id": null
+        },
+        {
+          "slot": 5,
+          "owner": "member2",
+          "color": "A",
+          "selectable": true,
+          "entity_id": null
+        }
+      ],
+      "verified_by": null,
+      "evidence": [
+        {
+          "evidence_id": "SYNTHETIC-cards",
+          "frame_id": "SYNTHETIC-frame-1",
+          "frame_sha256": "3a62be1885dac7a7a09473298dafa78d41c545569f2395881dfab55faa131547",
+          "producer_id": "SYNTHETIC-03",
+          "method": "synthetic_fixture",
+          "model_sha256": null,
+          "confidence": null
+        }
+      ]
+    },
+    "skills": {
+      "status": "candidate",
+      "value": {
+        "t1-skill-1": {
+          "available": true,
+          "cooldown": 0,
+          "target_semantics_confirmed": true
+        }
+      },
+      "verified_by": null,
+      "evidence": [
+        {
+          "evidence_id": "SYNTHETIC-skills",
+          "frame_id": "SYNTHETIC-frame-1",
+          "frame_sha256": "3a62be1885dac7a7a09473298dafa78d41c545569f2395881dfab55faa131547",
+          "producer_id": "SYNTHETIC-03",
+          "method": "synthetic_fixture",
+          "model_sha256": null,
+          "confidence": null
+        }
+      ]
+    },
+    "hp": {
+      "status": "unknown",
+      "value": null,
+      "evidence": [],
+      "verified_by": null
+    },
+    "np": {
+      "status": "unknown",
+      "value": null,
+      "evidence": [],
+      "verified_by": null
+    },
+    "enemy": {
+      "status": "unknown",
+      "value": null,
+      "evidence": [],
+      "verified_by": null
+    },
+    "attack_result": {
+      "status": "unknown",
+      "value": null,
+      "evidence": [],
+      "verified_by": null
+    },
+    "mystic_code": {
+      "status": "candidate",
+      "value": {
+        "id": 210,
+        "level": 10,
+        "order_change_ready": true
+      },
+      "verified_by": null,
+      "evidence": [
+        {
+          "evidence_id": "SYNTHETIC-mystic_code",
+          "frame_id": "SYNTHETIC-frame-1",
+          "frame_sha256": "3a62be1885dac7a7a09473298dafa78d41c545569f2395881dfab55faa131547",
+          "producer_id": "SYNTHETIC-03",
+          "method": "synthetic_fixture",
+          "model_sha256": null,
+          "confidence": null
+        }
+      ]
+    },
+    "support_list": {
+      "status": "unknown",
+      "value": null,
+      "evidence": [],
+      "verified_by": null
+    },
+    "controls": {
+      "status": "unknown",
+      "value": null,
+      "evidence": [],
+      "verified_by": null
+    },
+    "input_profile": {
+      "status": "unknown",
+      "value": null,
+      "evidence": [],
+      "verified_by": null
+    },
+    "selected_entities": {
+      "status": "unknown",
+      "value": null,
+      "evidence": [],
+      "verified_by": null
+    },
+    "selected_members": {
+      "status": "unknown",
+      "value": null,
+      "evidence": [],
+      "verified_by": null
+    },
+    "previous_step_effect": {
+      "status": "unknown",
+      "value": null,
+      "evidence": [],
+      "verified_by": null
+    },
+    "target_effects": {
+      "status": "unknown",
+      "value": null,
+      "evidence": [],
+      "verified_by": null
+    },
+    "effects": {
+      "status": "unknown",
+      "value": null,
+      "evidence": [],
+      "verified_by": null
+    },
+    "support_tracks": {
+      "status": "unknown",
+      "value": null,
+      "evidence": [],
+      "verified_by": null
+    }
+  }
+}

@@ -1,0 +1,494 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:chaldea:automata-status-rules-2",
+  "title": "Opt-in retirement/formation predicates in automata-plan-1; v1 not migrated",
+  "type": [
+    "object",
+    "null"
+  ],
+  "required": [
+    "schema_version",
+    "rules"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "automata-status-rules-2"
+    },
+    "plan_binding": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "plan_id": {
+          "$ref": "#/$defs/text"
+        },
+        "revision": {
+          "$ref": "#/$defs/count"
+        },
+        "semantic_sha256": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "rules": {
+      "type": "array",
+      "maxItems": 256,
+      "items": {
+        "$ref": "#/$defs/rule"
+      }
+    },
+    "source": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "number": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "refs": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "selector": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "definition",
+            "type",
+            "candidate",
+            null
+          ]
+        },
+        "provider": {
+          "$ref": "#/$defs/text"
+        },
+        "region": {
+          "$ref": "#/$defs/text"
+        },
+        "catalog_revision": {
+          "$ref": "#/$defs/text"
+        },
+        "definition_id": {
+          "$ref": "#/$defs/count"
+        },
+        "state_type": {
+          "$ref": "#/$defs/text"
+        },
+        "candidates": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object"
+          }
+        },
+        "instance_ref": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "condition": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "condition_id": {
+          "$ref": "#/$defs/text"
+        },
+        "op": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "children": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "maxItems": 64,
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        },
+        "state": {
+          "$ref": "#/$defs/selector"
+        },
+        "effect_ref": {
+          "$ref": "#/$defs/text"
+        },
+        "metric": {
+          "enum": [
+            "stacks",
+            "value",
+            null
+          ]
+        },
+        "compare": {
+          "enum": [
+            "eq",
+            "ne",
+            "lt",
+            "lte",
+            "gt",
+            "gte",
+            null
+          ]
+        },
+        "value": {
+          "$ref": "#/$defs/number"
+        },
+        "member_ref": {
+          "$ref": "#/$defs/text"
+        },
+        "slot": {
+          "$ref": "#/$defs/count"
+        },
+        "slot_policy": {
+          "enum": [
+            "any",
+            "exact",
+            "pending",
+            null
+          ]
+        },
+        "entry_kind": {
+          "enum": [
+            "reserve_replacement",
+            "any_confirmed",
+            null
+          ]
+        },
+        "lineup_mode": {
+          "enum": [
+            "exact",
+            "contains",
+            null
+          ]
+        },
+        "expected_members": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "member_ref": {
+                "$ref": "#/$defs/text"
+              },
+              "slot": {
+                "$ref": "#/$defs/count"
+              }
+            }
+          }
+        },
+        "cause": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "mode": {
+              "enum": [
+                "any_confirmed",
+                "specified_event",
+                null
+              ]
+            },
+            "kind": {
+              "$ref": "#/$defs/text"
+            },
+            "enemy_ref": {
+              "$ref": "#/$defs/text"
+            },
+            "action_ref": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        }
+      }
+    },
+    "checkpoint": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "checkpoint_id": {
+          "$ref": "#/$defs/text"
+        },
+        "turn_id": {
+          "$ref": "#/$defs/text"
+        },
+        "wave": {
+          "$ref": "#/$defs/count"
+        },
+        "battle_turn": {
+          "$ref": "#/$defs/count"
+        },
+        "phase": {
+          "$ref": "#/$defs/text"
+        },
+        "event": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "kind": {
+              "$ref": "#/$defs/text"
+            },
+            "action_ref": {
+              "$ref": "#/$defs/text"
+            },
+            "operation_id": {
+              "$ref": "#/$defs/text"
+            },
+            "skill_ref": {
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "attack_id": {
+              "$ref": "#/$defs/text"
+            },
+            "break_id": {
+              "$ref": "#/$defs/text"
+            },
+            "enemy_action_id": {
+              "$ref": "#/$defs/text"
+            },
+            "actor_enemy_ref": {
+              "$ref": "#/$defs/text"
+            },
+            "victim_ref": {
+              "$ref": "#/$defs/text"
+            },
+            "enemy_action_ref": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        }
+      }
+    },
+    "requirements": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "baseline_checkpoint_id": {
+          "$ref": "#/$defs/text"
+        },
+        "max_age_ms": {
+          "$ref": "#/$defs/count"
+        },
+        "baseline_max_age_ms": {
+          "$ref": "#/$defs/count"
+        },
+        "min_frames": {
+          "$ref": "#/$defs/count"
+        },
+        "coverage": {
+          "enum": [
+            "complete",
+            "partial",
+            null
+          ]
+        },
+        "settled_required": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "decision_deadline_ms": {
+          "$ref": "#/$defs/count"
+        }
+      }
+    },
+    "recovery": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "domain": {
+          "$ref": "#/$defs/text"
+        },
+        "checkpoint_ref": {
+          "$ref": "#/$defs/text"
+        },
+        "window_status": {
+          "enum": [
+            "pending",
+            "verified",
+            "unavailable",
+            null
+          ]
+        },
+        "window_evidence_ref": {
+          "$ref": "#/$defs/text"
+        },
+        "max_elapsed_ms": {
+          "$ref": "#/$defs/count"
+        },
+        "already_effective_action_refs": {
+          "$ref": "#/$defs/refs"
+        },
+        "retained_state_refs": {
+          "$ref": "#/$defs/refs"
+        },
+        "replay_action_refs": {
+          "$ref": "#/$defs/refs"
+        },
+        "perturbation": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "kind": {
+              "$ref": "#/$defs/text"
+            },
+            "action_refs": {
+              "$ref": "#/$defs/refs"
+            },
+            "group_refs": {
+              "$ref": "#/$defs/refs"
+            }
+          }
+        },
+        "budget": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "mode": {
+              "enum": [
+                "limited",
+                "unlimited",
+                "pending",
+                null
+              ]
+            },
+            "limit": {
+              "$ref": "#/$defs/count"
+            },
+            "same_result_limit": {
+              "$ref": "#/$defs/count"
+            }
+          }
+        },
+        "repeat_changes_result": {
+          "enum": [
+            "unknown",
+            "observed",
+            null
+          ]
+        }
+      }
+    },
+    "rule": {
+      "type": "object",
+      "properties": {
+        "rule_id": {
+          "$ref": "#/$defs/text"
+        },
+        "enabled": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "intent": {
+          "$ref": "#/$defs/text"
+        },
+        "checkpoint": {
+          "$ref": "#/$defs/checkpoint"
+        },
+        "target": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "side": {
+              "enum": [
+                "ally",
+                "enemy",
+                null
+              ]
+            },
+            "role_ref": {
+              "$ref": "#/$defs/text"
+            },
+            "entity_ref": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        },
+        "condition": {
+          "$ref": "#/$defs/condition"
+        },
+        "requirements": {
+          "$ref": "#/$defs/requirements"
+        },
+        "recovery": {
+          "$ref": "#/$defs/recovery"
+        },
+        "branches": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "pass": {
+              "$ref": "#/$defs/text"
+            },
+            "fail": {
+              "$ref": "#/$defs/text"
+            },
+            "unknown": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        }
+      }
+    }
+  }
+}

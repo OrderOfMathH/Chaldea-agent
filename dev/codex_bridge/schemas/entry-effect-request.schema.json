@@ -1,0 +1,51 @@
+{
+  "type": "object",
+  "properties": {
+    "parent_task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "action_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expected_pending_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "operator": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authorization_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "review_kind": {
+      "enum": [
+        "effect",
+        "login_interruption",
+        "notice_transition",
+        "notice_home",
+        "home_scroll",
+        "main_interlude_open",
+        "main_interlude_scroll"
+      ],
+      "default": "effect"
+    }
+  },
+  "required": [
+    "parent_task_id",
+    "request_id",
+    "action_id",
+    "expected_pending_sha256",
+    "operator",
+    "authorization_ref"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

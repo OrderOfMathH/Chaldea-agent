@@ -1,0 +1,9 @@
+# Load with BBC: File -> Run test code file. No device or game action.
+import sys
+from pathlib import Path
+_automata_root = Path.cwd().parent.parent
+if not (_automata_root / 'bbc_launcher_status.py').is_file():
+    raise RuntimeError('Open the isolated BBC from the Automata launcher first')
+sys.path.insert(0, str(_automata_root))
+import bbc_launcher_status
+bbc_launcher_status.install(self, _automata_root)

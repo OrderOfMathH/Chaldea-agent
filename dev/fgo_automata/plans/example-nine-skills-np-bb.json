@@ -1,0 +1,151 @@
+{
+  "schema_version": "automata-plan-1",
+  "plan_id": "f7ecfd08b93045c3a82e8fbee3eb90b8",
+  "revision": 1,
+  "executable": false,
+  "title": "示例：九技能顺序 + 一号位宝具BB（仅编辑）",
+  "party": [
+    {
+      "party_member_id": "member1",
+      "display_name": "",
+      "initial_slot": 1
+    },
+    {
+      "party_member_id": "member2",
+      "display_name": "",
+      "initial_slot": 2
+    },
+    {
+      "party_member_id": "member3",
+      "display_name": "",
+      "initial_slot": 3
+    },
+    {
+      "party_member_id": "member4",
+      "display_name": "",
+      "initial_slot": 4
+    },
+    {
+      "party_member_id": "member5",
+      "display_name": "",
+      "initial_slot": 5
+    },
+    {
+      "party_member_id": "member6",
+      "display_name": "",
+      "initial_slot": 6
+    }
+  ],
+  "turns": [
+    {
+      "turn_id": "a1b673abc1b8460e93530072c5209c57",
+      "turn": 1,
+      "wave": 1,
+      "regular_actions": [
+        {
+          "action_id": "996d9fcbb289418dade665e222da9a89",
+          "kind": "skill",
+          "actor_ref": "member1",
+          "skill": 1,
+          "target_ref": null
+        },
+        {
+          "action_id": "e60e0a864b964537b1fac23bfe4ac598",
+          "kind": "skill",
+          "actor_ref": "member1",
+          "skill": 2,
+          "target_ref": null
+        },
+        {
+          "action_id": "7b0cb31314e94801935cff4f4ba2a4ee",
+          "kind": "skill",
+          "actor_ref": "member1",
+          "skill": 3,
+          "target_ref": null
+        },
+        {
+          "action_id": "0a807bd3096e4b02931e557ddf3b6ea4",
+          "kind": "skill",
+          "actor_ref": "member2",
+          "skill": 1,
+          "target_ref": null
+        },
+        {
+          "action_id": "901acb47e4734282b5e1b7c92b9ee9b5",
+          "kind": "skill",
+          "actor_ref": "member2",
+          "skill": 2,
+          "target_ref": null
+        },
+        {
+          "action_id": "c580a8bf24fd4f659e1471aa4d32e04e",
+          "kind": "skill",
+          "actor_ref": "member2",
+          "skill": 3,
+          "target_ref": null
+        },
+        {
+          "action_id": "d349432597b3431cad7217aafad33e48",
+          "kind": "skill",
+          "actor_ref": "member3",
+          "skill": 1,
+          "target_ref": null
+        },
+        {
+          "action_id": "ee7b97d260c44c3f8313e46a163595e4",
+          "kind": "skill",
+          "actor_ref": "member3",
+          "skill": 2,
+          "target_ref": null
+        },
+        {
+          "action_id": "cc50161862bf4e779a5bd01104ea5625",
+          "kind": "skill",
+          "actor_ref": "member3",
+          "skill": 3,
+          "target_ref": null
+        }
+      ],
+      "groups": [
+        {
+          "group_id": "f73b68b767f2477b9dee26119b452d93",
+          "owner_ref": "member1",
+          "required_counts": {
+            "B": 2
+          },
+          "gate_order": "BB",
+          "attack_sequence": [
+            {
+              "card_kind": "np",
+              "owner_ref": "member1"
+            },
+            {
+              "card_kind": "normal",
+              "owner_ref": "member1",
+              "color": "B",
+              "require_critical": false
+            },
+            {
+              "card_kind": "normal",
+              "owner_ref": "member1",
+              "color": "B",
+              "require_critical": false
+            }
+          ]
+        }
+      ],
+      "sl_actions": [],
+      "result_requirements": {
+        "require_break": null,
+        "break_target": null
+      }
+    }
+  ],
+  "inactive_turns": [],
+  "recovery": {
+    "missing_cards": "retreat_and_restart_quest",
+    "unknown_observation": "pause_for_review",
+    "failed_attempt": "retry_groups_then_next_sl_skill",
+    "exhausted": "retreat_and_restart_quest"
+  }
+}

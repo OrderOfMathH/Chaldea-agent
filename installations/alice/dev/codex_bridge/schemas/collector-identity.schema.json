@@ -1,0 +1,32 @@
+{
+  "type": "object",
+  "properties": {
+    "collector_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "capture_session_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "generation": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "device_session_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    }
+  },
+  "required": [
+    "collector_id",
+    "capture_session_id",
+    "generation",
+    "device_session_id"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

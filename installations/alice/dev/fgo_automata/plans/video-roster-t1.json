@@ -1,0 +1,245 @@
+{
+  "schema_version": "automata-plan-1",
+  "plan_id": "4ccbc90d745c4be2ac966fe83b7a8c10",
+  "revision": 1,
+  "executable": false,
+  "title": "视频阵容 · T1 配置草稿",
+  "party": [
+    {
+      "party_member_id": "member1",
+      "display_name": "蛇女房",
+      "initial_slot": 1,
+      "is_support": null,
+      "data_ref": {
+        "provider": "atlasacademy",
+        "region": "JP",
+        "svt_id": 605200,
+        "collection_no": 463,
+        "display_ascension": "4",
+        "combat_ascension": null,
+        "skill_ids": [
+          2602450,
+          2603450,
+          2604650
+        ],
+        "np_ids": [
+          605201
+        ],
+        "revision_sha256": "b59de13eff198c70914ab2fe1782a33e98dc2dccab541594fb2a01dd437c78b0"
+      },
+      "recognition_ref": null
+    },
+    {
+      "party_member_id": "member2",
+      "display_name": "久远寺有珠",
+      "initial_slot": 2,
+      "is_support": null,
+      "data_ref": {
+        "provider": "atlasacademy",
+        "region": "JP",
+        "svt_id": 505500,
+        "collection_no": 415,
+        "display_ascension": "4",
+        "combat_ascension": null,
+        "skill_ids": [
+          2358550,
+          2359350,
+          2344150
+        ],
+        "np_ids": [
+          505501
+        ],
+        "revision_sha256": "1555f2cf6b94976601b8bdcd06bb21ba5b6d64405c57a19d9ce47a4711d25ccb"
+      },
+      "recognition_ref": null
+    },
+    {
+      "party_member_id": "member3",
+      "display_name": "Kazuradrop",
+      "initial_slot": 3,
+      "is_support": null,
+      "data_ref": {
+        "provider": "atlasacademy",
+        "region": "JP",
+        "svt_id": 1001800,
+        "collection_no": 426,
+        "display_ascension": "3",
+        "combat_ascension": null,
+        "skill_ids": [
+          2421550,
+          2422550,
+          2423550
+        ],
+        "np_ids": [
+          1001801
+        ],
+        "revision_sha256": "198acb0944738f07fd43373e5730288c203cbb7740dce0d3452bad555c47c48c"
+      },
+      "recognition_ref": null
+    },
+    {
+      "party_member_id": "member4",
+      "display_name": "幼体／提亚马特",
+      "initial_slot": 4,
+      "is_support": null,
+      "data_ref": {
+        "provider": "atlasacademy",
+        "region": "JP",
+        "svt_id": 205400,
+        "collection_no": 450,
+        "display_ascension": "3",
+        "combat_ascension": null,
+        "skill_ids": [
+          2545450,
+          2546450,
+          2547450
+        ],
+        "np_ids": [
+          205401
+        ],
+        "revision_sha256": "3cecb2edc084ca940db23448572a9bb7a5228b9b195fd7c1392a81b6d80668b6"
+      },
+      "recognition_ref": null
+    },
+    {
+      "party_member_id": "member5",
+      "display_name": "领主洛格雷斯",
+      "initial_slot": 5,
+      "is_support": null,
+      "data_ref": {
+        "provider": "atlasacademy",
+        "region": "JP",
+        "svt_id": 106500,
+        "collection_no": 461,
+        "display_ascension": "4",
+        "combat_ascension": null,
+        "skill_ids": [
+          2583650,
+          2584550,
+          2585148
+        ],
+        "np_ids": [
+          106501
+        ],
+        "revision_sha256": "54cf747b2bff8f11ce3dcf9d22b86ff9bc9a53066897eac2da1a01349a30a704"
+      },
+      "recognition_ref": null
+    },
+    {
+      "party_member_id": "member6",
+      "display_name": "终结的伊丽莎白",
+      "initial_slot": 6,
+      "is_support": null,
+      "data_ref": {
+        "provider": "atlasacademy",
+        "region": "JP",
+        "svt_id": 1102200,
+        "collection_no": 458,
+        "display_ascension": "4",
+        "combat_ascension": null,
+        "skill_ids": [
+          2573551,
+          2574650,
+          2575450
+        ],
+        "np_ids": [
+          1102201
+        ],
+        "revision_sha256": "190d67ef268888bb8037af48e1b31574c4af11f215f76b1a1fd05cb2026c6998"
+      },
+      "recognition_ref": null
+    }
+  ],
+  "turns": [
+    {
+      "turn_id": "ab839f8a93cf4ac789b4eba1054938ff",
+      "turn": 1,
+      "wave": 1,
+      "regular_actions": [],
+      "groups": [
+        {
+          "group_id": "a47e6b429def4226be97fd2291a5d929",
+          "owner_ref": "member2",
+          "required_counts": {
+            "Q": 1,
+            "A": 1,
+            "B": 1
+          },
+          "gate_order": "QAB",
+          "attack_sequence": [
+            {
+              "owner_ref": "member2",
+              "card_kind": "normal",
+              "color": "Q",
+              "require_critical": true
+            },
+            {
+              "owner_ref": "member2",
+              "card_kind": "normal",
+              "color": "A",
+              "require_critical": true
+            },
+            {
+              "owner_ref": "member2",
+              "card_kind": "normal",
+              "color": "B",
+              "require_critical": true
+            }
+          ]
+        },
+        {
+          "group_id": "063080d2478a454ca5fad7642988711c",
+          "owner_ref": "member2",
+          "required_counts": {
+            "B": 1,
+            "A": 2
+          },
+          "gate_order": "BAA",
+          "attack_sequence": [
+            {
+              "owner_ref": "member2",
+              "card_kind": "normal",
+              "color": "B",
+              "require_critical": null
+            },
+            {
+              "owner_ref": "member2",
+              "card_kind": "normal",
+              "color": "A",
+              "require_critical": null
+            },
+            {
+              "owner_ref": "member2",
+              "card_kind": "normal",
+              "color": "A",
+              "require_critical": null
+            }
+          ]
+        }
+      ],
+      "sl_actions": null,
+      "result_requirements": {
+        "require_break": null,
+        "break_target": null
+      }
+    }
+  ],
+  "inactive_turns": [],
+  "recovery": {
+    "missing_cards": "retreat_and_restart_quest",
+    "unknown_observation": "pause_for_review",
+    "failed_attempt": "retry_groups_then_next_sl_skill",
+    "exhausted": "retreat_and_restart_quest"
+  },
+  "mystic_code": {
+    "id": null,
+    "display_name": "",
+    "enabled": null
+  },
+  "review_notes": [
+    "阵容名称/展示头像来自 chaldea.mkv 00:01；提亚马特为弓阶 205400，助战标记与实战灵基/强化需校对。",
+    "T1 技能尚未逐项转录：请点击技能录入，不把空列表视为原视频无技能。",
+    "QAB 来自视频 00:29；BAA 来自已确认的 02 规则，其逐卡暴击仍待确认。",
+    "视频中的模拟换人与退场不直接转成实战自动动作；没有移植伤害计算。"
+  ]
+}

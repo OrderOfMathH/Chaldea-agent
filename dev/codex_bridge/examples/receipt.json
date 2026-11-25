@@ -1,0 +1,26 @@
+{
+  "schema_version": "automata-adapter-receipt-1",
+  "operation_id": "SYNTHETIC-operation",
+  "action_id": "SYNTHETIC-local-allowed-action",
+  "idempotency_key": "SYNTHETIC-once",
+  "request_sha256": "e4dd6ae3e033d00fc69f5abe7467140f19d1d3b4db0d43176a85fe9bb5a9451f",
+  "owner": {
+    "owner_id": "SYNTHETIC-01",
+    "device_session_id": "SYNTHETIC-device-session",
+    "lease_id": "SYNTHETIC-lease",
+    "lease_generation": 1,
+    "host_id": "1111111111111111111111111111111111111111111111111111111111111111",
+    "boot_id": "2222222222222222222222222222222222222222222222222222222222222222",
+    "domain_id": "3333333333333333333333333333333333333333333333333333333333333333"
+  },
+  "status": "returned",
+  "dispatched_ms": 1035,
+  "returned_ms": 1040,
+  "transport_request_id": null,
+  "native_request_id_echoed": false,
+  "native_command": null,
+  "native_return": {
+    "synthetic_only": true
+  },
+  "effect_confirmed": false
+}

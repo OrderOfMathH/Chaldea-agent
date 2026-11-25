@@ -1,0 +1,340 @@
+{
+  "schema_version": "automata-plan-1",
+  "plan_id": "bbc-basic-np-np-q-20261105",
+  "revision": 2,
+  "executable": false,
+  "title": "基础双宝具绿卡：八技能 → NP1 → NP3 → 任意前排Q（无SL，原生字段待验）",
+  "party": [
+    {
+      "party_member_id": "member1",
+      "display_name": "太公望",
+      "initial_slot": 1,
+      "is_support": false,
+      "data_ref": {
+        "provider": "atlasacademy",
+        "region": "JP",
+        "svt_id": 404300,
+        "collection_no": 331,
+        "display_ascension": "1",
+        "combat_ascension": null,
+        "skill_ids": [
+          2012551,
+          2013450,
+          2014650
+        ],
+        "skill_selection_status": "candidates_only_unconfirmed",
+        "np_ids": [
+          404301
+        ],
+        "revision_sha256": "9a6a4f91298403f8d7837e06ce2ba6fedfca516f088ce044b2f07784a65fca50",
+        "class_name": "rider"
+      },
+      "recognition_ref": null
+    },
+    {
+      "party_member_id": "member2",
+      "display_name": "オデュッセウス",
+      "initial_slot": 2,
+      "is_support": false,
+      "data_ref": {
+        "provider": "atlasacademy",
+        "region": "JP",
+        "svt_id": 403800,
+        "collection_no": 277,
+        "display_ascension": "1",
+        "combat_ascension": null,
+        "skill_ids": [
+          722452,
+          723550,
+          724550
+        ],
+        "skill_selection_status": "candidates_only_unconfirmed",
+        "np_ids": [
+          403801,
+          403802
+        ],
+        "revision_sha256": "9a6a4f91298403f8d7837e06ce2ba6fedfca516f088ce044b2f07784a65fca50",
+        "class_name": "rider"
+      },
+      "recognition_ref": null
+    },
+    {
+      "party_member_id": "member3",
+      "display_name": "リリス",
+      "initial_slot": 3,
+      "is_support": true,
+      "data_ref": {
+        "provider": "atlasacademy",
+        "region": "JP",
+        "svt_id": 405900,
+        "collection_no": 478,
+        "display_ascension": "1",
+        "combat_ascension": null,
+        "skill_ids": [
+          2680350,
+          2681450,
+          2682650
+        ],
+        "skill_selection_status": "candidates_only_unconfirmed",
+        "np_ids": [
+          405901
+        ],
+        "revision_sha256": "9a6a4f91298403f8d7837e06ce2ba6fedfca516f088ce044b2f07784a65fca50",
+        "class_name": "rider"
+      },
+      "recognition_ref": null,
+      "craft_essence": {
+        "id": 9403520,
+        "region": "JP",
+        "display_name": "カルデア・ティータイム",
+        "level": null,
+        "max_level": 100,
+        "mlb": true,
+        "ownership": "unknown",
+        "source_sha256": "007cee78cca138bb7d4786151c7ab10ad95543a57956c64da1bfd40d924b1657",
+        "bbc_ref": null
+      }
+    }
+  ],
+  "turns": [
+    {
+      "turn_id": "basic-turn-1",
+      "turn": 1,
+      "wave": 1,
+      "regular_actions": [
+        {
+          "action_id": "basic-skill-01",
+          "kind": "skill",
+          "actor_ref": "member1",
+          "skill": 1,
+          "target_ref": null
+        },
+        {
+          "action_id": "basic-skill-02",
+          "kind": "skill",
+          "actor_ref": "member1",
+          "skill": 3,
+          "target_ref": null
+        },
+        {
+          "action_id": "basic-skill-03",
+          "kind": "skill",
+          "actor_ref": "member2",
+          "skill": 1,
+          "target_ref": "member1"
+        },
+        {
+          "action_id": "basic-skill-04",
+          "kind": "skill",
+          "actor_ref": "member3",
+          "skill": 1,
+          "target_ref": null
+        },
+        {
+          "action_id": "basic-skill-05",
+          "kind": "skill",
+          "actor_ref": "member3",
+          "skill": 2,
+          "target_ref": null
+        },
+        {
+          "action_id": "basic-skill-06",
+          "kind": "skill",
+          "actor_ref": "member3",
+          "skill": 3,
+          "target_ref": null,
+          "editor_special_option": "不付与即死"
+        },
+        {
+          "action_id": "basic-skill-07",
+          "kind": "skill",
+          "actor_ref": "master",
+          "skill": 1,
+          "target_ref": null
+        },
+        {
+          "action_id": "basic-skill-08",
+          "kind": "skill",
+          "actor_ref": "member1",
+          "skill": 2,
+          "target_ref": null
+        }
+      ],
+      "groups": [
+        {
+          "group_id": "basic-q-member1",
+          "owner_ref": "member1",
+          "required_counts": {
+            "Q": 1
+          },
+          "gate_order": "Q",
+          "attack_sequence": [
+            {
+              "card_kind": "np",
+              "owner_ref": "member1"
+            },
+            {
+              "card_kind": "np",
+              "owner_ref": "member3"
+            },
+            {
+              "card_kind": "normal",
+              "owner_ref": "member1",
+              "color": "Q",
+              "require_critical": false
+            }
+          ]
+        },
+        {
+          "group_id": "basic-q-member2",
+          "owner_ref": "member2",
+          "required_counts": {
+            "Q": 1
+          },
+          "gate_order": "Q",
+          "attack_sequence": [
+            {
+              "card_kind": "np",
+              "owner_ref": "member1"
+            },
+            {
+              "card_kind": "np",
+              "owner_ref": "member3"
+            },
+            {
+              "card_kind": "normal",
+              "owner_ref": "member2",
+              "color": "Q",
+              "require_critical": false
+            }
+          ]
+        },
+        {
+          "group_id": "basic-q-member3",
+          "owner_ref": "member3",
+          "required_counts": {
+            "Q": 1
+          },
+          "gate_order": "Q",
+          "attack_sequence": [
+            {
+              "card_kind": "np",
+              "owner_ref": "member1"
+            },
+            {
+              "card_kind": "np",
+              "owner_ref": "member3"
+            },
+            {
+              "card_kind": "normal",
+              "owner_ref": "member3",
+              "color": "Q",
+              "require_critical": false
+            }
+          ]
+        }
+      ],
+      "sl_actions": [],
+      "result_requirements": {
+        "require_break": false,
+        "break_target": null,
+        "require_extra": false,
+        "require_settlement": true
+      }
+    }
+  ],
+  "inactive_turns": [],
+  "recovery": {
+    "missing_cards": "pause_for_review",
+    "unknown_observation": "pause_for_review",
+    "failed_attempt": "pause_for_review",
+    "exhausted": "pause_for_review"
+  },
+  "support_conditions": {
+    "servant_id": {
+      "mode": "eq",
+      "value": 405900
+    },
+    "class_name": {
+      "mode": "eq",
+      "value": "rider"
+    },
+    "ascension": {
+      "mode": "any",
+      "value": null
+    },
+    "craft_essence_id": {
+      "mode": "eq",
+      "value": 9403520
+    },
+    "mlb": {
+      "mode": "eq",
+      "value": true
+    },
+    "servant_level": {
+      "mode": "eq",
+      "value": 120
+    },
+    "skill1": {
+      "mode": "eq",
+      "value": 10
+    },
+    "skill2": {
+      "mode": "eq",
+      "value": 10
+    },
+    "skill3": {
+      "mode": "eq",
+      "value": 10
+    },
+    "np_level": {
+      "mode": "eq",
+      "value": 5
+    },
+    "relation": {
+      "mode": "eq",
+      "value": "friend"
+    }
+  },
+  "mystic_code": {
+    "id": 210,
+    "display_name": "決戦用カルデア制服",
+    "region": "JP",
+    "enabled": true,
+    "level": 10,
+    "max_level": 10,
+    "source_sha256": "ce6560440673fad4f36f8e08a97b20b4b5d9e2e0e1c5f262943bbf47d8b857cf",
+    "source_url": "https://api.atlasacademy.io/export/JP/nice_mystic_code.json",
+    "confirmation_source": "BBC video approximately 50s; user requested reproduction"
+  },
+  "execution_scope": {
+    "first_turn": 1,
+    "last_turn": 1,
+    "on_success": "stop",
+    "observation_policy": {
+      "mode": "step_observe",
+      "max_frame_age_ms": 5000
+    }
+  },
+  "quest_reentry": {
+    "enabled": false,
+    "quest_identity": "player-selected-basic-demo",
+    "region": "JP",
+    "max_reentries": 1,
+    "max_support_refreshes": 0,
+    "timeout_ms": 180000
+  },
+  "review_notes": [
+    "用户确认按视频技能顺序及不付与即死选项复刻；末张任意前排绿卡，不要求暴击、Break或SL。",
+    "助战由用户确认仅满破迦勒底午茶时光9403520，不沿用有珠T1的9402100。",
+    "录像约54秒日志实际选择普通卡1，画面该槽为B；本副本以用户文字Q为准，不复制BBC槽号。",
+    "三组是同一轮的可选绿卡来源，以现有优先级表达任意绿卡；不是三个攻击或SL重试。",
+    "只验证本轮到战斗结束/结算，停止后不点再次挑战，不继承BBC的脚本次数2。",
+    "后排和自备礼装未据小图猜测；不换人。显示灵基为目录默认展示，实战灵基仍未确认。",
+    "视频是1280x720桌面录屏中的缩放游戏窗口，仅作流程/标注素材，不当原生2560x1440执行证据。",
+    "不考核本演示的速度和即时SL截止；原有珠T1的1500ms规则和来源接受不变。",
+    "player-selected-basic-demo仅为首次入场路由引用，需原正式玩家选关声明；不是视觉关卡名。quest_reentry.enabled=false且四种失败策略均暂停，不授重入、刷新、AP或补充资源权限。",
+    "本例仅声明三名前排，不代表游戏后排为空；未声明后排不参与动作或恢复核验。任何换人/退场均暂停，不从计划补实体。",
+    "本基础演示逐步观察：原始capture_started到每次派发最多5000ms；每次输入后重新观测。仅此计划的显式暂停策略使用，不授SL或资源权限；原有珠T1保持1500ms。5000ms为演示策略上限，不是采集性能验收。"
+  ]
+}

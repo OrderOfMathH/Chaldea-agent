@@ -1,0 +1,26 @@
+{
+  "type": "object",
+  "properties": {
+    "seq": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "stamp": {
+      "type": "number"
+    },
+    "event": {
+      "type": "string",
+      "minLength": 1
+    },
+    "device_dispatch": {
+      "const": false
+    }
+  },
+  "required": [
+    "seq",
+    "stamp",
+    "event",
+    "device_dispatch"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -1,0 +1,8 @@
+{
+  "module": "battle_marker03_v1",
+  "class": "BattleMarker03",
+  "function": "project_native_battle_marker",
+  "code_sha256": "ed62034620275a992271a7c39b31beb8be655e8947ab368aa96e2295f42471ba",
+  "assets_path": "recognition/battle_marker03_v1/manifest.json",
+  "assets_sha256": "775d044c5f7220656aa38e7b83784e3bd3c875f3e1d6a15229318ef4dad6c28e"
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "automata-owned-host-response-1",
+  "request_id": "SYNTHETIC-request",
+  "request_sha256": "b2775a9892f8d274cbf7f196b87f52ee7c0efd928e5184d47d3c1c45741b7967",
+  "owner": {
+    "owner_id": "SYNTHETIC-01",
+    "device_session_id": "SYNTHETIC-device-session",
+    "lease_id": "SYNTHETIC-lease",
+    "lease_generation": 1,
+    "host_id": "1111111111111111111111111111111111111111111111111111111111111111",
+    "boot_id": "2222222222222222222222222222222222222222222222222222222222222222",
+    "domain_id": "3333333333333333333333333333333333333333333333333333333333333333"
+  },
+  "read_only": true,
+  "status": "unavailable",
+  "payload": null,
+  "device_actions": 0
+}

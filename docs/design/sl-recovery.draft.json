@@ -1,0 +1,61 @@
+{
+  "schema_version": "sl-recovery-design-0.1",
+  "executable": false,
+  "live_enabled": false,
+  "tests_deferred_by_user": true,
+  "mode": "open_only",
+  "supported_modes_proposed": ["open_only", "restore_checkpoint"],
+  "target": {
+    "emulator_family": "MuMu",
+    "instance_binding": null,
+    "android_user_binding": null,
+    "package_name": "com.aniplex.fategrandorder",
+    "app_index": 0,
+    "instance_selection": "use_saved_binding_or_unique_candidate_else_pause",
+    "display_id": null,
+    "adb_endpoint": null
+  },
+  "discovery": {
+    "preferred": "installed_package_inventory_in_selected_instance",
+    "icon_reference": "docs/evidence/sl_design_20261017/fgo-jp-icon-reference.png",
+    "visible_label_reference": "Fate/GO",
+    "icon_fallback_enabled": false,
+    "icon_threshold": null,
+    "require_package_mapping_before_automatic_icon_click": true,
+    "allow_install": false,
+    "allow_emulator_restart": false,
+    "allow_clone_application": false
+  },
+  "launch": {
+    "adapter_status": "not_implemented",
+    "preferred_reuse": "BBC MuMu manager lifecycle after capability verification",
+    "requires_manager_capability": true,
+    "success_evidence": ["foreground_package_matches", "fresh_screenshot", "fresh_display_binding"],
+    "command_return_alone_is_success": false
+  },
+  "checkpoint": null,
+  "resume_plan": null,
+  "post_launch_open_only": "report_stable_scene_and_stop",
+  "post_launch_restore": "verify_checkpoint_before_returning_to_scheduler",
+  "unknown_scene": "pause_and_save_evidence",
+  "budgets_proposed_not_calibrated": {
+    "discover_seconds": 15,
+    "close_observation_seconds": 10,
+    "launch_observation_seconds": 90,
+    "navigate_seconds": 120,
+    "total_recovery_seconds": 240,
+    "close_dispatches": 1,
+    "launch_dispatches": 1,
+    "navigation_actions": 12,
+    "launcher_pages": 6
+  },
+  "unresolved": [
+    "MuMu inventory and package-query response format",
+    "verified lifecycle adapter and stop propagation",
+    "title and battle recovery screen samples",
+    "icon scale and threshold calibration if fallback needed",
+    "same-battle and same-turn observation evidence",
+    "actual safe close timing before turn commit",
+    "player SL skill list, targets and counter scope"
+  ]
+}

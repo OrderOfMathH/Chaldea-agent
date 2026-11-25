@@ -1,0 +1,2075 @@
+{
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "automata-task-owner-launch-scope-1"
+    },
+    "root": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "binding": {
+      "type": "object",
+      "properties": {
+        "saved_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "file_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "plan_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "plan_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {},
+        "scope": {
+          "type": "object",
+          "properties": {
+            "first_turn": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "last_turn": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "plan_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "first_turn",
+            "last_turn",
+            "plan_sha256"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "saved_path",
+        "file_sha256",
+        "plan_sha256",
+        "plan_id",
+        "revision",
+        "scope"
+      ],
+      "additionalProperties": false
+    },
+    "budget": {
+      "type": "object",
+      "properties": {
+        "max_inputs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        },
+        "close": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "launch": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "entries": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "retreats": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "support_refreshes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "ap": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "refills": {
+          "type": "integer",
+          "minimum": 0,
+          "const": 0
+        },
+        "quartz": {
+          "type": "integer",
+          "minimum": 0,
+          "const": 0
+        },
+        "command_spells": {
+          "type": "integer",
+          "minimum": 0,
+          "const": 0
+        },
+        "timeout_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1200000
+        }
+      },
+      "required": [
+        "max_inputs",
+        "close",
+        "launch",
+        "entries",
+        "retreats",
+        "support_refreshes",
+        "ap",
+        "refills",
+        "quartz",
+        "command_spells",
+        "timeout_ms"
+      ],
+      "additionalProperties": false
+    },
+    "run_generation": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "device_config": {
+      "type": "object",
+      "properties": {
+        "binding_query": {
+          "enum": [
+            "serial_v1",
+            "bundled_v1",
+            "bundled_host_vm_v1"
+          ]
+        },
+        "capture_encoding": {
+          "enum": [
+            "adb_png",
+            "adb_raw_rgba_v1",
+            "adb_raw_gzip_v1",
+            "mumu_native_rgba_v1"
+          ]
+        }
+      }
+    },
+    "operator": {
+      "type": "string",
+      "minLength": 1
+    },
+    "user_authorization_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "permission": {
+      "enum": [
+        "connect_observe_only",
+        "capture_calibration_only",
+        "supervised_t1_local",
+        "supervised_support_local",
+        "supervised_team_local"
+      ]
+    },
+    "max_frames": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2000
+    },
+    "issued": {
+      "type": "object"
+    },
+    "expires": {
+      "type": "object"
+    },
+    "runtime_event": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "collector": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "local_execution": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "trial": {
+              "type": "object",
+              "properties": {
+                "max_inputs": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                },
+                "leaf_limits": {
+                  "type": "object",
+                  "minProperties": 1,
+                  "additionalProperties": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100
+                  }
+                },
+                "costs": {
+                  "type": "object",
+                  "properties": {
+                    "ap": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "entries": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "retreats": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "refills": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "quartz": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "const": 0
+                    },
+                    "command_spells": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "const": 0
+                    }
+                  },
+                  "required": [
+                    "ap",
+                    "entries",
+                    "retreats",
+                    "refills",
+                    "quartz",
+                    "command_spells"
+                  ],
+                  "additionalProperties": false
+                },
+                "action_refs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "initial_scene": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "stop_at": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "max_inputs",
+                "leaf_limits",
+                "costs",
+                "action_refs",
+                "initial_scene",
+                "stop_at"
+              ],
+              "additionalProperties": false
+            },
+            "lifecycle": {
+              "type": "object",
+              "properties": {
+                "close": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "launch": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "failure_branch": {
+                  "enum": [
+                    "critical",
+                    "break",
+                    "either",
+                    "probe"
+                  ]
+                },
+                "stop_at": {
+                  "enum": [
+                    "absence",
+                    "launch",
+                    "reconciled"
+                  ]
+                }
+              },
+              "required": [
+                "close",
+                "launch",
+                "failure_branch",
+                "stop_at"
+              ],
+              "additionalProperties": false
+            },
+            "entry": {
+              "type": "object",
+              "properties": {
+                "quest_label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "entry_mode": {
+                  "const": "player_selected_initial"
+                },
+                "region": {
+                  "const": "JP"
+                },
+                "allow_apples": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "quest_label",
+                "entry_mode",
+                "region",
+                "allow_apples"
+              ],
+              "additionalProperties": false
+            },
+            "support_policy": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "schema": {
+                      "const": "automata-run-support-reference06-1"
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "schema",
+                    "request_id"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "ap_amendment_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "stop_at": {
+              "const": "T1_success_then_observe_T2_no_input"
+            },
+            "normal_entry": {
+              "type": "object",
+              "properties": {
+                "authorization_id": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "authorization_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "trial",
+            "lifecycle",
+            "entry",
+            "support_policy",
+            "ap_amendment_id",
+            "stop_at"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "trial": {
+              "type": "object",
+              "properties": {
+                "max_inputs": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                },
+                "leaf_limits": {
+                  "type": "object",
+                  "minProperties": 1,
+                  "additionalProperties": false,
+                  "properties": {
+                    "support_details": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100
+                    },
+                    "support_return": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100
+                    },
+                    "support_scroll": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100
+                    },
+                    "support_skill_panel": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100
+                    },
+                    "select_support": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 1
+                    },
+                    "refresh_support": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100
+                    }
+                  }
+                },
+                "costs": {
+                  "type": "object",
+                  "properties": {
+                    "ap": {
+                      "const": 0
+                    },
+                    "entries": {
+                      "const": 0
+                    },
+                    "retreats": {
+                      "const": 0
+                    },
+                    "refills": {
+                      "const": 0
+                    },
+                    "quartz": {
+                      "const": 0
+                    },
+                    "command_spells": {
+                      "const": 0
+                    }
+                  },
+                  "required": [
+                    "ap",
+                    "entries",
+                    "retreats",
+                    "refills",
+                    "quartz",
+                    "command_spells"
+                  ],
+                  "additionalProperties": false
+                },
+                "action_refs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "maxItems": 0
+                },
+                "initial_scene": {
+                  "const": "support_list"
+                },
+                "stop_at": {
+                  "const": {
+                    "kind": "after_effect",
+                    "action_ref": "select_support"
+                  }
+                }
+              },
+              "required": [
+                "max_inputs",
+                "leaf_limits",
+                "costs",
+                "action_refs",
+                "initial_scene",
+                "stop_at"
+              ],
+              "additionalProperties": false
+            },
+            "lifecycle": {
+              "type": "object",
+              "properties": {
+                "close": {
+                  "const": 0
+                },
+                "launch": {
+                  "const": 0
+                },
+                "failure_branch": {
+                  "enum": [
+                    "critical",
+                    "break",
+                    "either",
+                    "probe"
+                  ]
+                },
+                "stop_at": {
+                  "enum": [
+                    "absence",
+                    "launch",
+                    "reconciled"
+                  ]
+                }
+              },
+              "required": [
+                "close",
+                "launch",
+                "failure_branch",
+                "stop_at"
+              ],
+              "additionalProperties": false
+            },
+            "entry": {
+              "type": "object",
+              "properties": {
+                "quest_label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "entry_mode": {
+                  "const": "player_selected_initial"
+                },
+                "region": {
+                  "const": "JP"
+                },
+                "allow_apples": {
+                  "const": false
+                }
+              },
+              "required": [
+                "quest_label",
+                "entry_mode",
+                "region",
+                "allow_apples"
+              ],
+              "additionalProperties": false
+            },
+            "support_policy": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "schema": {
+                      "const": "automata-run-support-reference06-1"
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "schema",
+                    "request_id"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "ap_amendment_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "stop_at": {
+              "const": "support_selected_then_observe_team"
+            },
+            "post_select_frames": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3
+            }
+          },
+          "required": [
+            "trial",
+            "lifecycle",
+            "entry",
+            "support_policy",
+            "ap_amendment_id",
+            "stop_at",
+            "post_select_frames"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "trial": {
+              "type": "object",
+              "properties": {
+                "max_inputs": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                },
+                "leaf_limits": {
+                  "type": "object",
+                  "minProperties": 1,
+                  "propertyNames": {
+                    "pattern": "^(team_|dismiss_login_bonus$|home_list_scroll$|home_open_main_interlude$|main_interlude_list_scroll$)"
+                  },
+                  "additionalProperties": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100
+                  }
+                },
+                "costs": {
+                  "type": "object",
+                  "properties": {
+                    "ap": {
+                      "const": 0
+                    },
+                    "entries": {
+                      "const": 0
+                    },
+                    "retreats": {
+                      "const": 0
+                    },
+                    "refills": {
+                      "const": 0
+                    },
+                    "quartz": {
+                      "const": 0
+                    },
+                    "command_spells": {
+                      "const": 0
+                    }
+                  },
+                  "required": [
+                    "ap",
+                    "entries",
+                    "retreats",
+                    "refills",
+                    "quartz",
+                    "command_spells"
+                  ],
+                  "additionalProperties": false
+                },
+                "action_refs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "maxItems": 0
+                },
+                "initial_scene": {
+                  "enum": [
+                    "team_confirmation",
+                    "team_formation_configuration",
+                    "login_bonus_popup",
+                    "home",
+                    "main_interlude_list"
+                  ]
+                },
+                "stop_at": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "max_inputs",
+                "leaf_limits",
+                "costs",
+                "action_refs",
+                "initial_scene",
+                "stop_at"
+              ],
+              "additionalProperties": false
+            },
+            "lifecycle": {
+              "type": "object",
+              "properties": {
+                "close": {
+                  "const": 0
+                },
+                "launch": {
+                  "const": 0
+                },
+                "failure_branch": {
+                  "enum": [
+                    "critical",
+                    "break",
+                    "either",
+                    "probe"
+                  ]
+                },
+                "stop_at": {
+                  "enum": [
+                    "absence",
+                    "launch",
+                    "reconciled"
+                  ]
+                }
+              },
+              "required": [
+                "close",
+                "launch",
+                "failure_branch",
+                "stop_at"
+              ],
+              "additionalProperties": false
+            },
+            "entry": {
+              "type": "object",
+              "properties": {
+                "quest_label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "entry_mode": {
+                  "const": "player_selected_initial"
+                },
+                "region": {
+                  "const": "JP"
+                },
+                "allow_apples": {
+                  "const": false
+                }
+              },
+              "required": [
+                "quest_label",
+                "entry_mode",
+                "region",
+                "allow_apples"
+              ],
+              "additionalProperties": false
+            },
+            "support_policy": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "schema": {
+                      "const": "automata-run-support-reference06-1"
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "schema",
+                    "request_id"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "ap_amendment_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "stop_at": {
+              "enum": [
+                "team_layout_corrected_then_observe",
+                "team_preparation_opened_then_observe",
+                "login_notice_dismissed_then_observe",
+                "home_list_scrolled_then_observe",
+                "home_entry_opened_then_observe",
+                "main_interlude_scrolled_then_observe"
+              ]
+            },
+            "post_edit_frames": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3
+            },
+            "team_edits": {
+              "enum": [
+                [
+                  {
+                    "kind": "swap_slots",
+                    "slots": [
+                      1,
+                      2
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "kind": "team_change_formation"
+                  }
+                ],
+                [
+                  {
+                    "kind": "team_open_master_equipment"
+                  }
+                ],
+                [
+                  {
+                    "kind": "dismiss_login_bonus"
+                  }
+                ],
+                [
+                  {
+                    "kind": "home_list_scroll"
+                  }
+                ],
+                [
+                  {
+                    "kind": "home_open_main_interlude"
+                  }
+                ],
+                [
+                  {
+                    "kind": "main_interlude_list_scroll"
+                  }
+                ]
+              ]
+            }
+          },
+          "required": [
+            "trial",
+            "lifecycle",
+            "entry",
+            "support_policy",
+            "ap_amendment_id",
+            "stop_at",
+            "post_edit_frames",
+            "team_edits"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "team_edits": {
+                    "const": [
+                      {
+                        "kind": "dismiss_login_bonus"
+                      }
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "stop_at": {
+                    "const": "login_notice_dismissed_then_observe"
+                  },
+                  "trial": {
+                    "properties": {
+                      "max_inputs": {
+                        "const": 1
+                      },
+                      "leaf_limits": {
+                        "const": {
+                          "dismiss_login_bonus": 1
+                        }
+                      },
+                      "initial_scene": {
+                        "const": "login_bonus_popup"
+                      },
+                      "stop_at": {
+                        "const": {
+                          "kind": "after_effect",
+                          "action_ref": "dismiss_login_bonus"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "else": {
+                "if": {
+                  "properties": {
+                    "team_edits": {
+                      "const": [
+                        {
+                          "kind": "main_interlude_list_scroll"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "stop_at": {
+                      "const": "main_interlude_scrolled_then_observe"
+                    },
+                    "trial": {
+                      "properties": {
+                        "max_inputs": {
+                          "const": 1
+                        },
+                        "leaf_limits": {
+                          "const": {
+                            "main_interlude_list_scroll": 1
+                          }
+                        },
+                        "initial_scene": {
+                          "const": "main_interlude_list"
+                        },
+                        "stop_at": {
+                          "const": {
+                            "kind": "after_effect",
+                            "action_ref": "main_interlude_list_scroll"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "else": {
+                  "if": {
+                    "properties": {
+                      "team_edits": {
+                        "const": [
+                          {
+                            "kind": "home_open_main_interlude"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "stop_at": {
+                        "const": "home_entry_opened_then_observe"
+                      },
+                      "trial": {
+                        "properties": {
+                          "max_inputs": {
+                            "const": 1
+                          },
+                          "leaf_limits": {
+                            "const": {
+                              "home_open_main_interlude": 1
+                            }
+                          },
+                          "initial_scene": {
+                            "const": "home"
+                          },
+                          "stop_at": {
+                            "const": {
+                              "kind": "after_effect",
+                              "action_ref": "home_open_main_interlude"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "else": {
+                    "if": {
+                      "properties": {
+                        "team_edits": {
+                          "const": [
+                            {
+                              "kind": "home_list_scroll"
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "stop_at": {
+                          "const": "home_list_scrolled_then_observe"
+                        },
+                        "trial": {
+                          "properties": {
+                            "max_inputs": {
+                              "const": 1
+                            },
+                            "leaf_limits": {
+                              "const": {
+                                "home_list_scroll": 1
+                              }
+                            },
+                            "initial_scene": {
+                              "const": "home"
+                            },
+                            "stop_at": {
+                              "const": {
+                                "kind": "after_effect",
+                                "action_ref": "home_list_scroll"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "else": {
+                      "properties": {
+                        "trial": {
+                          "properties": {
+                            "initial_scene": {
+                              "enum": [
+                                "team_confirmation",
+                                "team_formation_configuration"
+                              ]
+                            },
+                            "leaf_limits": {
+                              "propertyNames": {
+                                "pattern": "^team_"
+                              }
+                            }
+                          }
+                        },
+                        "stop_at": {
+                          "enum": [
+                            "team_layout_corrected_then_observe",
+                            "team_preparation_opened_then_observe"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "root",
+    "task_id",
+    "binding",
+    "budget",
+    "run_generation",
+    "device_config",
+    "operator",
+    "user_authorization_ref",
+    "permission",
+    "max_frames",
+    "issued",
+    "expires",
+    "runtime_event",
+    "collector"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "permission": {
+            "enum": [
+              "supervised_t1_local",
+              "supervised_support_local",
+              "supervised_team_local"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "local_execution"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "local_execution"
+          ]
+        },
+        "properties": {
+          "max_frames": {
+            "maximum": 3
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "permission": {
+            "const": "supervised_support_local"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "local_execution": {
+            "type": "object",
+            "properties": {
+              "trial": {
+                "type": "object",
+                "properties": {
+                  "max_inputs": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "leaf_limits": {
+                    "type": "object",
+                    "minProperties": 1,
+                    "additionalProperties": false,
+                    "properties": {
+                      "support_details": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100
+                      },
+                      "support_return": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100
+                      },
+                      "support_scroll": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100
+                      },
+                      "support_skill_panel": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100
+                      },
+                      "select_support": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 1
+                      },
+                      "refresh_support": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100
+                      }
+                    }
+                  },
+                  "costs": {
+                    "type": "object",
+                    "properties": {
+                      "ap": {
+                        "const": 0
+                      },
+                      "entries": {
+                        "const": 0
+                      },
+                      "retreats": {
+                        "const": 0
+                      },
+                      "refills": {
+                        "const": 0
+                      },
+                      "quartz": {
+                        "const": 0
+                      },
+                      "command_spells": {
+                        "const": 0
+                      }
+                    },
+                    "required": [
+                      "ap",
+                      "entries",
+                      "retreats",
+                      "refills",
+                      "quartz",
+                      "command_spells"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "action_refs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "maxItems": 0
+                  },
+                  "initial_scene": {
+                    "const": "support_list"
+                  },
+                  "stop_at": {
+                    "const": {
+                      "kind": "after_effect",
+                      "action_ref": "select_support"
+                    }
+                  }
+                },
+                "required": [
+                  "max_inputs",
+                  "leaf_limits",
+                  "costs",
+                  "action_refs",
+                  "initial_scene",
+                  "stop_at"
+                ],
+                "additionalProperties": false
+              },
+              "lifecycle": {
+                "type": "object",
+                "properties": {
+                  "close": {
+                    "const": 0
+                  },
+                  "launch": {
+                    "const": 0
+                  },
+                  "failure_branch": {
+                    "enum": [
+                      "critical",
+                      "break",
+                      "either",
+                      "probe"
+                    ]
+                  },
+                  "stop_at": {
+                    "enum": [
+                      "absence",
+                      "launch",
+                      "reconciled"
+                    ]
+                  }
+                },
+                "required": [
+                  "close",
+                  "launch",
+                  "failure_branch",
+                  "stop_at"
+                ],
+                "additionalProperties": false
+              },
+              "entry": {
+                "type": "object",
+                "properties": {
+                  "quest_label": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "entry_mode": {
+                    "const": "player_selected_initial"
+                  },
+                  "region": {
+                    "const": "JP"
+                  },
+                  "allow_apples": {
+                    "const": false
+                  }
+                },
+                "required": [
+                  "quest_label",
+                  "entry_mode",
+                  "region",
+                  "allow_apples"
+                ],
+                "additionalProperties": false
+              },
+              "support_policy": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "schema": {
+                        "const": "automata-run-support-reference06-1"
+                      },
+                      "request_id": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "schema",
+                      "request_id"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "ap_amendment_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "stop_at": {
+                "const": "support_selected_then_observe_team"
+              },
+              "post_select_frames": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3
+              }
+            },
+            "required": [
+              "trial",
+              "lifecycle",
+              "entry",
+              "support_policy",
+              "ap_amendment_id",
+              "stop_at",
+              "post_select_frames"
+            ],
+            "additionalProperties": false
+          },
+          "max_frames": {
+            "minimum": 1,
+            "maximum": 60
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "permission": {
+            "const": "supervised_t1_local"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "local_execution": {
+            "type": "object",
+            "properties": {
+              "trial": {
+                "type": "object",
+                "properties": {
+                  "max_inputs": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "leaf_limits": {
+                    "type": "object",
+                    "minProperties": 1,
+                    "additionalProperties": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100
+                    }
+                  },
+                  "costs": {
+                    "type": "object",
+                    "properties": {
+                      "ap": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "entries": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "retreats": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "refills": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "quartz": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "const": 0
+                      },
+                      "command_spells": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "const": 0
+                      }
+                    },
+                    "required": [
+                      "ap",
+                      "entries",
+                      "retreats",
+                      "refills",
+                      "quartz",
+                      "command_spells"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "action_refs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "initial_scene": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "stop_at": {
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "max_inputs",
+                  "leaf_limits",
+                  "costs",
+                  "action_refs",
+                  "initial_scene",
+                  "stop_at"
+                ],
+                "additionalProperties": false
+              },
+              "lifecycle": {
+                "type": "object",
+                "properties": {
+                  "close": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "launch": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "failure_branch": {
+                    "enum": [
+                      "critical",
+                      "break",
+                      "either",
+                      "probe"
+                    ]
+                  },
+                  "stop_at": {
+                    "enum": [
+                      "absence",
+                      "launch",
+                      "reconciled"
+                    ]
+                  }
+                },
+                "required": [
+                  "close",
+                  "launch",
+                  "failure_branch",
+                  "stop_at"
+                ],
+                "additionalProperties": false
+              },
+              "entry": {
+                "type": "object",
+                "properties": {
+                  "quest_label": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "entry_mode": {
+                    "const": "player_selected_initial"
+                  },
+                  "region": {
+                    "const": "JP"
+                  },
+                  "allow_apples": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "quest_label",
+                  "entry_mode",
+                  "region",
+                  "allow_apples"
+                ],
+                "additionalProperties": false
+              },
+              "support_policy": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "schema": {
+                        "const": "automata-run-support-reference06-1"
+                      },
+                      "request_id": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "schema",
+                      "request_id"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "ap_amendment_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "stop_at": {
+                "const": "T1_success_then_observe_T2_no_input"
+              },
+              "normal_entry": {
+                "type": "object",
+                "properties": {
+                  "authorization_id": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "authorization_id"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "trial",
+              "lifecycle",
+              "entry",
+              "support_policy",
+              "ap_amendment_id",
+              "stop_at"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "permission": {
+            "const": "supervised_team_local"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "local_execution": {
+            "type": "object",
+            "properties": {
+              "trial": {
+                "type": "object",
+                "properties": {
+                  "max_inputs": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "leaf_limits": {
+                    "type": "object",
+                    "minProperties": 1,
+                    "propertyNames": {
+                      "pattern": "^(team_|dismiss_login_bonus$|home_list_scroll$|home_open_main_interlude$|main_interlude_list_scroll$)"
+                    },
+                    "additionalProperties": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100
+                    }
+                  },
+                  "costs": {
+                    "type": "object",
+                    "properties": {
+                      "ap": {
+                        "const": 0
+                      },
+                      "entries": {
+                        "const": 0
+                      },
+                      "retreats": {
+                        "const": 0
+                      },
+                      "refills": {
+                        "const": 0
+                      },
+                      "quartz": {
+                        "const": 0
+                      },
+                      "command_spells": {
+                        "const": 0
+                      }
+                    },
+                    "required": [
+                      "ap",
+                      "entries",
+                      "retreats",
+                      "refills",
+                      "quartz",
+                      "command_spells"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "action_refs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "maxItems": 0
+                  },
+                  "initial_scene": {
+                    "enum": [
+                      "team_confirmation",
+                      "team_formation_configuration",
+                      "login_bonus_popup",
+                      "home",
+                      "main_interlude_list"
+                    ]
+                  },
+                  "stop_at": {
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "max_inputs",
+                  "leaf_limits",
+                  "costs",
+                  "action_refs",
+                  "initial_scene",
+                  "stop_at"
+                ],
+                "additionalProperties": false
+              },
+              "lifecycle": {
+                "type": "object",
+                "properties": {
+                  "close": {
+                    "const": 0
+                  },
+                  "launch": {
+                    "const": 0
+                  },
+                  "failure_branch": {
+                    "enum": [
+                      "critical",
+                      "break",
+                      "either",
+                      "probe"
+                    ]
+                  },
+                  "stop_at": {
+                    "enum": [
+                      "absence",
+                      "launch",
+                      "reconciled"
+                    ]
+                  }
+                },
+                "required": [
+                  "close",
+                  "launch",
+                  "failure_branch",
+                  "stop_at"
+                ],
+                "additionalProperties": false
+              },
+              "entry": {
+                "type": "object",
+                "properties": {
+                  "quest_label": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "entry_mode": {
+                    "const": "player_selected_initial"
+                  },
+                  "region": {
+                    "const": "JP"
+                  },
+                  "allow_apples": {
+                    "const": false
+                  }
+                },
+                "required": [
+                  "quest_label",
+                  "entry_mode",
+                  "region",
+                  "allow_apples"
+                ],
+                "additionalProperties": false
+              },
+              "support_policy": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "schema": {
+                        "const": "automata-run-support-reference06-1"
+                      },
+                      "request_id": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "schema",
+                      "request_id"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "ap_amendment_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "stop_at": {
+                "enum": [
+                  "team_layout_corrected_then_observe",
+                  "team_preparation_opened_then_observe",
+                  "login_notice_dismissed_then_observe",
+                  "home_list_scrolled_then_observe",
+                  "home_entry_opened_then_observe",
+                  "main_interlude_scrolled_then_observe"
+                ]
+              },
+              "post_edit_frames": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3
+              },
+              "team_edits": {
+                "enum": [
+                  [
+                    {
+                      "kind": "swap_slots",
+                      "slots": [
+                        1,
+                        2
+                      ]
+                    }
+                  ],
+                  [
+                    {
+                      "kind": "team_change_formation"
+                    }
+                  ],
+                  [
+                    {
+                      "kind": "team_open_master_equipment"
+                    }
+                  ],
+                  [
+                    {
+                      "kind": "dismiss_login_bonus"
+                    }
+                  ],
+                  [
+                    {
+                      "kind": "home_list_scroll"
+                    }
+                  ],
+                  [
+                    {
+                      "kind": "home_open_main_interlude"
+                    }
+                  ],
+                  [
+                    {
+                      "kind": "main_interlude_list_scroll"
+                    }
+                  ]
+                ]
+              }
+            },
+            "required": [
+              "trial",
+              "lifecycle",
+              "entry",
+              "support_policy",
+              "ap_amendment_id",
+              "stop_at",
+              "post_edit_frames",
+              "team_edits"
+            ],
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "team_edits": {
+                      "const": [
+                        {
+                          "kind": "dismiss_login_bonus"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "stop_at": {
+                      "const": "login_notice_dismissed_then_observe"
+                    },
+                    "trial": {
+                      "properties": {
+                        "max_inputs": {
+                          "const": 1
+                        },
+                        "leaf_limits": {
+                          "const": {
+                            "dismiss_login_bonus": 1
+                          }
+                        },
+                        "initial_scene": {
+                          "const": "login_bonus_popup"
+                        },
+                        "stop_at": {
+                          "const": {
+                            "kind": "after_effect",
+                            "action_ref": "dismiss_login_bonus"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "else": {
+                  "if": {
+                    "properties": {
+                      "team_edits": {
+                        "const": [
+                          {
+                            "kind": "main_interlude_list_scroll"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "stop_at": {
+                        "const": "main_interlude_scrolled_then_observe"
+                      },
+                      "trial": {
+                        "properties": {
+                          "max_inputs": {
+                            "const": 1
+                          },
+                          "leaf_limits": {
+                            "const": {
+                              "main_interlude_list_scroll": 1
+                            }
+                          },
+                          "initial_scene": {
+                            "const": "main_interlude_list"
+                          },
+                          "stop_at": {
+                            "const": {
+                              "kind": "after_effect",
+                              "action_ref": "main_interlude_list_scroll"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "else": {
+                    "if": {
+                      "properties": {
+                        "team_edits": {
+                          "const": [
+                            {
+                              "kind": "home_open_main_interlude"
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "stop_at": {
+                          "const": "home_entry_opened_then_observe"
+                        },
+                        "trial": {
+                          "properties": {
+                            "max_inputs": {
+                              "const": 1
+                            },
+                            "leaf_limits": {
+                              "const": {
+                                "home_open_main_interlude": 1
+                              }
+                            },
+                            "initial_scene": {
+                              "const": "home"
+                            },
+                            "stop_at": {
+                              "const": {
+                                "kind": "after_effect",
+                                "action_ref": "home_open_main_interlude"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "else": {
+                      "if": {
+                        "properties": {
+                          "team_edits": {
+                            "const": [
+                              {
+                                "kind": "home_list_scroll"
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "then": {
+                        "properties": {
+                          "stop_at": {
+                            "const": "home_list_scrolled_then_observe"
+                          },
+                          "trial": {
+                            "properties": {
+                              "max_inputs": {
+                                "const": 1
+                              },
+                              "leaf_limits": {
+                                "const": {
+                                  "home_list_scroll": 1
+                                }
+                              },
+                              "initial_scene": {
+                                "const": "home"
+                              },
+                              "stop_at": {
+                                "const": {
+                                  "kind": "after_effect",
+                                  "action_ref": "home_list_scroll"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "else": {
+                        "properties": {
+                          "trial": {
+                            "properties": {
+                              "initial_scene": {
+                                "enum": [
+                                  "team_confirmation",
+                                  "team_formation_configuration"
+                                ]
+                              },
+                              "leaf_limits": {
+                                "propertyNames": {
+                                  "pattern": "^team_"
+                                }
+                              }
+                            }
+                          },
+                          "stop_at": {
+                            "enum": [
+                              "team_layout_corrected_then_observe",
+                              "team_preparation_opened_then_observe"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "max_frames": {
+            "minimum": 1,
+            "maximum": 60
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "local_execution"
+        ],
+        "properties": {
+          "local_execution": {
+            "required": [
+              "team_edits"
+            ],
+            "properties": {
+              "team_edits": {
+                "enum": [
+                  [
+                    {
+                      "kind": "dismiss_login_bonus"
+                    }
+                  ],
+                  [
+                    {
+                      "kind": "home_list_scroll"
+                    }
+                  ],
+                  [
+                    {
+                      "kind": "home_open_main_interlude"
+                    }
+                  ],
+                  [
+                    {
+                      "kind": "main_interlude_list_scroll"
+                    }
+                  ]
+                ]
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "device_config": {
+            "required": [
+              "capture_encoding"
+            ],
+            "properties": {
+              "capture_encoding": {
+                "const": "mumu_native_rgba_v1"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

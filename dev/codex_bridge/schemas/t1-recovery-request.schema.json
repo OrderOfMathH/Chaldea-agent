@@ -1,0 +1,878 @@
+{
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "automata-t1-recovery-request06-1"
+    },
+    "purpose": {
+      "enum": [
+        "recovery",
+        "reentry"
+      ]
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "task_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "run_family": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding": {
+          "type": "object",
+          "description": "Original contract snapshot; exact equality checked against original Store, never caller truth."
+        },
+        "run_generation": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "task_binding": {
+          "type": "object",
+          "properties": {
+            "session_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "plan_sha256": {
+              "type": "string",
+              "minLength": 1
+            },
+            "quest_attempt_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "session_id",
+            "plan_sha256",
+            "quest_attempt_id"
+          ],
+          "additionalProperties": false
+        },
+        "scope": {
+          "type": "object",
+          "description": "Original contract snapshot; exact equality checked against original Store, never caller truth."
+        },
+        "owner": {
+          "type": "object",
+          "description": "Original contract snapshot; exact equality checked against original Store, never caller truth."
+        },
+        "device": {
+          "type": "object",
+          "description": "Original contract snapshot; exact equality checked against original Store, never caller truth."
+        },
+        "device_session_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "collector_generation": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "party_generation": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "card_generation": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "clock": {
+          "type": "object",
+          "properties": {
+            "host_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "boot_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "domain_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "unit": {
+              "const": "ms"
+            }
+          },
+          "required": [
+            "host_id",
+            "boot_id",
+            "domain_id",
+            "unit"
+          ],
+          "additionalProperties": false
+        },
+        "stop_stamp": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "integer",
+              "minimum": 0
+            }
+          ]
+        },
+        "launch_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "family_stop_stamps": {
+          "type": "object",
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "integer",
+                "minimum": 0
+              }
+            ]
+          }
+        }
+      },
+      "required": [
+        "task_id",
+        "run_family",
+        "binding",
+        "run_generation",
+        "task_binding",
+        "scope",
+        "owner",
+        "device",
+        "device_session_id",
+        "collector_generation",
+        "party_generation",
+        "card_generation",
+        "clock",
+        "stop_stamp",
+        "launch_sha256",
+        "family_stop_stamps"
+      ],
+      "additionalProperties": false
+    },
+    "checkpoint": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "cursor": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "used_actions_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "retry_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "kind": {
+              "const": "pre_attack"
+            },
+            "operation_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "action_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "cursor",
+            "used_actions_sha256",
+            "retry_sha256",
+            "kind",
+            "operation_id",
+            "action_sha256"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "cursor": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "used_actions_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "retry_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "kind": {
+              "const": "reentry"
+            },
+            "reason": {
+              "enum": [
+                "local_reentry_required_missing_cards",
+                "local_reentry_required_exhausted"
+              ]
+            },
+            "state_version": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "cursor",
+            "used_actions_sha256",
+            "retry_sha256",
+            "kind",
+            "reason",
+            "state_version"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "allocation": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "automata-t1-recovery-ceiling06-1"
+        },
+        "lifecycle": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "close": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                },
+                "launch": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "failure_branch": {
+                  "enum": [
+                    "critical",
+                    "break",
+                    "either",
+                    "probe"
+                  ]
+                },
+                "stop_at": {
+                  "enum": [
+                    "absence",
+                    "launch",
+                    "reconciled"
+                  ]
+                },
+                "local_timing_policy": {
+                  "type": "object",
+                  "properties": {
+                    "confidence": {
+                      "type": "number",
+                      "minimum": 0.95,
+                      "maximum": 1
+                    },
+                    "stable_frames": {
+                      "type": "integer",
+                      "minimum": 2,
+                      "maximum": 100
+                    },
+                    "stable_ms": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "max_gap_ms": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 1500
+                    },
+                    "max_age_ms": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 1500
+                    },
+                    "deadline_ms": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 120000
+                    },
+                    "exit_timeout_ms": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 30000
+                    },
+                    "close_not_after_ms": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "required": [
+                    "confidence",
+                    "stable_frames",
+                    "stable_ms",
+                    "max_gap_ms",
+                    "max_age_ms",
+                    "deadline_ms",
+                    "exit_timeout_ms",
+                    "close_not_after_ms"
+                  ],
+                  "additionalProperties": false
+                },
+                "timing_basis": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "bounded_calibration",
+                        "accepted_measurement"
+                      ]
+                    },
+                    "reference": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "fields": {
+                      "type": "object",
+                      "properties": {
+                        "confidence": {
+                          "type": "object",
+                          "properties": {
+                            "value": {
+                              "type": "number",
+                              "minimum": 0.95,
+                              "maximum": 1
+                            },
+                            "unit": {
+                              "const": "ratio"
+                            },
+                            "source_ref": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "value",
+                            "unit",
+                            "source_ref"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "stable_frames": {
+                          "type": "object",
+                          "properties": {
+                            "value": {
+                              "type": "integer",
+                              "minimum": 2,
+                              "maximum": 100
+                            },
+                            "unit": {
+                              "const": "frames"
+                            },
+                            "source_ref": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "value",
+                            "unit",
+                            "source_ref"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "stable_ms": {
+                          "type": "object",
+                          "properties": {
+                            "value": {
+                              "type": "number",
+                              "exclusiveMinimum": 0
+                            },
+                            "unit": {
+                              "const": "ms"
+                            },
+                            "source_ref": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "value",
+                            "unit",
+                            "source_ref"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "max_gap_ms": {
+                          "type": "object",
+                          "properties": {
+                            "value": {
+                              "type": "number",
+                              "exclusiveMinimum": 0,
+                              "maximum": 1500
+                            },
+                            "unit": {
+                              "const": "ms"
+                            },
+                            "source_ref": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "value",
+                            "unit",
+                            "source_ref"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "max_age_ms": {
+                          "type": "object",
+                          "properties": {
+                            "value": {
+                              "type": "number",
+                              "exclusiveMinimum": 0,
+                              "maximum": 1500
+                            },
+                            "unit": {
+                              "const": "ms"
+                            },
+                            "source_ref": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "value",
+                            "unit",
+                            "source_ref"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "deadline_ms": {
+                          "type": "object",
+                          "properties": {
+                            "value": {
+                              "type": "number",
+                              "exclusiveMinimum": 0,
+                              "maximum": 120000
+                            },
+                            "unit": {
+                              "const": "ms"
+                            },
+                            "source_ref": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "value",
+                            "unit",
+                            "source_ref"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "exit_timeout_ms": {
+                          "type": "object",
+                          "properties": {
+                            "value": {
+                              "type": "number",
+                              "exclusiveMinimum": 0,
+                              "maximum": 30000
+                            },
+                            "unit": {
+                              "const": "ms"
+                            },
+                            "source_ref": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "value",
+                            "unit",
+                            "source_ref"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "close_not_after_ms": {
+                          "type": "object",
+                          "properties": {
+                            "value": {
+                              "type": "number",
+                              "exclusiveMinimum": 0
+                            },
+                            "unit": {
+                              "const": "ms"
+                            },
+                            "source_ref": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "value",
+                            "unit",
+                            "source_ref"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "confidence",
+                        "stable_frames",
+                        "stable_ms",
+                        "max_gap_ms",
+                        "max_age_ms",
+                        "deadline_ms",
+                        "exit_timeout_ms",
+                        "close_not_after_ms"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "reference",
+                    "fields"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "close",
+                "launch",
+                "failure_branch",
+                "stop_at",
+                "local_timing_policy",
+                "timing_basis"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "navigation": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "max_inputs": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                },
+                "leaf_limits": {
+                  "type": "object",
+                  "properties": {
+                    "recovery_continue": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "minProperties": 1
+                },
+                "costs": {
+                  "type": "object",
+                  "properties": {
+                    "ap": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 10000
+                    },
+                    "entries": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 10000
+                    },
+                    "retreats": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 10000
+                    },
+                    "refills": {
+                      "const": 0
+                    },
+                    "quartz": {
+                      "const": 0
+                    },
+                    "command_spells": {
+                      "const": 0
+                    }
+                  },
+                  "required": [
+                    "ap",
+                    "entries",
+                    "retreats",
+                    "refills",
+                    "quartz",
+                    "command_spells"
+                  ],
+                  "additionalProperties": false
+                },
+                "initial_scene": {
+                  "enum": [
+                    "continue_battle"
+                  ]
+                },
+                "stop_at": {
+                  "const": {
+                    "kind": "scope_success"
+                  }
+                }
+              },
+              "required": [
+                "max_inputs",
+                "leaf_limits",
+                "costs",
+                "initial_scene",
+                "stop_at"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "reentry": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "max_inputs": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                },
+                "leaf_limits": {
+                  "type": "object",
+                  "properties": {
+                    "open_battle_menu": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100
+                    },
+                    "choose_retreat": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100
+                    },
+                    "confirm_retreat": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100
+                    },
+                    "open_same_quest": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100
+                    },
+                    "refresh_support": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100
+                    },
+                    "select_support": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100
+                    },
+                    "enter_quest": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100
+                    },
+                    "support_details": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100
+                    },
+                    "support_return": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100
+                    },
+                    "support_scroll": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100
+                    },
+                    "support_skill_panel": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "minProperties": 1
+                },
+                "costs": {
+                  "type": "object",
+                  "properties": {
+                    "ap": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 10000
+                    },
+                    "entries": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 10000
+                    },
+                    "retreats": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 10000
+                    },
+                    "refills": {
+                      "const": 0
+                    },
+                    "quartz": {
+                      "const": 0
+                    },
+                    "command_spells": {
+                      "const": 0
+                    }
+                  },
+                  "required": [
+                    "ap",
+                    "entries",
+                    "retreats",
+                    "refills",
+                    "quartz",
+                    "command_spells"
+                  ],
+                  "additionalProperties": false
+                },
+                "initial_scene": {
+                  "enum": [
+                    "battle_cards",
+                    "battle_attack_marker"
+                  ]
+                },
+                "stop_at": {
+                  "const": {
+                    "kind": "scope_success"
+                  }
+                }
+              },
+              "required": [
+                "max_inputs",
+                "leaf_limits",
+                "costs",
+                "initial_scene",
+                "stop_at"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "post_enter": {
+          "const": "pause_reconcile_no_transfer"
+        }
+      },
+      "required": [
+        "schema",
+        "lifecycle",
+        "navigation",
+        "reentry",
+        "post_enter"
+      ],
+      "additionalProperties": false,
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "title": "t1-recovery-ceiling.schema.json",
+      "description": "Shape only; original runtime, family budget, exact CAS and timing acceptance remain mandatory."
+    },
+    "expected_family_budget_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "family_total": {
+      "type": "object",
+      "description": "Original contract snapshot; exact equality checked against original Store, never caller truth."
+    },
+    "expires": {
+      "type": "object",
+      "properties": {
+        "host_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "boot_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "domain_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit": {
+          "const": "ms"
+        },
+        "now_ms": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "host_id",
+        "boot_id",
+        "domain_id",
+        "unit",
+        "now_ms"
+      ],
+      "additionalProperties": false
+    },
+    "user_source": {
+      "type": "object",
+      "properties": {
+        "operator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "user_authorization_ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "operator",
+        "user_authorization_ref"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema",
+    "purpose",
+    "context",
+    "checkpoint",
+    "allocation",
+    "expected_family_budget_sha256",
+    "family_total",
+    "expires",
+    "user_source"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "t1-recovery-request.schema.json",
+  "description": "Shape only; original runtime, family budget, exact CAS and timing acceptance remain mandatory."
+}

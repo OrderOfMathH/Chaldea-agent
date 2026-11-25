@@ -1,0 +1,15 @@
+# BBC File -> run test code. Offline configuration preview only.
+import sys
+import importlib
+from pathlib import Path
+_automata_root = Path.cwd().parent.parent
+if not (_automata_root / 'card_preview.py').is_file():
+    raise RuntimeError('Use isolated runtime/BBchannel working directory')
+if getattr(self, '_automata_cards_window', None) is not None:
+    raise RuntimeError('Close existing cards panel before reloading')
+sys.path.insert(0, str(_automata_root))
+import card_rules
+import card_preview
+importlib.reload(card_rules)
+importlib.reload(card_preview)
+card_preview.install(self, _automata_root)

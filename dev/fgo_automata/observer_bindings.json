@@ -1,0 +1,10 @@
+{
+  "source": "manual_current_screen_2026-10-17",
+  "wave": 1,
+  "turn": 1,
+  "bindings": [
+    {"party_member_id": "support_louhi", "bbc_name": "娄希", "is_support": true},
+    {"party_member_id": "main_alice", "bbc_name": "久远寺有珠", "is_support": false},
+    {"party_member_id": "ibuki", "bbc_name": "伊吹童子(Berserker)", "is_support": false}
+  ]
+}

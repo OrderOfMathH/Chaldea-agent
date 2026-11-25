@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "automata-entry-trial-transfer-input06-1"
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "schema",
+    "task_id",
+    "request_id"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

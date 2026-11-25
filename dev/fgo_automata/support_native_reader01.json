@@ -1,0 +1,8 @@
+{
+  "module": "support_native_overlap01",
+  "code_sha256": "f9f729c2eaa0ac423b44cef611c27e2104d96f8627f452d0301fcbbd2d87a575",
+  "reader_module": "support_fields03_v4",
+  "reader_code_sha256": "55f96e45235c2b5fa2263e24eaf1afc3cfa945c1e30ba40997155888572c3bc9",
+  "assets_path": "recognition/support_navigation03/releases/v3/manifest.json",
+  "assets_sha256": "016919e1fd7eb00cc6debc27f6dc35450f0129da1bd0492dc443bed8d554c5bc"
+}

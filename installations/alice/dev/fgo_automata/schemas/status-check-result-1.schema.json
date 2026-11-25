@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:chaldea:automata-status-check-result-1",
+  "type": "object",
+  "required": ["schema_version", "rule_id", "outcome", "evidence_scope", "conditions", "reasons", "execution_eligible", "device_dispatch"],
+  "properties": {
+    "schema_version": {"const": "automata-status-check-result-1"},
+    "rule_id": {"type": ["string", "null"]},
+    "outcome": {"enum": ["pass", "fail", "unknown"]},
+    "evidence_scope": {"enum": ["offline_fixture", "unverified_candidate"]},
+    "conditions": {"type": "array", "items": {"type": "object", "required": ["condition_id", "outcome"], "properties": {
+      "condition_id": {"type": "string"}, "outcome": {"enum": ["pass", "fail", "unknown"]},
+      "reason": {"type": ["string", "null"]}
+    }}},
+    "reasons": {"type": "array", "items": {"type": "string"}},
+    "binding": {"type": "object"}, "gate_binding": {"type": "object"},
+    "target": {"type": "object"}, "clock": {"type": "object"},
+    "evidence_id": {"type": "string"},
+    "mechanism_attribution": {"const": "not_inferred"},
+    "execution_eligible": {"const": false}, "device_dispatch": {"const": false}
+  }
+}

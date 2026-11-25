@@ -1,0 +1,90 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "automata-owned-host-request-1"
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "method": {
+      "enum": [
+        "capabilities",
+        "status",
+        "read_latest_publication",
+        "get_receipt",
+        "get_effect"
+      ]
+    },
+    "args": {
+      "type": "object"
+    },
+    "expected_owner": {
+      "type": "object",
+      "properties": {
+        "owner_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "device_session_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "lease_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "lease_generation": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "host_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "boot_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "domain_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "owner_id",
+        "device_session_id",
+        "lease_id",
+        "lease_generation",
+        "host_id",
+        "boot_id",
+        "domain_id"
+      ],
+      "additionalProperties": false
+    },
+    "read_only": {
+      "const": true
+    }
+  },
+  "required": [
+    "schema_version",
+    "request_id",
+    "idempotency_key",
+    "method",
+    "args",
+    "expected_owner",
+    "read_only"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

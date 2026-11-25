@@ -1,0 +1,79 @@
+{
+  "type": "object",
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "plan_sha256": {
+      "type": "string",
+      "minLength": 1
+    },
+    "quest_attempt_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "wave": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "turn": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "schema_version": {
+      "const": "automata-bridge-observation-1"
+    },
+    "evidence_kind": {
+      "const": "synthetic_test_double"
+    },
+    "frame_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "captured_at": {
+      "type": "number"
+    },
+    "party_generation": {
+      "type": "integer"
+    },
+    "card_generation": {
+      "type": "integer"
+    },
+    "party_slots": {
+      "type": "object"
+    },
+    "front": {
+      "type": "object"
+    },
+    "field_evidence": {
+      "type": "object"
+    },
+    "cards": {
+      "type": "array"
+    },
+    "scene": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "evidence_kind",
+    "session_id",
+    "plan_sha256",
+    "quest_attempt_id",
+    "wave",
+    "turn",
+    "frame_id",
+    "captured_at",
+    "party_generation",
+    "card_generation",
+    "party_slots",
+    "front",
+    "cards",
+    "field_evidence",
+    "scene"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

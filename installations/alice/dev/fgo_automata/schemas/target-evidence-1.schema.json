@@ -1,0 +1,292 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:chaldea:automata-target-evidence-1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "binding",
+    "clock",
+    "sampling",
+    "enemies",
+    "roster_complete"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "automata-target-evidence-1"
+    },
+    "binding": {
+      "type": "object",
+      "properties": {
+        "plan_sha256": {
+          "$ref": "#/$defs/text"
+        },
+        "plan_id": {
+          "$ref": "#/$defs/text"
+        },
+        "revision": {
+          "$ref": "#/$defs/count"
+        },
+        "checkpoint_id": {
+          "$ref": "#/$defs/text"
+        },
+        "turn_id": {
+          "$ref": "#/$defs/text"
+        },
+        "wave": {
+          "$ref": "#/$defs/count"
+        },
+        "battle_turn": {
+          "$ref": "#/$defs/count"
+        },
+        "phase": {
+          "$ref": "#/$defs/text"
+        },
+        "event_kind": {
+          "$ref": "#/$defs/text"
+        },
+        "event_id": {
+          "$ref": "#/$defs/text"
+        },
+        "event_ms": {
+          "$ref": "#/$defs/number"
+        },
+        "operation_id": {
+          "$ref": "#/$defs/text"
+        },
+        "action_ref": {
+          "$ref": "#/$defs/text"
+        },
+        "attack_id": {
+          "$ref": "#/$defs/text"
+        },
+        "break_id": {
+          "$ref": "#/$defs/text"
+        },
+        "enemy_action_id": {
+          "$ref": "#/$defs/text"
+        },
+        "attempt_id": {
+          "$ref": "#/$defs/text"
+        },
+        "collector_generation": {
+          "$ref": "#/$defs/text"
+        },
+        "identity_generation": {
+          "$ref": "#/$defs/count"
+        },
+        "selection_id": {
+          "$ref": "#/$defs/text"
+        },
+        "appearance_id": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "target": {
+      "type": "object",
+      "properties": {
+        "side": {
+          "enum": [
+            "ally",
+            "enemy",
+            null
+          ]
+        },
+        "role_ref": {
+          "$ref": "#/$defs/text"
+        },
+        "entity_id": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "clock": {
+      "type": "object",
+      "properties": {
+        "host_id": {
+          "$ref": "#/$defs/text"
+        },
+        "boot_id": {
+          "$ref": "#/$defs/text"
+        },
+        "domain": {
+          "$ref": "#/$defs/text"
+        },
+        "unit": {
+          "enum": [
+            "ms",
+            null
+          ]
+        }
+      }
+    },
+    "sampling": {
+      "type": "object",
+      "properties": {
+        "captured_ms": {
+          "$ref": "#/$defs/number"
+        },
+        "published_ms": {
+          "$ref": "#/$defs/number"
+        },
+        "frame_id": {
+          "$ref": "#/$defs/text"
+        },
+        "frame_sha256": {
+          "$ref": "#/$defs/text"
+        },
+        "roi": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/count"
+          }
+        },
+        "coverage": {
+          "enum": [
+            "complete",
+            "partial",
+            "unknown",
+            null
+          ]
+        },
+        "settled": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "stable_frames": {
+          "$ref": "#/$defs/count"
+        },
+        "algorithm_revision": {
+          "$ref": "#/$defs/text"
+        },
+        "evidence_id": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "condition_id": {
+            "$ref": "#/$defs/text"
+          },
+          "state_ref": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "proof_kind": {
+            "$ref": "#/$defs/text"
+          },
+          "effect_ref": {
+            "$ref": "#/$defs/text"
+          },
+          "presence": {
+            "enum": [
+              "present",
+              "absent",
+              "unknown",
+              null
+            ]
+          },
+          "effect_result": {
+            "enum": [
+              "success",
+              "failure",
+              "unknown",
+              null
+            ]
+          },
+          "instance_ids": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "stacks": {
+            "$ref": "#/$defs/count"
+          },
+          "value": {
+            "$ref": "#/$defs/number"
+          }
+        }
+      }
+    },
+    "roster_complete": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "focus_entity_id": {
+      "$ref": "#/$defs/text"
+    },
+    "dialog_entity_id": {
+      "$ref": "#/$defs/text"
+    },
+    "enemies": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "object",
+        "properties": {
+          "enemy_ref": {
+            "$ref": "#/$defs/text"
+          },
+          "wave": {
+            "$ref": "#/$defs/count"
+          },
+          "appearance_id": {
+            "$ref": "#/$defs/text"
+          },
+          "entity_id": {
+            "$ref": "#/$defs/text"
+          },
+          "screen_position": {
+            "$ref": "#/$defs/count"
+          },
+          "selectable": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "number": {
+      "type": [
+        "number",
+        "null"
+      ]
+    }
+  }
+}

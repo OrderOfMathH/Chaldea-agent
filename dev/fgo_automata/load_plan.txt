@@ -1,0 +1,37 @@
+# BBC File -> run test code. Configuration editor only, no device actions.
+import sys
+import importlib
+from pathlib import Path
+_automata_root = Path.cwd().parent.parent
+if not (_automata_root / 'plan_editor.py').is_file():
+    raise RuntimeError('Use isolated runtime/BBchannel working directory')
+if getattr(self, '_automata_plan_window', None) is not None:
+    raise RuntimeError('Close existing plan editor before reloading')
+if str(_automata_root) not in sys.path:
+    sys.path.insert(0, str(_automata_root))
+import turn_plan
+import plan_editor
+importlib.reload(turn_plan)
+if (_automata_root / 'catalog' / 'sample.json').is_file():
+    import atlas_catalog
+    import loadout
+    import visual_model
+    import visual_workbench
+    importlib.reload(atlas_catalog)
+    importlib.reload(loadout)
+    importlib.reload(visual_model)
+    importlib.reload(visual_workbench)
+    import script_input
+    import chaldea_share
+    import execution_handoff
+    import bbc_wire
+    import execution_contract
+    import script_panel
+    importlib.reload(script_input)
+    importlib.reload(chaldea_share)
+    importlib.reload(execution_handoff)
+    importlib.reload(bbc_wire)
+    importlib.reload(execution_contract)
+    importlib.reload(script_panel)
+importlib.reload(plan_editor)
+plan_editor.install(self, _automata_root)

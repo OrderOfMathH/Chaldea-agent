@@ -1,0 +1,7 @@
+{
+  "module": "login_bonus_waxing03_v1",
+  "class": "WaxingMoonLoginBonus03",
+  "code_sha256": "0cb8ce5b67767c6919ce22ba1320bc9a516d8b5bcf0770f5ecd0daad8fcc5dee",
+  "assets_path": "recognition/login_bonus_waxing03_v1/manifest.json",
+  "assets_sha256": "894c6da453f3d8894eded68d5171969d9c3c24616567f8a37228ce7d2d14a5b8"
+}

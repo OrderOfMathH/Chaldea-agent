@@ -1,0 +1,30 @@
+[
+  {
+    "archive_path": "dev/fgo_automata/evidence/i1-s0-live02-20261124/receipt.json",
+    "sha256": "dede14b2d60fc9ba488391c32d7ad54b2d981aa4b99b99c98948c4ab0470e7ae"
+  },
+  {
+    "archive_path": "dev/fgo_automata/evidence/i1-s1-live01-20261124/receipt.json",
+    "sha256": "3f145e9f070526356197be77c98b16617be62002d8ccded69e2545a1efb96068"
+  },
+  {
+    "archive_path": "dev/fgo_automata/evidence/i1-s2-live01-20261125/receipt.json",
+    "sha256": "9f57959f17e7c62bfdfef30023e1a131bc867b0594acbc5941c3f878d4f17ef8"
+  },
+  {
+    "archive_path": "dev/fgo_automata/evidence/i1-s2-open-review-live01-20261125/receipt.json",
+    "sha256": "7aebe018105d57e2325e3498e115a1f6a46f96120e69e6a45f703ef0a50c321b"
+  },
+  {
+    "archive_path": "dev/fgo_automata/evidence/rider-one-20261124/current-round/verified-run.json",
+    "sha256": "6b1ea1a619e372017423c9dc6daf8635353d623701531acfc99e1bca40b2926c"
+  },
+  {
+    "archive_path": "dev/fgo_automata/evidence/i1-s2-open-review-accept04-20261125/receipt-r1-C.json",
+    "sha256": "4fb3cada67ddeb25c2e4b3c279f0c2997fe86225779be29867bea7927813d93f"
+  },
+  {
+    "archive_path": "dev/fgo_automata/evidence/i1-s2-open-review-accept04-20261125/receipt-v3-A.json",
+    "sha256": "39ff391a5bc49013d163c18d8c8ce7b69861bdad012594c92badde9256824cac"
+  }
+]

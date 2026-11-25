@@ -1,0 +1,130 @@
+{
+  "schema_version": "automata-plan-1",
+  "plan_id": "status-case-c-draft",
+  "revision": 1,
+  "executable": false,
+  "title": "草稿C：指定技能逐效果成功",
+  "party": [
+    {
+      "party_member_id": "pending-member",
+      "display_name": "",
+      "initial_slot": null,
+      "is_support": null
+    }
+  ],
+  "turns": [
+    {
+      "turn_id": "85b431c61b7e473a87337714c4f2c44b",
+      "turn": 1,
+      "wave": 1,
+      "regular_actions": null,
+      "groups": [],
+      "sl_actions": null,
+      "result_requirements": {
+        "require_break": null,
+        "break_target": null
+      }
+    }
+  ],
+  "inactive_turns": [],
+  "recovery": {
+    "missing_cards": "retreat_and_restart_quest",
+    "unknown_observation": "pause_for_review",
+    "failed_attempt": "retry_groups_then_next_sl_skill",
+    "exhausted": "retreat_and_restart_quest"
+  },
+  "status_rules": {
+    "schema_version": "automata-status-rules-1",
+    "plan_binding": {
+      "plan_id": "status-case-c-draft",
+      "revision": 1,
+      "semantic_sha256": null
+    },
+    "rules": [
+      {
+        "rule_id": "case-c-draft-rule",
+        "enabled": null,
+        "intent": "指定技能逐效果成功",
+        "checkpoint": {
+          "checkpoint_id": null,
+          "turn_id": null,
+          "wave": null,
+          "battle_turn": null,
+          "phase": "skill_resolution",
+          "event": {
+            "kind": "after_skill_effect",
+            "action_ref": null,
+            "operation_id": null,
+            "skill_ref": null,
+            "attack_id": null,
+            "break_id": null,
+            "enemy_action_id": null
+          }
+        },
+        "target": {
+          "side": null,
+          "role_ref": null,
+          "entity_ref": null
+        },
+        "condition": {
+          "condition_id": "case-c-condition",
+          "op": "all",
+          "state": null,
+          "children": [
+            {
+              "condition_id": "effect-pending",
+              "op": "effect_succeeded",
+              "effect_ref": null
+            }
+          ],
+          "effect_ref": null,
+          "metric": null,
+          "compare": null,
+          "value": null
+        },
+        "requirements": {
+          "baseline_checkpoint_id": null,
+          "max_age_ms": null,
+          "baseline_max_age_ms": null,
+          "min_frames": null,
+          "coverage": null,
+          "settled_required": null,
+          "decision_deadline_ms": null
+        },
+        "recovery": {
+          "domain": "after_skill",
+          "checkpoint_ref": null,
+          "window_status": "pending",
+          "window_evidence_ref": null,
+          "max_elapsed_ms": null,
+          "already_effective_action_refs": null,
+          "retained_state_refs": null,
+          "replay_action_refs": null,
+          "perturbation": {
+            "kind": null,
+            "action_refs": null,
+            "group_refs": null
+          },
+          "budget": {
+            "mode": "pending",
+            "limit": null,
+            "same_result_limit": null
+          },
+          "repeat_changes_result": "unknown"
+        },
+        "branches": {
+          "pass": "continue",
+          "fail": "configured_sl",
+          "unknown": "pause"
+        }
+      }
+    ],
+    "source": {
+      "kind": "user_case_hypothesis",
+      "case": "C",
+      "game_mechanism_verified": false,
+      "exact_target_and_state_not_supplied": true,
+      "condition_candidates": null
+    }
+  }
+}

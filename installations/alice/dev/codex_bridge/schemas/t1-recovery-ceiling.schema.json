@@ -1,0 +1,564 @@
+{
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "automata-t1-recovery-ceiling06-1"
+    },
+    "lifecycle": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "close": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "launch": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "failure_branch": {
+              "enum": [
+                "critical",
+                "break",
+                "either",
+                "probe"
+              ]
+            },
+            "stop_at": {
+              "enum": [
+                "absence",
+                "launch",
+                "reconciled"
+              ]
+            },
+            "local_timing_policy": {
+              "type": "object",
+              "properties": {
+                "confidence": {
+                  "type": "number",
+                  "minimum": 0.95,
+                  "maximum": 1
+                },
+                "stable_frames": {
+                  "type": "integer",
+                  "minimum": 2,
+                  "maximum": 100
+                },
+                "stable_ms": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "max_gap_ms": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 1500
+                },
+                "max_age_ms": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 1500
+                },
+                "deadline_ms": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 120000
+                },
+                "exit_timeout_ms": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 30000
+                },
+                "close_not_after_ms": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              },
+              "required": [
+                "confidence",
+                "stable_frames",
+                "stable_ms",
+                "max_gap_ms",
+                "max_age_ms",
+                "deadline_ms",
+                "exit_timeout_ms",
+                "close_not_after_ms"
+              ],
+              "additionalProperties": false
+            },
+            "timing_basis": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "bounded_calibration",
+                    "accepted_measurement"
+                  ]
+                },
+                "reference": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "fields": {
+                  "type": "object",
+                  "properties": {
+                    "confidence": {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "type": "number",
+                          "minimum": 0.95,
+                          "maximum": 1
+                        },
+                        "unit": {
+                          "const": "ratio"
+                        },
+                        "source_ref": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "unit",
+                        "source_ref"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "stable_frames": {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "type": "integer",
+                          "minimum": 2,
+                          "maximum": 100
+                        },
+                        "unit": {
+                          "const": "frames"
+                        },
+                        "source_ref": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "unit",
+                        "source_ref"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "stable_ms": {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        "unit": {
+                          "const": "ms"
+                        },
+                        "source_ref": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "unit",
+                        "source_ref"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "max_gap_ms": {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 1500
+                        },
+                        "unit": {
+                          "const": "ms"
+                        },
+                        "source_ref": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "unit",
+                        "source_ref"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "max_age_ms": {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 1500
+                        },
+                        "unit": {
+                          "const": "ms"
+                        },
+                        "source_ref": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "unit",
+                        "source_ref"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "deadline_ms": {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 120000
+                        },
+                        "unit": {
+                          "const": "ms"
+                        },
+                        "source_ref": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "unit",
+                        "source_ref"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "exit_timeout_ms": {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 30000
+                        },
+                        "unit": {
+                          "const": "ms"
+                        },
+                        "source_ref": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "unit",
+                        "source_ref"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "close_not_after_ms": {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        "unit": {
+                          "const": "ms"
+                        },
+                        "source_ref": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "unit",
+                        "source_ref"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "confidence",
+                    "stable_frames",
+                    "stable_ms",
+                    "max_gap_ms",
+                    "max_age_ms",
+                    "deadline_ms",
+                    "exit_timeout_ms",
+                    "close_not_after_ms"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "kind",
+                "reference",
+                "fields"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "close",
+            "launch",
+            "failure_branch",
+            "stop_at",
+            "local_timing_policy",
+            "timing_basis"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "navigation": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "max_inputs": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "leaf_limits": {
+              "type": "object",
+              "properties": {
+                "recovery_continue": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                }
+              },
+              "required": [],
+              "additionalProperties": false,
+              "minProperties": 1
+            },
+            "costs": {
+              "type": "object",
+              "properties": {
+                "ap": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000
+                },
+                "entries": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000
+                },
+                "retreats": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000
+                },
+                "refills": {
+                  "const": 0
+                },
+                "quartz": {
+                  "const": 0
+                },
+                "command_spells": {
+                  "const": 0
+                }
+              },
+              "required": [
+                "ap",
+                "entries",
+                "retreats",
+                "refills",
+                "quartz",
+                "command_spells"
+              ],
+              "additionalProperties": false
+            },
+            "initial_scene": {
+              "enum": [
+                "continue_battle"
+              ]
+            },
+            "stop_at": {
+              "const": {
+                "kind": "scope_success"
+              }
+            }
+          },
+          "required": [
+            "max_inputs",
+            "leaf_limits",
+            "costs",
+            "initial_scene",
+            "stop_at"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "reentry": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "max_inputs": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "leaf_limits": {
+              "type": "object",
+              "properties": {
+                "open_battle_menu": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                },
+                "choose_retreat": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                },
+                "confirm_retreat": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                },
+                "open_same_quest": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                },
+                "refresh_support": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                },
+                "select_support": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                },
+                "enter_quest": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                },
+                "support_details": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                },
+                "support_return": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                },
+                "support_scroll": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                },
+                "support_skill_panel": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                }
+              },
+              "required": [],
+              "additionalProperties": false,
+              "minProperties": 1
+            },
+            "costs": {
+              "type": "object",
+              "properties": {
+                "ap": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000
+                },
+                "entries": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000
+                },
+                "retreats": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000
+                },
+                "refills": {
+                  "const": 0
+                },
+                "quartz": {
+                  "const": 0
+                },
+                "command_spells": {
+                  "const": 0
+                }
+              },
+              "required": [
+                "ap",
+                "entries",
+                "retreats",
+                "refills",
+                "quartz",
+                "command_spells"
+              ],
+              "additionalProperties": false
+            },
+            "initial_scene": {
+              "enum": [
+                "battle_cards",
+                "battle_attack_marker"
+              ]
+            },
+            "stop_at": {
+              "const": {
+                "kind": "scope_success"
+              }
+            }
+          },
+          "required": [
+            "max_inputs",
+            "leaf_limits",
+            "costs",
+            "initial_scene",
+            "stop_at"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "post_enter": {
+      "const": "pause_reconcile_no_transfer"
+    }
+  },
+  "required": [
+    "schema",
+    "lifecycle",
+    "navigation",
+    "reentry",
+    "post_enter"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "t1-recovery-ceiling.schema.json",
+  "description": "Shape only; original runtime, family budget, exact CAS and timing acceptance remain mandatory."
+}

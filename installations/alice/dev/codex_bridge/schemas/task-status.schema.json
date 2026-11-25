@@ -1,0 +1,133 @@
+{
+  "type": "object",
+  "required": [
+    "schema_version",
+    "task_id",
+    "status",
+    "binding",
+    "mode",
+    "execution_session_created",
+    "request_record_created",
+    "task_created",
+    "device_dispatch",
+    "game_actions",
+    "progress",
+    "model_actual_evidence"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "automata-managed-task-1"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "status": {
+      "enum": [
+        "blocked",
+        "initializing",
+        "ready_offline",
+        "review_only",
+        "trial_waiting_owner",
+        "awaiting_effect",
+        "paused",
+        "reconciliation_required",
+        "completed",
+        "failed",
+        "stopped"
+      ]
+    },
+    "binding": {
+      "type": "object",
+      "properties": {
+        "saved_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "file_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "plan_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "plan_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {},
+        "scope": {
+          "type": "object",
+          "properties": {
+            "first_turn": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "last_turn": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "plan_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "first_turn",
+            "last_turn",
+            "plan_sha256"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "saved_path",
+        "file_sha256",
+        "plan_sha256",
+        "plan_id",
+        "revision",
+        "scope"
+      ],
+      "additionalProperties": false
+    },
+    "mode": {
+      "enum": [
+        "production",
+        "offline",
+        "offline_review",
+        "trial",
+        "offline_t1"
+      ]
+    },
+    "execution_session_created": {
+      "type": "boolean"
+    },
+    "request_record_created": {
+      "type": "boolean"
+    },
+    "task_created": {
+      "type": "boolean"
+    },
+    "device_dispatch": {
+      "const": false
+    },
+    "game_actions": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "progress": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "model_actual_evidence": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

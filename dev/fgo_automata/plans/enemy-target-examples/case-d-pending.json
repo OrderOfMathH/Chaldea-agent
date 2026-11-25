@@ -1,0 +1,169 @@
+{
+  "schema_version": "automata-plan-1",
+  "plan_id": "case-d-retirement-pending",
+  "revision": 1,
+  "executable": false,
+  "title": "案例D：水提妈退场与冠呆补位（待确认）",
+  "party": [
+    {
+      "party_member_id": "pending-retiree",
+      "display_name": "水提妈（昵称，身份待确认）",
+      "initial_slot": null,
+      "data_ref": null
+    },
+    {
+      "party_member_id": "pending-entrant",
+      "display_name": "冠呆（昵称，身份待确认）",
+      "initial_slot": null,
+      "data_ref": null
+    }
+  ],
+  "turns": [
+    {
+      "turn_id": "fa7edab9f6204161902b6a2582d98ce7",
+      "turn": 1,
+      "wave": 1,
+      "regular_actions": null,
+      "groups": [],
+      "sl_actions": null,
+      "result_requirements": {
+        "require_break": null,
+        "break_target": null
+      },
+      "wave_confirmed": false,
+      "battle_turn": 3
+    }
+  ],
+  "inactive_turns": [],
+  "recovery": {
+    "missing_cards": "retreat_and_restart_quest",
+    "unknown_observation": "pause_for_review",
+    "failed_attempt": "retry_groups_then_next_sl_skill",
+    "exhausted": "retreat_and_restart_quest"
+  },
+  "enemy_targets": {
+    "schema_version": "automata-enemy-targets-1",
+    "plan_binding": null,
+    "enemies": [
+      {
+        "enemy_id": "foe-d29014fd83de48ac95ede90952cbfbfd",
+        "display_name": "",
+        "wave": null,
+        "appearance_id": null,
+        "data_ref": null
+      }
+    ],
+    "selections": []
+  },
+  "status_rules": {
+    "schema_version": "automata-status-rules-2",
+    "plan_binding": null,
+    "source": {
+      "kind": "user_case_hypothesis",
+      "case": "D",
+      "game_mechanism_verified": false,
+      "requested_turn_label": "T3",
+      "wave_1_is_storage_placeholder": true,
+      "trigger_candidates": [
+        "after_break_trigger",
+        "after_enemy_action"
+      ],
+      "pending_questions": [
+        "精确角色ID与编队",
+        "Break还是敌方哪次单体宝具",
+        "是否限定死亡原因",
+        "所需槽位/存活/可行动",
+        "恢复点/已生效操作/保留状态/扰动/预算"
+      ]
+    },
+    "rules": [
+      {
+        "rule_id": "case-d-draft",
+        "enabled": null,
+        "intent": "指定角色退场且指定后排角色实际补位；尚非确认打法",
+        "checkpoint": {
+          "checkpoint_id": null,
+          "turn_id": "fa7edab9f6204161902b6a2582d98ce7",
+          "wave": null,
+          "battle_turn": 3,
+          "phase": null,
+          "event": {
+            "kind": null,
+            "action_ref": null,
+            "operation_id": null,
+            "break_id": null,
+            "enemy_action_id": null,
+            "actor_enemy_ref": null,
+            "victim_ref": null,
+            "enemy_action_ref": null
+          }
+        },
+        "target": {
+          "side": "ally",
+          "role_ref": "pending-retiree",
+          "entity_ref": null
+        },
+        "condition": {
+          "condition_id": "case-d-all",
+          "op": "all",
+          "children": [
+            {
+              "condition_id": "case-d-retire",
+              "op": "member_retired",
+              "member_ref": "pending-retiree",
+              "cause": {
+                "mode": null,
+                "kind": null,
+                "enemy_ref": null,
+                "action_ref": null
+              }
+            },
+            {
+              "condition_id": "case-d-enter",
+              "op": "member_entered_front",
+              "member_ref": "pending-entrant",
+              "entry_kind": "reserve_replacement",
+              "slot_policy": "pending",
+              "slot": null
+            }
+          ]
+        },
+        "requirements": {
+          "baseline_checkpoint_id": null,
+          "max_age_ms": null,
+          "baseline_max_age_ms": null,
+          "min_frames": null,
+          "coverage": null,
+          "settled_required": null,
+          "decision_deadline_ms": null
+        },
+        "recovery": {
+          "domain": null,
+          "checkpoint_ref": null,
+          "window_status": "pending",
+          "window_evidence_ref": null,
+          "max_elapsed_ms": null,
+          "already_effective_action_refs": null,
+          "retained_state_refs": null,
+          "replay_action_refs": null,
+          "perturbation": {
+            "kind": null,
+            "action_refs": null,
+            "group_refs": null
+          },
+          "budget": {
+            "mode": "pending",
+            "limit": null,
+            "same_result_limit": null
+          },
+          "repeat_changes_result": "unknown"
+        },
+        "branches": {
+          "pass": "continue",
+          "fail": "configured_sl",
+          "unknown": "pause"
+        }
+      }
+    ]
+  }
+}

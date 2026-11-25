@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "properties": {
+    "parent_task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "continuation_request_id": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "parent_task_id",
+    "request_id",
+    "continuation_request_id"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

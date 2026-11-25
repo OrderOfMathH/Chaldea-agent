@@ -1,0 +1,7 @@
+{
+  "module": "login_bonus_consecutive03_v1",
+  "class": "FriendPointsNotice03",
+  "code_sha256": "398bed3831be5b2e2b80d88249619ed4eb135075683a19c3fdeb0ed4c77b9cef",
+  "assets_path": "recognition/friend_points_notice03_v1/manifest.json",
+  "assets_sha256": "7377aea8020b356c1fa6bdc96b1841b13562ce98080d75fb179acd3f8b57027d"
+}

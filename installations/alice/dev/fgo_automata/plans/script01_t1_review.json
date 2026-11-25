@@ -1,0 +1,566 @@
+{
+  "schema_version": "automata-plan-1",
+  "plan_id": "script01-94072598-review-20261023",
+  "revision": 1,
+  "executable": false,
+  "title": "大奥·春日局 T1核验（未决项待填写）",
+  "party": [
+    {
+      "party_member_id": "member1",
+      "display_name": "蛇女房",
+      "initial_slot": 1,
+      "is_support": false,
+      "data_ref": {
+        "provider": "atlasacademy",
+        "region": "JP",
+        "svt_id": 605200,
+        "collection_no": 463,
+        "display_ascension": "4",
+        "combat_ascension": null,
+        "skill_ids": [
+          2602450,
+          2603450,
+          2604650
+        ],
+        "skill_selection_status": "candidates_only_unconfirmed",
+        "np_ids": [
+          605201
+        ],
+        "revision_sha256": "9a6a4f91298403f8d7837e06ce2ba6fedfca516f088ce044b2f07784a65fca50"
+      },
+      "recognition_ref": null
+    },
+    {
+      "party_member_id": "member2",
+      "display_name": "久远寺有珠",
+      "initial_slot": 2,
+      "is_support": false,
+      "data_ref": {
+        "provider": "atlasacademy",
+        "region": "JP",
+        "svt_id": 505500,
+        "collection_no": 415,
+        "display_ascension": "4",
+        "combat_ascension": null,
+        "skill_ids": [
+          2358550,
+          2359350,
+          2344150
+        ],
+        "skill_selection_status": "candidates_only_unconfirmed",
+        "np_ids": [
+          505501
+        ],
+        "revision_sha256": "9a6a4f91298403f8d7837e06ce2ba6fedfca516f088ce044b2f07784a65fca50"
+      },
+      "recognition_ref": null
+    },
+    {
+      "party_member_id": "member3",
+      "display_name": "Kazuradrop",
+      "initial_slot": 3,
+      "is_support": false,
+      "data_ref": {
+        "provider": "atlasacademy",
+        "region": "JP",
+        "svt_id": 1001800,
+        "collection_no": 426,
+        "display_ascension": "3",
+        "combat_ascension": null,
+        "skill_ids": [
+          2421550,
+          2422550,
+          2423550
+        ],
+        "skill_selection_status": "candidates_only_unconfirmed",
+        "np_ids": [
+          1001801
+        ],
+        "revision_sha256": "9a6a4f91298403f8d7837e06ce2ba6fedfca516f088ce044b2f07784a65fca50"
+      },
+      "recognition_ref": null
+    },
+    {
+      "party_member_id": "member4",
+      "display_name": "幼体／提亚马特",
+      "initial_slot": 4,
+      "is_support": true,
+      "data_ref": {
+        "provider": "atlasacademy",
+        "region": "JP",
+        "svt_id": 205400,
+        "collection_no": 450,
+        "display_ascension": "3",
+        "combat_ascension": null,
+        "skill_ids": [
+          2545450,
+          2546450,
+          2547450
+        ],
+        "skill_selection_status": "candidates_only_unconfirmed",
+        "np_ids": [
+          205401
+        ],
+        "revision_sha256": "9a6a4f91298403f8d7837e06ce2ba6fedfca516f088ce044b2f07784a65fca50"
+      },
+      "recognition_ref": null
+    },
+    {
+      "party_member_id": "member5",
+      "display_name": "领主洛格雷斯",
+      "initial_slot": 5,
+      "is_support": false,
+      "data_ref": {
+        "provider": "atlasacademy",
+        "region": "JP",
+        "svt_id": 106500,
+        "collection_no": 461,
+        "display_ascension": "4",
+        "combat_ascension": null,
+        "skill_ids": [
+          2583650,
+          2584550,
+          2585148
+        ],
+        "skill_selection_status": "candidates_only_unconfirmed",
+        "np_ids": [
+          106501
+        ],
+        "revision_sha256": "9a6a4f91298403f8d7837e06ce2ba6fedfca516f088ce044b2f07784a65fca50"
+      },
+      "recognition_ref": null
+    },
+    {
+      "party_member_id": "member6",
+      "display_name": "终结的伊丽莎白",
+      "initial_slot": 6,
+      "is_support": false,
+      "data_ref": {
+        "provider": "atlasacademy",
+        "region": "JP",
+        "svt_id": 1102200,
+        "collection_no": 458,
+        "display_ascension": "4",
+        "combat_ascension": null,
+        "skill_ids": [
+          2573551,
+          2574650,
+          2575450
+        ],
+        "skill_selection_status": "candidates_only_unconfirmed",
+        "np_ids": [
+          1102201
+        ],
+        "revision_sha256": "9a6a4f91298403f8d7837e06ce2ba6fedfca516f088ce044b2f07784a65fca50"
+      },
+      "recognition_ref": null
+    }
+  ],
+  "turns": [
+    {
+      "turn_id": "1c2fadbff925410cb2583375ac352cea",
+      "turn": 1,
+      "wave": 1,
+      "regular_actions": [
+        {
+          "action_id": "17e0c97112d0480ba321b97cafb5a341",
+          "kind": "skill",
+          "actor_ref": "member1",
+          "skill": 3,
+          "target_ref": "member2",
+          "source": "S09_T1_image",
+          "target_status": "explicit_in_source"
+        },
+        {
+          "action_id": "8be8a6cc5a2b4485aefdc8953dab7ded",
+          "kind": "skill",
+          "actor_ref": "member1",
+          "skill": 2,
+          "target_ref": "member2",
+          "source": "S09_T1_image",
+          "target_status": "explicit_in_source"
+        },
+        {
+          "action_id": "c6abeaf11e7240e69c82e999263eb8d8",
+          "kind": "skill",
+          "actor_ref": "member1",
+          "skill": 1,
+          "target_ref": "member2",
+          "source": "S09_T1_image",
+          "target_status": "explicit_in_source"
+        },
+        {
+          "action_id": "t1-order-change",
+          "kind": "swap",
+          "out_ref": "member1",
+          "in_ref": "member6",
+          "source": "S09_order_change_and_master3_same_action",
+          "master_skill": 3
+        },
+        {
+          "action_id": "4104413cd8ca43a98f2822b98a42e2a2",
+          "kind": "skill",
+          "actor_ref": "member6",
+          "skill": 2,
+          "target_ref": null,
+          "source": "S09_T1_image",
+          "target_status": "not_listed_in_source"
+        },
+        {
+          "action_id": "611add6d540b4647887782bffcb4946a",
+          "kind": "skill",
+          "actor_ref": "member6",
+          "skill": 3,
+          "target_ref": "member2",
+          "source": "S09_T1_image",
+          "target_status": "explicit_in_source"
+        },
+        {
+          "action_id": "a0a745d2596c4b4c9d883647842d26cd",
+          "kind": "skill",
+          "actor_ref": "member6",
+          "skill": 1,
+          "target_ref": null,
+          "source": "S09_T1_image",
+          "target_status": "not_listed_in_source"
+        },
+        {
+          "action_id": "eee26e5586964107ae26744b9a17c312",
+          "kind": "skill",
+          "actor_ref": "member2",
+          "skill": 1,
+          "target_ref": null,
+          "source": "S09_T1_image",
+          "target_status": "not_listed_in_source"
+        },
+        {
+          "action_id": "35d48e860784466ba8f59edd91110cac",
+          "kind": "skill",
+          "actor_ref": "member2",
+          "skill": 2,
+          "target_ref": null,
+          "source": "S09_T1_image",
+          "target_status": "not_listed_in_source"
+        },
+        {
+          "action_id": "a5e373016e7f49579d1a0b786d7323f9",
+          "kind": "skill",
+          "actor_ref": "member3",
+          "skill": 1,
+          "target_ref": null,
+          "source": "S09_T1_image",
+          "target_status": "not_listed_in_source"
+        }
+      ],
+      "groups": [
+        {
+          "group_id": "3de307082897418d989284d235ec5729",
+          "owner_ref": "member2",
+          "required_counts": {
+            "Q": 1,
+            "A": 1,
+            "B": 1
+          },
+          "gate_order": "QAB",
+          "attack_sequence": [
+            {
+              "card_kind": "normal",
+              "owner_ref": "member2",
+              "color": "Q",
+              "require_critical": true
+            },
+            {
+              "card_kind": "normal",
+              "owner_ref": "member2",
+              "color": "A",
+              "require_critical": true
+            },
+            {
+              "card_kind": "normal",
+              "owner_ref": "member2",
+              "color": "B",
+              "require_critical": true
+            }
+          ]
+        },
+        {
+          "group_id": "8b67a31c2c144689a89117a6c2bf740e",
+          "owner_ref": "member2",
+          "required_counts": {
+            "B": 1,
+            "A": 2
+          },
+          "gate_order": "BAA",
+          "attack_sequence": [
+            {
+              "card_kind": "normal",
+              "owner_ref": "member2",
+              "color": "B",
+              "require_critical": true
+            },
+            {
+              "card_kind": "normal",
+              "owner_ref": "member2",
+              "color": "A",
+              "require_critical": true
+            },
+            {
+              "card_kind": "normal",
+              "owner_ref": "member2",
+              "color": "A",
+              "require_critical": true
+            }
+          ]
+        }
+      ],
+      "sl_actions": [
+        {
+          "action_id": "78ca00f8d8394e82a4f56d60c309fdc0",
+          "kind": "skill",
+          "actor_ref": "member2",
+          "skill": 3,
+          "target_ref": null,
+          "source": "user_2026-10-23_SL_correction",
+          "target_status": "not_listed_in_source"
+        },
+        {
+          "action_id": "8186215c56de42d5b88898b552e3e795",
+          "kind": "skill",
+          "actor_ref": "member3",
+          "skill": 2,
+          "target_ref": null,
+          "source": "user_2026-10-23_SL_correction",
+          "target_status": "not_listed_in_source"
+        }
+      ],
+      "result_requirements": {
+        "require_break": true,
+        "break_target": null,
+        "break_detection": "icon_or_bar"
+      }
+    },
+    {
+      "turn_id": "d26121db2e5d48178117da4285bff1d2",
+      "turn": 2,
+      "wave": 1,
+      "regular_actions": [
+        {
+          "action_id": "3ce0afdda7104c7eb71932fd716c009b",
+          "kind": "skill",
+          "actor_ref": "master",
+          "skill": 1,
+          "target_ref": null,
+          "source": "S09_T2_image_pending_runtime_mapping",
+          "target_status": "not_listed_in_source"
+        },
+        {
+          "action_id": "b1083f6314da450f849c86732f9558e1",
+          "kind": "skill",
+          "actor_ref": "member3",
+          "skill": 3,
+          "target_ref": null,
+          "source": "S09_T2_image_pending_runtime_mapping",
+          "target_status": "not_listed_in_source",
+          "source_enemy_label": "愛欲の魔王（截图标签2，不等于确认enemy2屏幕槽）"
+        },
+        {
+          "action_id": "52371840599246debba98644ca7779e2",
+          "kind": "skill",
+          "actor_ref": "member4",
+          "skill": 2,
+          "target_ref": null,
+          "source": "S09_T2_image_pending_runtime_mapping",
+          "target_status": "not_listed_in_source"
+        },
+        {
+          "action_id": "085ef4f587ca4e61898e66a6827c3536",
+          "kind": "skill",
+          "actor_ref": "member4",
+          "skill": 1,
+          "target_ref": null,
+          "source": "S09_T2_image_pending_runtime_mapping",
+          "target_status": "not_listed_in_source"
+        },
+        {
+          "action_id": "6e155664371d4cb388ff69dfce7ed102",
+          "kind": "skill",
+          "actor_ref": "member4",
+          "skill": 3,
+          "target_ref": null,
+          "source": "S09_T2_image_pending_runtime_mapping",
+          "target_status": "not_listed_in_source"
+        }
+      ],
+      "groups": [
+        {
+          "group_id": "0339c748d7d24834903af794200815ed",
+          "owner_ref": "member2",
+          "required_counts": {
+            "A": 2
+          },
+          "gate_order": "AA",
+          "attack_sequence": [
+            {
+              "card_kind": "np",
+              "owner_ref": "member4"
+            },
+            {
+              "card_kind": "normal",
+              "owner_ref": "member2",
+              "color": "A",
+              "require_critical": null
+            },
+            {
+              "card_kind": "normal",
+              "owner_ref": "member2",
+              "color": "A",
+              "require_critical": null
+            }
+          ]
+        }
+      ],
+      "sl_actions": null,
+      "result_requirements": {
+        "require_break": true,
+        "break_target": null,
+        "break_detection": "icon_or_bar"
+      }
+    },
+    {
+      "turn_id": "f0fee4a8b75d40c1a7033dd80834bb56",
+      "turn": 3,
+      "wave": 1,
+      "regular_actions": null,
+      "groups": [],
+      "sl_actions": null,
+      "result_requirements": {
+        "require_break": null,
+        "break_target": null
+      }
+    },
+    {
+      "turn_id": "62f4023b16894abe8690aa63fff350ee",
+      "turn": 4,
+      "wave": 1,
+      "regular_actions": null,
+      "groups": [],
+      "sl_actions": null,
+      "result_requirements": {
+        "require_break": null,
+        "break_target": null
+      }
+    }
+  ],
+  "inactive_turns": [],
+  "recovery": {
+    "missing_cards": "retreat_and_restart_quest",
+    "unknown_observation": "pause_for_review",
+    "failed_attempt": "retry_groups_then_next_sl_skill",
+    "exhausted": "retreat_and_restart_quest"
+  },
+  "mystic_code": {
+    "id": 210,
+    "display_name": "決戦用カルデア制服",
+    "region": "JP",
+    "enabled": true,
+    "level": 10,
+    "max_level": 10,
+    "source_sha256": "ce6560440673fad4f36f8e08a97b20b4b5d9e2e0e1c5f262943bbf47d8b857cf",
+    "source_url": "https://api.atlasacademy.io/export/JP/nice_mystic_code.json",
+    "bbc_ref": null,
+    "confirmation_source": "user_2026-10-23_master_screenshot_and_S09_Lv10"
+  },
+  "review_notes": [
+    "此计划是本次原图/口述的核验样本，未获实战通过；其他从者/礼装沿用玩家游戏编队，不覆盖游戏。",
+    "用户纠正T1 SL候选为有珠3→藤蔓（初始3号位Kazuradrop）2；替代误写的有珠1/仇龙娘1，常规序列不变。",
+    "所有未在日志单列的技能目标保留待核对；None仅用于草稿存储，不能推断技能是无目标。",
+    "换人只编译一次：原1号位蛇女房与原6号位仇龙娘交换，之后1号位为member6。",
+    "用户说明仇龙娘自爆；进入T2前仅核对实时前排顺序为提亚马特/有珠/藤蔓，不推演自爆原因或追加动作；不符或未知暂停，预期不作实测。",
+    "T3特殊规则等待用户补充；T4未录入。用户要求重进/刷新次数不限；成功刷新重计超时，卡死/停止/未知仍须处理。"
+  ],
+  "support_conditions": {
+    "servant_id": {
+      "mode": "eq",
+      "value": 205400
+    },
+    "class_name": {
+      "mode": "eq",
+      "value": "archer"
+    },
+    "ascension": {
+      "mode": "any",
+      "value": null
+    },
+    "craft_essence_id": {
+      "mode": "eq",
+      "value": 9402100
+    },
+    "mlb": {
+      "mode": "eq",
+      "value": true
+    },
+    "servant_level": {
+      "mode": "any",
+      "value": null
+    },
+    "skill1": {
+      "mode": "eq",
+      "value": 10
+    },
+    "skill2": {
+      "mode": "eq",
+      "value": 10
+    },
+    "skill3": {
+      "mode": "eq",
+      "value": 10
+    },
+    "np_level": {
+      "mode": "eq",
+      "value": 5
+    },
+    "relation": {
+      "mode": "any",
+      "value": null
+    }
+  },
+  "quest_reentry": {
+    "enabled": true,
+    "quest_identity": "春日局的大奥 / 回忆战大奥 / 版本3/6（游戏导航待核对）",
+    "region": "JP",
+    "max_reentries": null,
+    "max_support_refreshes": null,
+    "timeout_ms": 180000
+  },
+  "scenario_review": {
+    "status": "pending",
+    "source": "user_2026-10-23_and_S09",
+    "boss_label": "愛欲の魔王",
+    "boss_screen_target": null,
+    "limits_status": "user_confirmed_unlimited_reentries_and_support_refreshes",
+    "critical_selection": "T1_all_three_required_user_confirmed_T2_pending",
+    "t2_expected_front": [
+      "member4",
+      "member2",
+      "member3"
+    ],
+    "t2_transition_status": "user_confirmed_self_destruct_check_front_only",
+    "action_target_status": "targets_not_listed_in_log_require_runtime_binding",
+    "t2_transition": {
+      "source": "user_2026-10-23_self_destruct",
+      "retiring_ref": "member6",
+      "replacement_ref": "member4",
+      "mechanism": "self_destruct",
+      "verification": "fresh_observed_front_matches_expected_order",
+      "on_mismatch": "pause",
+      "on_unknown": "pause",
+      "extra_actions": []
+    },
+    "boss_targeting": {
+      "enemy_count": 1,
+      "selection": "game_auto",
+      "source": "user_2026-10-23_single_boss",
+      "manual_target_selection_required": false
+    }
+  }
+}

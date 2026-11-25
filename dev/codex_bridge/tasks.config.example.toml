@@ -1,0 +1,9 @@
+# Local optional entry only; this file is not installed or merged into global configuration.
+# No start, model launch, file path, or game dispatch tool is exposed.
+[mcp_servers.chaldea_tasks06]
+command = 'C:/path/to/Chaldea-agent/dev/codex_bridge/.venv/Scripts/python.exe'
+args = ['C:/path/to/Chaldea-agent/dev/codex_bridge/task_server.py', '--root', 'C:/path/to/Chaldea-agent/dev/codex_bridge/runs/tasks']
+env = { PYTHONUTF8 = '1', PYTHONIOENCODING = 'utf-8' }
+startup_timeout_sec = 30
+tool_timeout_sec = 20
+enabled_tools = ['get_task_capabilities','list_tasks','get_task_status','get_task_events','pause_at_boundary','stop_task','reconcile_task']

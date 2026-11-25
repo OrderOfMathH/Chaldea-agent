@@ -1,0 +1,431 @@
+{
+  "schema_version": "automata-plan-1",
+  "plan_id": "4ccbc90d745c4be2ac966fe83b7a8c10",
+  "revision": 1,
+  "executable": false,
+  "title": "识别测试",
+  "party": [
+    {
+      "party_member_id": "member1",
+      "display_name": "ロウヒ",
+      "initial_slot": 1,
+      "is_support": false,
+      "data_ref": {
+        "provider": "atlasacademy",
+        "region": "JP",
+        "svt_id": 705000,
+        "collection_no": 429,
+        "display_ascension": "4",
+        "combat_ascension": null,
+        "skill_ids": [
+          2440450,
+          2441550,
+          2442450
+        ],
+        "skill_selection_status": "candidates_only_unconfirmed",
+        "np_ids": [
+          705001
+        ],
+        "revision_sha256": "9a6a4f91298403f8d7837e06ce2ba6fedfca516f088ce044b2f07784a65fca50"
+      },
+      "recognition_ref": null,
+      "skill_config": {
+        "1": {
+          "skill_id": null,
+          "level": null,
+          "source_sha256": "9a6a4f91298403f8d7837e06ce2ba6fedfca516f088ce044b2f07784a65fca50"
+        },
+        "3": {
+          "skill_id": null,
+          "level": null,
+          "source_sha256": "9a6a4f91298403f8d7837e06ce2ba6fedfca516f088ce044b2f07784a65fca50"
+        }
+      }
+    },
+    {
+      "party_member_id": "member2",
+      "display_name": "久远寺有珠",
+      "initial_slot": 2,
+      "is_support": null,
+      "data_ref": {
+        "provider": "atlasacademy",
+        "region": "JP",
+        "svt_id": 505500,
+        "collection_no": 415,
+        "display_ascension": "4",
+        "combat_ascension": null,
+        "skill_ids": [
+          2358550,
+          2359350,
+          2344150
+        ],
+        "np_ids": [
+          505501
+        ],
+        "revision_sha256": "1555f2cf6b94976601b8bdcd06bb21ba5b6d64405c57a19d9ce47a4711d25ccb"
+      },
+      "recognition_ref": null,
+      "skill_config": {
+        "1": {
+          "skill_id": null,
+          "level": null,
+          "source_sha256": "9a6a4f91298403f8d7837e06ce2ba6fedfca516f088ce044b2f07784a65fca50"
+        },
+        "2": {
+          "skill_id": null,
+          "level": null,
+          "source_sha256": "9a6a4f91298403f8d7837e06ce2ba6fedfca516f088ce044b2f07784a65fca50"
+        },
+        "3": {
+          "skill_id": null,
+          "level": null,
+          "source_sha256": "9a6a4f91298403f8d7837e06ce2ba6fedfca516f088ce044b2f07784a65fca50"
+        }
+      }
+    },
+    {
+      "party_member_id": "member3",
+      "display_name": "アルトリア・ペンドラゴン",
+      "initial_slot": 3,
+      "is_support": false,
+      "data_ref": {
+        "provider": "atlasacademy",
+        "region": "JP",
+        "svt_id": 302000,
+        "collection_no": 119,
+        "display_ascension": "3",
+        "combat_ascension": null,
+        "skill_ids": [
+          92550,
+          5450,
+          135650,
+          875551,
+          2216451
+        ],
+        "skill_selection_status": "candidates_only_unconfirmed",
+        "np_ids": [
+          302001
+        ],
+        "revision_sha256": "9a6a4f91298403f8d7837e06ce2ba6fedfca516f088ce044b2f07784a65fca50"
+      },
+      "recognition_ref": null
+    },
+    {
+      "party_member_id": "member4",
+      "display_name": "幼体／提亚马特",
+      "initial_slot": 4,
+      "is_support": null,
+      "data_ref": {
+        "provider": "atlasacademy",
+        "region": "JP",
+        "svt_id": 205400,
+        "collection_no": 450,
+        "display_ascension": "3",
+        "combat_ascension": null,
+        "skill_ids": [
+          2545450,
+          2546450,
+          2547450
+        ],
+        "np_ids": [
+          205401
+        ],
+        "revision_sha256": "3cecb2edc084ca940db23448572a9bb7a5228b9b195fd7c1392a81b6d80668b6"
+      },
+      "recognition_ref": null
+    },
+    {
+      "party_member_id": "member5",
+      "display_name": "领主洛格雷斯",
+      "initial_slot": 5,
+      "is_support": null,
+      "data_ref": {
+        "provider": "atlasacademy",
+        "region": "JP",
+        "svt_id": 106500,
+        "collection_no": 461,
+        "display_ascension": "4",
+        "combat_ascension": null,
+        "skill_ids": [
+          2583650,
+          2584550,
+          2585148
+        ],
+        "np_ids": [
+          106501
+        ],
+        "revision_sha256": "54cf747b2bff8f11ce3dcf9d22b86ff9bc9a53066897eac2da1a01349a30a704"
+      },
+      "recognition_ref": null
+    },
+    {
+      "party_member_id": "member6",
+      "display_name": "终结的伊丽莎白",
+      "initial_slot": 6,
+      "is_support": null,
+      "data_ref": {
+        "provider": "atlasacademy",
+        "region": "JP",
+        "svt_id": 1102200,
+        "collection_no": 458,
+        "display_ascension": "4",
+        "combat_ascension": null,
+        "skill_ids": [
+          2573551,
+          2574650,
+          2575450
+        ],
+        "np_ids": [
+          1102201
+        ],
+        "revision_sha256": "190d67ef268888bb8037af48e1b31574c4af11f215f76b1a1fd05cb2026c6998"
+      },
+      "recognition_ref": null
+    }
+  ],
+  "turns": [
+    {
+      "turn_id": "ab839f8a93cf4ac789b4eba1054938ff",
+      "turn": 1,
+      "wave": 1,
+      "regular_actions": [
+        {
+          "action_id": "9a330e3d19c44884954fc60642ff00b2",
+          "kind": "skill",
+          "actor_ref": "member2",
+          "skill": 1,
+          "target_ref": "member3"
+        },
+        {
+          "action_id": "109d6ee349044cf48e2322f2d87021af",
+          "kind": "skill",
+          "actor_ref": "member3",
+          "skill": 2,
+          "target_ref": null
+        },
+        {
+          "action_id": "62a5247b53ce4a0cb14ba0525fdd8068",
+          "kind": "skill",
+          "actor_ref": "member1",
+          "skill": 1,
+          "target_ref": null
+        },
+        {
+          "action_id": "f322f333a8d14f1bbb349e1b515b7749",
+          "kind": "skill",
+          "actor_ref": "member1",
+          "skill": 3,
+          "target_ref": null
+        },
+        {
+          "action_id": "409ec999674e4bd9ad0426a369e36b0f",
+          "kind": "skill",
+          "actor_ref": "member2",
+          "skill": 1,
+          "target_ref": null
+        },
+        {
+          "action_id": "e1393d849d884b13b6ba1a2298e1d102",
+          "kind": "skill",
+          "actor_ref": "member2",
+          "skill": 2,
+          "target_ref": null
+        },
+        {
+          "action_id": "1ea86d3d3ffc41148120d21d8f7e0587",
+          "kind": "skill",
+          "actor_ref": "member2",
+          "skill": 3,
+          "target_ref": null
+        }
+      ],
+      "groups": [
+        {
+          "group_id": "856cd68749864a798df11c8ad667fa9e",
+          "owner_ref": "member2",
+          "required_counts": {
+            "Q": 1,
+            "A": 1,
+            "B": 1
+          },
+          "gate_order": "QAB",
+          "attack_sequence": [
+            {
+              "card_kind": "normal",
+              "owner_ref": "member2",
+              "color": "Q",
+              "require_critical": true
+            },
+            {
+              "card_kind": "normal",
+              "owner_ref": "member2",
+              "color": "A",
+              "require_critical": false
+            },
+            {
+              "card_kind": "normal",
+              "owner_ref": "member2",
+              "color": "B",
+              "require_critical": true
+            }
+          ]
+        },
+        {
+          "group_id": "21a3d1157dfa43bf9226e308f605305b",
+          "owner_ref": "member2",
+          "required_counts": {
+            "B": 1,
+            "A": 2
+          },
+          "gate_order": "BAA",
+          "attack_sequence": [
+            {
+              "card_kind": "normal",
+              "owner_ref": "member2",
+              "color": "B",
+              "require_critical": true
+            },
+            {
+              "card_kind": "normal",
+              "owner_ref": "member2",
+              "color": "A",
+              "require_critical": false
+            },
+            {
+              "card_kind": "normal",
+              "owner_ref": "member2",
+              "color": "A",
+              "require_critical": false
+            }
+          ]
+        },
+        {
+          "group_id": "4441269050ba455a94b6aad7f92deeb7",
+          "owner_ref": "member2",
+          "required_counts": {
+            "Q": 2
+          },
+          "gate_order": "QQ",
+          "attack_sequence": [
+            {
+              "owner_ref": "member2",
+              "card_kind": "np"
+            },
+            {
+              "owner_ref": "member2",
+              "card_kind": "normal",
+              "color": "Q",
+              "require_critical": true
+            },
+            {
+              "owner_ref": "member2",
+              "card_kind": "normal",
+              "color": "Q",
+              "require_critical": true
+            }
+          ]
+        }
+      ],
+      "sl_actions": [
+        {
+          "action_id": "f7868ae2c3284a598af0a64a903c5803",
+          "kind": "skill",
+          "actor_ref": "member1",
+          "skill": 2,
+          "target_ref": null
+        },
+        {
+          "action_id": "79b15e7be19a4ddd88f4627509e58f41",
+          "kind": "skill",
+          "actor_ref": "member1",
+          "skill": 3,
+          "target_ref": "member2"
+        }
+      ],
+      "result_requirements": {
+        "require_break": true,
+        "break_target": "enemy1"
+      }
+    }
+  ],
+  "inactive_turns": [],
+  "recovery": {
+    "missing_cards": "retreat_and_restart_quest",
+    "unknown_observation": "pause_for_review",
+    "failed_attempt": "retry_groups_then_next_sl_skill",
+    "exhausted": "retreat_and_restart_quest"
+  },
+  "mystic_code": {
+    "id": null,
+    "display_name": "",
+    "enabled": null
+  },
+  "review_notes": [
+    "阵容名称/展示头像来自 chaldea.mkv 00:01；提亚马特为弓阶 205400，助战标记与实战灵基/强化需校对。",
+    "T1 技能尚未逐项转录：请点击技能录入，不把空列表视为原视频无技能。",
+    "QAB 来自视频 00:29；BAA 来自已确认的 02 规则，其逐卡暴击仍待确认。",
+    "视频中的模拟换人与退场不直接转成实战自动动作；没有移植伤害计算。"
+  ],
+  "script_input": {
+    "source_text": "标题：识别测试\n总回合：1\nT1 Wave1\n技能：从者2 技能1 → 从者3；从者3 2 → 无目标\n配卡：从者2 QAB 或 BAA\n出卡1：从者2 Q暴击 > 从者2 A不要求 > 从者2 B暴击\n出卡2：从者2 B暴击 > 从者2 A不要求 > 从者2 A不要求\nSL：从者1 2 → 无目标；从者1 3 → 从者2\nBreak：敌方1\n",
+    "source_sha256": "56d937f5f238f3aa32c2adee6f5bdd85bfb5bef4d765c6f72954a019ea5b5788",
+    "format": "text",
+    "trace": [
+      {
+        "line": 1,
+        "type": "标题",
+        "turn": null,
+        "text": "标题：识别测试"
+      },
+      {
+        "line": 2,
+        "type": "总回合",
+        "turn": null,
+        "text": "总回合：1"
+      },
+      {
+        "line": 3,
+        "type": "turn",
+        "turn": 1,
+        "text": "T1 Wave1"
+      },
+      {
+        "line": 4,
+        "type": "技能",
+        "turn": 1,
+        "text": "技能：从者2 技能1 → 从者3；从者3 2 → 无目标"
+      },
+      {
+        "line": 5,
+        "type": "配卡",
+        "turn": 1,
+        "text": "配卡：从者2 QAB 或 BAA"
+      },
+      {
+        "line": 6,
+        "type": "出卡1",
+        "turn": 1,
+        "text": "出卡1：从者2 Q暴击 > 从者2 A不要求 > 从者2 B暴击"
+      },
+      {
+        "line": 7,
+        "type": "出卡2",
+        "turn": 1,
+        "text": "出卡2：从者2 B暴击 > 从者2 A不要求 > 从者2 A不要求"
+      },
+      {
+        "line": 8,
+        "type": "SL",
+        "turn": 1,
+        "text": "SL：从者1 2 → 无目标；从者1 3 → 从者2"
+      },
+      {
+        "line": 9,
+        "type": "Break",
+        "turn": 1,
+        "text": "Break：敌方1"
+      }
+    ],
+    "review_status": "applied_by_player"
+  }
+}

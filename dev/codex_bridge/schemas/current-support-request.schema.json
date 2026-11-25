@@ -1,0 +1,58 @@
+{
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "automata-current-support-input06-1"
+    },
+    "parent_task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "historical_request_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "declaration_event_seq": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "declaration_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "expected_entry_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "expected_effect_receipt_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "operator": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authorization_ref": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "schema",
+    "parent_task_id",
+    "request_id",
+    "historical_request_id",
+    "declaration_event_seq",
+    "declaration_sha256",
+    "expected_entry_sha256",
+    "expected_effect_receipt_sha256",
+    "operator",
+    "authorization_ref"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

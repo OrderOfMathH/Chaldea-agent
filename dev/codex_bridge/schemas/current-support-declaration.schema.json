@@ -1,0 +1,33 @@
+{
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "automata-player-support-declaration-input06-1"
+    },
+    "parent_task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "declaration_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_ref": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "schema",
+    "parent_task_id",
+    "declaration_id",
+    "text",
+    "source_ref"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -1,0 +1,149 @@
+{
+  "schema_version": "automata-bridge-capabilities-1",
+  "device_dispatch": false,
+  "live_adapter_available": false,
+  "executor": "built_in_fake_only",
+  "executor_scope": "legacy fixed Bridge default only; TaskService session uses the original 01 runtime handle without constructing a device",
+  "task_session_executor": "original_01_handle_via_same_process_host_and_loopback_IPC",
+  "task_session_live_acceptance": false,
+  "deployed_owner_entry": "original launcher.py --task-session; 05 trial start -> request_owner; connect_observe_only, current explicit scope required",
+  "baseline": "dev/fgo_automata/plans/alice-max-t1-test-1.0.json",
+  "capabilities": [
+    {
+      "id": "editor_plan_handoff",
+      "code_written": true,
+      "local_validation": "315-test legacy baseline; rerun recorded in bridge acceptance",
+      "live_acceptance": "configuration UI only; not battle execution",
+      "scope": "existing PlanEditor, automata-plan-1 and automata-handoff-1",
+      "evidence": "docs/BBC_SUPPORT_IMPORT_2026-10-23.md"
+    },
+    {
+      "id": "five_cards",
+      "code_written": true,
+      "local_validation": "3 historical images / 15 cards; about 30.87 ms offline",
+      "live_acceptance": "dynamic decision binding not accepted",
+      "scope": "existing fast_cards candidates; unknown/selectable preserved",
+      "evidence": "docs/CARD_RECOGNITION_SPEED_2026-10-21.md"
+    },
+    {
+      "id": "critical_yolo_sl",
+      "code_written": true,
+      "local_validation": "existing zero-damage controls and overlap regression",
+      "live_acceptance": "one supervised BBQ live-02 close and same-scene T5 restore",
+      "scope": "blue RESIST normal / narrow zero; red/white and independent generalization pending; decision_ready=false",
+      "evidence": "dev/fgo_automata/evidence/bbq_sl_20261021/ACCEPTANCE.md"
+    },
+    {
+      "id": "strict_support_reentry",
+      "code_written": true,
+      "local_validation": "existing strict policy and synthetic seven-step reentry tests",
+      "live_acceptance": "static BBC image functions only; no automatic borrowing or reentry",
+      "scope": "frozen original policy; null budgets mean unlimited with unknown/stuck/STOP protection",
+      "evidence": "docs/REENTRY_04_HANDOFF_2026-10-21.md"
+    },
+    {
+      "id": "bridge_step_journal",
+      "code_written": true,
+      "local_validation": "see current bridge acceptance and logs",
+      "live_acceptance": "not tested",
+      "scope": "fixed original T1 only; fake regular/swap/attack/restore/SL steps, persistent idempotency and reconciliation; reentry directive stops at existing controller boundary",
+      "evidence": "docs/BRIDGE06_ACCEPTANCE_2026-10-23.md"
+    },
+    {
+      "id": "mcp_stdio_cli",
+      "code_written": true,
+      "local_validation": "protocol and real Codex results separately recorded in acceptance",
+      "live_acceptance": "not applicable to protocol; no game input adapter",
+      "scope": "shared SQLite core; default MCP read-only plus STOP; fake queue tool opt-in",
+      "evidence": "docs/BRIDGE06_ACCEPTANCE_2026-10-23.md"
+    },
+    {
+      "id": "observation_contract",
+      "code_written": true,
+      "local_validation": "2026-10-24 contract and shared-state fault tests; see acceptance",
+      "live_acceptance": "none; production visual acceptance registry empty",
+      "scope": "existing files only; explicit collector identity; same-boot clock; per-field evidence; candidate is never execution observation",
+      "evidence": "docs/BRIDGE06_OBSERVATION_CONTRACT_2026-10-24.md"
+    },
+    {
+      "id": "adapter_contract_01",
+      "code_written": true,
+      "local_validation": "offline request/receipt/effect correlation and fault tests",
+      "live_acceptance": "none; original independent 01 C/D APIs now integrated offline; real input and vision acceptance pending, BBC not required",
+      "scope": "reference_only request; native return is not effect; exact allowed action; restore/swap generations; no dispatch",
+      "evidence": "docs/BRIDGE06_ACCEPTANCE_2026-10-24.md"
+    },
+    {
+      "id": "candidate_native_contract_v2",
+      "code_written": true,
+      "local_validation": "98 bridge tests plus final affected 23; 7 actual archived packets via CLI/MCP SDK; 01 endpoint loopback with synthetic providers",
+      "live_acceptance": "no current capture or game action; production visual registry empty",
+      "scope": "candidate/state separation, same-boot ms, local card/support identity, read-only owned-host request deduplication",
+      "evidence": "docs/BRIDGE06_INTEGRATION_2026-10-25.md"
+    },
+    {
+      "id": "synthetic_page_cursor",
+      "code_written": true,
+      "local_validation": "01 page-specific effect -> original cursor 1 -> post_skill_card_recheck_required",
+      "live_acceptance": "none; historical page trace only; latest original 01 native v2 commits covered separately by t1_owner_session",
+      "scope": "explicit local offline profile only; no cards/NP fabrication on skill page",
+      "evidence": "dev/codex_bridge/evidence/20261024-r1r3/page-bridge-result.json"
+    },
+    {
+      "id": "general_task_service",
+      "code_written": true,
+      "local_validation": "22 task checks, 9 editor checks; actual SDK task protocol; explicit synthetic two-turn 01 trace",
+      "live_acceptance": "none; actual checkpoint Codex call and production game execution not accepted",
+      "scope": "saved generic plan to persistent blocked admission, offline task reservation, pause/STOP/reconciliation, bounded model process host",
+      "evidence": "docs/GENERAL_TASK_SERVICE06_2026-10-26.md"
+    },
+    {
+      "id": "stage05_api_consumer",
+      "code_written": true,
+      "local_validation": "17 adapter / 22 task / 9 editor; 126 unchanged historical candidates unknown; actual task SDK protocol",
+      "live_acceptance": "none this round; no real model/device/frame/input/lifecycle",
+      "scope": "existing 01 independent owner, formal v3 all-check gate and original-frame revalidation; review only, no cursor or SL dispatch",
+      "evidence": "docs/STAGE06_API_ACCEPTANCE_2026-10-29.md"
+    },
+    {
+      "id": "t1_owner_session",
+      "code_written": true,
+      "local_validation": "2026-10-30: 15 cross-process session cases, 1 added native checkpoint case, 22 affected task regressions; real MCP SDK proxy protocol",
+      "live_acceptance": "none; actual Codex checkpoint, owner-host deployment, visual/input and T1/SL acceptance pending",
+      "scope": "original TaskService/root/Store/Stage05Adapter; real inert 01 trial API; original C/D with injected device only; fixed 02 copy and bounded budget; no second controller; offline trace uses D probe then QAB success",
+      "evidence": "docs/T1_TASK_SESSION06_2026-10-30.md"
+    },
+    {
+      "id": "original_launcher_owner_bootstrap",
+      "code_written": true,
+      "local_validation": "20 new bootstrap cases; 26 affected task/session checks; 7 existing 05 API and 11 native editor/launcher checks; actual local MCP SDK",
+      "live_acceptance": "none this round; default root remains empty, no live owner/frame/input/model",
+      "scope": "05 original start -> original 01 launcher/open_device_session -> one lease/runtime -> existing SessionHost; explicit connect_observe_only scope, trusted fields and original 1500ms gate; explicit run generations share original journal budget",
+      "evidence": "docs/TASK_OWNER_BOOTSTRAP06_2026-10-30.md"
+    }
+  ],
+  "real_time_owner": "Existing local critical/Break/lifecycle/STOP modules; never per-frame Codex decisions",
+  "model_timeout_policy": "pause_new_actions; no game close/restart authorized",
+  "evidence_ids": [
+    "capabilities",
+    "sl_acceptance",
+    "bridge_acceptance",
+    "observation_contract",
+    "connection_guide",
+    "local_acceptance",
+    "protocol_result",
+    "codex_readonly_result",
+    "source_baseline",
+    "integration_acceptance",
+    "integration_contract",
+    "integration_result",
+    "task_service_contract",
+    "task_service_demo",
+    "stage06_acceptance",
+    "stage06_result",
+    "t1_session_contract",
+    "t1_session_result",
+    "owner_bootstrap_contract",
+    "owner_bootstrap_result"
+  ]
+}

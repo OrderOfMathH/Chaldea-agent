@@ -1,0 +1,4 @@
+# Optional offline model backends; supply weights separately.
+onnxruntime==1.23.2
+ultralytics==8.4.182
+

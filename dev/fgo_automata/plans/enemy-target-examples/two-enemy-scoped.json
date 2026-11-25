@@ -1,0 +1,161 @@
+{
+  "schema_version": "automata-plan-1",
+  "plan_id": "121ad27f0b424529b43a28e0769a2c95",
+  "revision": 1,
+  "executable": false,
+  "title": "two-enemy-scoped (SYNTHETIC configuration example)",
+  "party": [
+    {
+      "party_member_id": "member1",
+      "display_name": "guard",
+      "initial_slot": 1,
+      "is_support": false
+    },
+    {
+      "party_member_id": "member2",
+      "display_name": "caster",
+      "initial_slot": 2,
+      "is_support": false
+    }
+  ],
+  "turns": [
+    {
+      "turn_id": "565a9204b0ca468480498d39b7bee7ee",
+      "turn": 1,
+      "wave": 1,
+      "regular_actions": [
+        {
+          "action_id": "cast",
+          "kind": "skill",
+          "actor_ref": "member2",
+          "skill": 1,
+          "target_ref": null
+        }
+      ],
+      "groups": [
+        {
+          "group_id": "579077185fd34d25acc22302125b5b7e",
+          "owner_ref": "member1",
+          "required_counts": {
+            "Q": 1,
+            "A": 1,
+            "B": 1
+          },
+          "gate_order": "QAB",
+          "attack_sequence": [
+            {
+              "card_kind": "normal",
+              "owner_ref": "member1",
+              "color": "Q",
+              "require_critical": false
+            },
+            {
+              "card_kind": "normal",
+              "owner_ref": "member1",
+              "color": "A",
+              "require_critical": false
+            },
+            {
+              "card_kind": "normal",
+              "owner_ref": "member1",
+              "color": "B",
+              "require_critical": false
+            }
+          ]
+        }
+      ],
+      "sl_actions": [
+        {
+          "action_id": "perturb",
+          "kind": "skill",
+          "actor_ref": "member2",
+          "skill": 2,
+          "target_ref": null
+        }
+      ],
+      "result_requirements": {
+        "require_break": false,
+        "break_target": null
+      }
+    }
+  ],
+  "inactive_turns": [],
+  "recovery": {
+    "missing_cards": "retreat_and_restart_quest",
+    "unknown_observation": "pause_for_review",
+    "failed_attempt": "retry_groups_then_next_sl_skill",
+    "exhausted": "retreat_and_restart_quest"
+  },
+  "enemy_targets": {
+    "schema_version": "automata-enemy-targets-1",
+    "plan_binding": {
+      "plan_id": "121ad27f0b424529b43a28e0769a2c95",
+      "revision": 1,
+      "semantic_sha256": "bbd6cf1bc3db31f946654818367aa8858aae740a4b1f2929c8ffae7dd472f718"
+    },
+    "enemies": [
+      {
+        "enemy_id": "foe-a",
+        "display_name": "foe-a",
+        "wave": 1,
+        "appearance_id": "initial",
+        "data_ref": null
+      },
+      {
+        "enemy_id": "foe-b",
+        "display_name": "foe-b",
+        "wave": 1,
+        "appearance_id": "initial",
+        "data_ref": null
+      }
+    ],
+    "selections": [
+      {
+        "selection_id": "attack",
+        "turn_id": "565a9204b0ca468480498d39b7bee7ee",
+        "wave": 1,
+        "appearance_id": "initial",
+        "purpose": "attack",
+        "enemy_ref": "foe-b",
+        "effect_scope": "focus_only",
+        "interaction": "current_focus",
+        "policy": "explicit",
+        "scope": {
+          "kind": "turn",
+          "action_ref": null,
+          "group_ref": null,
+          "rule_ref": null
+        },
+        "at": {
+          "kind": "turn_start",
+          "action_ref": null
+        }
+      },
+      {
+        "selection_id": "skill",
+        "turn_id": "565a9204b0ca468480498d39b7bee7ee",
+        "wave": 1,
+        "appearance_id": "initial",
+        "purpose": "skill",
+        "enemy_ref": "foe-a",
+        "effect_scope": "single",
+        "interaction": "selection_dialog",
+        "policy": "explicit",
+        "scope": {
+          "kind": "skill",
+          "action_ref": "cast",
+          "group_ref": null,
+          "rule_ref": null
+        },
+        "at": {
+          "kind": "before_action",
+          "action_ref": "cast"
+        }
+      }
+    ]
+  },
+  "example_source": {
+    "scope": "offline_synthetic_only",
+    "game_observation": false
+  }
+}

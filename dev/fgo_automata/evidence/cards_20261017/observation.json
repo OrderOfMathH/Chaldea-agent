@@ -1,0 +1,14 @@
+{
+  "source": "manual_annotation",
+  "evidence": "cards.png",
+  "wave": 1,
+  "turn": 1,
+  "cards": [
+    {"slot": 1, "owner": "main_alice", "color": "A"},
+    {"slot": 2, "owner": "ibuki", "color": "Q"},
+    {"slot": 3, "owner": "main_alice", "color": "Q"},
+    {"slot": 4, "owner": "ibuki", "color": "B"},
+    {"slot": 5, "owner": "support_louhi", "color": "B"}
+  ],
+  "note": "Human image annotation; not BBC checkCommandCard output. No attacks/skills executed."
+}

@@ -1,0 +1,79 @@
+{
+  "schema_version": "design-draft-0.1",
+  "plan_id": "sample-01-card-requirements",
+  "revision": 1,
+  "executable": false,
+  "purpose": "Design data only; no BBC loader consumes this file",
+  "party": [
+    {
+      "party_member_id": "main_alice",
+      "display_name": "久远寺有珠",
+      "initial_slot": null
+    }
+  ],
+  "turns": [
+    {
+      "wave": 1,
+      "turn": 1,
+      "group_selection": "first_available_in_player_order",
+      "groups": [
+        {
+          "group_id": "t1-qab",
+          "owner_ref": "main_alice",
+          "required_counts": {"Q": 1, "A": 1, "B": 1},
+          "attack_order": [
+            {"card_kind": "normal", "color": "Q", "require_critical": null},
+            {"card_kind": "normal", "color": "A", "require_critical": null},
+            {"card_kind": "normal", "color": "B", "require_critical": null}
+          ]
+        },
+        {
+          "group_id": "t1-baa",
+          "owner_ref": "main_alice",
+          "required_counts": {"B": 1, "A": 2},
+          "attack_order": [
+            {"card_kind": "normal", "color": "B", "require_critical": null},
+            {"card_kind": "normal", "color": "A", "require_critical": null},
+            {"card_kind": "normal", "color": "A", "require_critical": null}
+          ]
+        }
+      ],
+      "regular_actions": null,
+      "sl_actions": null,
+      "result_requirements": {"break_target": null}
+    },
+    {
+      "wave": 1,
+      "turn": 2,
+      "group_selection": "first_available_in_player_order",
+      "groups": [
+        {
+          "group_id": "t2-aa",
+          "owner_ref": "main_alice",
+          "required_counts": {"A": 2},
+          "attack_order": null
+        }
+      ],
+      "regular_actions": null,
+      "sl_actions": null,
+      "result_requirements": null
+    }
+  ],
+  "recovery": {
+    "missing_cards": "retreat_and_restart_quest",
+    "unknown_observation": "pause_for_review",
+    "failed_attempt": "retry_groups_then_next_sl_skill",
+    "exhausted": "retreat_and_restart_quest",
+    "max_quest_restarts": null
+  },
+  "unresolved": [
+    "party bindings and initial slots",
+    "sample group ordering is illustrative until saved by the player",
+    "regular skill sequence, targets and swaps",
+    "per-card critical requirements",
+    "SL skill list and targets",
+    "T2 complete attack sequence",
+    "precise result targets and observation windows",
+    "restart limits and counter scopes"
+  ]
+}

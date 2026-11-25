@@ -1,0 +1,7 @@
+{
+  "module": "login_bonus_grand03_v1",
+  "class": "GrandCampaignLoginBonus03",
+  "code_sha256": "31b5bbde71b91c79951eea90c6b4b4909a4c53d90d6af8312afea21f017b40ec",
+  "assets_path": "recognition/login_bonus_grand03_v1/manifest.json",
+  "assets_sha256": "d6ca146e9ec2ca1e4178d7385d9b0a645c9d60b8a649c0858ebe6f1851edae04"
+}

@@ -1,0 +1,294 @@
+{
+  "_fixture": {
+    "synthetic": true,
+    "user_strategy": false,
+    "actual_battle_verified": false,
+    "description": "人工构造的协议夹具；只测顺序/索引/换人/目标/保存，不代表可在游戏执行的打法。"
+  },
+  "minBuild": 933,
+  "team": {
+    "name": "[TEST FIXTURE] Chaldea有序导入验证",
+    "onFieldSvts": [
+      {
+        "svtId": 605200,
+        "limitCount": 4,
+        "skillIds": [
+          2602450,
+          2603450,
+          2604650
+        ],
+        "skillLvs": [
+          10,
+          10,
+          10
+        ],
+        "supportType": "none"
+      },
+      {
+        "svtId": 505500,
+        "limitCount": 4,
+        "skillIds": [
+          2358550,
+          2359350,
+          2344150
+        ],
+        "skillLvs": [
+          10,
+          10,
+          10
+        ],
+        "supportType": "none"
+      },
+      {
+        "svtId": 1001800,
+        "limitCount": 4,
+        "skillIds": [
+          2421550,
+          2422550,
+          2423550
+        ],
+        "skillLvs": [
+          10,
+          10,
+          10
+        ],
+        "supportType": "friend"
+      }
+    ],
+    "backupSvts": [
+      {
+        "svtId": 205400,
+        "limitCount": 4,
+        "skillIds": [
+          2545450,
+          2546450,
+          2547450
+        ],
+        "skillLvs": [
+          10,
+          10,
+          10
+        ],
+        "supportType": "none"
+      },
+      {
+        "svtId": 106500,
+        "limitCount": 4,
+        "skillIds": [
+          2583650,
+          2584550,
+          2585148
+        ],
+        "skillLvs": [
+          10,
+          10,
+          10
+        ],
+        "supportType": "none"
+      },
+      {
+        "svtId": 1102200,
+        "limitCount": 4,
+        "skillIds": [
+          2573551,
+          2574650,
+          2575450
+        ],
+        "skillLvs": [
+          10,
+          10,
+          10
+        ],
+        "supportType": "none"
+      }
+    ],
+    "mysticCode": {
+      "mysticCodeId": 20,
+      "level": 10
+    }
+  },
+  "delegate": {
+    "replaceMemberIndexes": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "actions": [
+    {
+      "type": "skill",
+      "svt": 0,
+      "skill": 0,
+      "options": {
+        "playerTarget": 2,
+        "enemyTarget": 0,
+        "random": 900,
+        "threshold": 1000
+      }
+    },
+    {
+      "type": "skill",
+      "svt": null,
+      "skill": 1,
+      "options": {
+        "playerTarget": 0,
+        "enemyTarget": 1,
+        "random": 900,
+        "threshold": 1000
+      }
+    },
+    {
+      "type": "skill",
+      "svt": 1,
+      "skill": 1,
+      "options": {
+        "playerTarget": 1,
+        "enemyTarget": 0,
+        "random": 900,
+        "threshold": 1000
+      }
+    },
+    {
+      "type": "skill",
+      "svt": null,
+      "skill": 2,
+      "options": {
+        "playerTarget": 0,
+        "enemyTarget": 0,
+        "random": 900,
+        "threshold": 1000
+      }
+    },
+    {
+      "type": "skill",
+      "svt": 0,
+      "skill": 0,
+      "options": {
+        "playerTarget": 2,
+        "enemyTarget": 0,
+        "random": 900,
+        "threshold": 1000
+      }
+    },
+    {
+      "type": "skill",
+      "svt": 2,
+      "skill": 2,
+      "options": {
+        "playerTarget": 0,
+        "enemyTarget": 2,
+        "random": 900,
+        "threshold": 1000
+      }
+    },
+    {
+      "type": "attack",
+      "options": {
+        "playerTarget": 0,
+        "enemyTarget": 1
+      },
+      "attacks": [
+        {
+          "svt": 1,
+          "card": null,
+          "isTD": true,
+          "cardType": 1,
+          "critical": false
+        },
+        {
+          "svt": 0,
+          "card": 0,
+          "isTD": false,
+          "cardType": 3,
+          "critical": true
+        },
+        {
+          "svt": 1,
+          "card": 2,
+          "isTD": false,
+          "cardType": 1,
+          "critical": false
+        }
+      ]
+    },
+    {
+      "type": "skill",
+      "svt": 1,
+      "skill": 0,
+      "options": {
+        "playerTarget": 0,
+        "enemyTarget": 0,
+        "random": 900,
+        "threshold": 1000
+      }
+    },
+    {
+      "type": "skill",
+      "svt": null,
+      "skill": 2,
+      "options": {
+        "playerTarget": 0,
+        "enemyTarget": 0,
+        "random": 900,
+        "threshold": 1000
+      }
+    },
+    {
+      "type": "skill",
+      "svt": 0,
+      "skill": 2,
+      "options": {
+        "playerTarget": 1,
+        "enemyTarget": 0,
+        "random": 900,
+        "threshold": 1000
+      }
+    },
+    {
+      "type": "attack",
+      "options": {
+        "playerTarget": 0,
+        "enemyTarget": 2
+      },
+      "attacks": [
+        {
+          "svt": 0,
+          "card": null,
+          "isTD": true,
+          "cardType": 2,
+          "critical": false
+        },
+        {
+          "svt": 1,
+          "card": 1,
+          "isTD": false,
+          "cardType": 3,
+          "critical": false
+        },
+        {
+          "svt": 1,
+          "card": 4,
+          "isTD": false,
+          "cardType": 2,
+          "critical": false
+        }
+      ]
+    },
+    {
+      "type": "skill",
+      "svt": 2,
+      "skill": 0,
+      "options": {
+        "playerTarget": 0,
+        "enemyTarget": 0,
+        "random": 900,
+        "threshold": 1000
+      }
+    }
+  ]
+}

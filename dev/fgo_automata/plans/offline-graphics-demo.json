@@ -1,0 +1,205 @@
+{
+  "schema_version": "automata-plan-1",
+  "plan_id": "9c9d8ca62d624d48bf60a4f4c8705502",
+  "revision": 2,
+  "executable": false,
+  "title": "离线练习剧本",
+  "party": [
+    {
+      "party_member_id": "member1",
+      "display_name": "マシュ・キリエライト",
+      "initial_slot": 1,
+      "is_support": null,
+      "data_ref": {
+        "provider": "atlasacademy",
+        "region": "JP",
+        "svt_id": 800100,
+        "collection_no": 1,
+        "display_ascension": "1",
+        "combat_ascension": null,
+        "skill_ids": [
+          1000,
+          2000,
+          133000,
+          236000,
+          457000,
+          459550,
+          460250,
+          744450,
+          2162350,
+          970660,
+          2476450,
+          2550,
+          133550
+        ],
+        "skill_selection_status": "candidates_only_unconfirmed",
+        "np_ids": [
+          800100,
+          800101,
+          800104,
+          800105,
+          800106,
+          800107,
+          800108,
+          800196,
+          800197
+        ],
+        "revision_sha256": "9a6a4f91298403f8d7837e06ce2ba6fedfca516f088ce044b2f07784a65fca50"
+      },
+      "recognition_ref": null
+    },
+    {
+      "party_member_id": "member2",
+      "display_name": "アルトリア・ペンドラゴン",
+      "initial_slot": 2,
+      "is_support": null,
+      "data_ref": {
+        "provider": "atlasacademy",
+        "region": "JP",
+        "svt_id": 100100,
+        "collection_no": 2,
+        "display_ascension": "1",
+        "combat_ascension": null,
+        "skill_ids": [
+          5450,
+          92550,
+          57550,
+          2695650,
+          756450,
+          501650
+        ],
+        "skill_selection_status": "candidates_only_unconfirmed",
+        "np_ids": [
+          100101,
+          100102
+        ],
+        "revision_sha256": "9a6a4f91298403f8d7837e06ce2ba6fedfca516f088ce044b2f07784a65fca50"
+      },
+      "recognition_ref": null
+    },
+    {
+      "party_member_id": "member3",
+      "display_name": "ネロ・クラウディウス",
+      "initial_slot": 3,
+      "is_support": null,
+      "data_ref": {
+        "provider": "atlasacademy",
+        "region": "JP",
+        "svt_id": 100500,
+        "collection_no": 5,
+        "display_ascension": "1",
+        "combat_ascension": null,
+        "skill_ids": [
+          86450,
+          56650,
+          154550,
+          583450,
+          2215650,
+          154650
+        ],
+        "skill_selection_status": "candidates_only_unconfirmed",
+        "np_ids": [
+          100501,
+          100502
+        ],
+        "revision_sha256": "9a6a4f91298403f8d7837e06ce2ba6fedfca516f088ce044b2f07784a65fca50"
+      },
+      "recognition_ref": null
+    }
+  ],
+  "turns": [
+    {
+      "turn_id": "7dbf59f23b66445f983ecd1ac72b5c78",
+      "turn": 1,
+      "wave": 1,
+      "regular_actions": [
+        {
+          "action_id": "dba9c9e134a74b6ca4905a0c8c4ea9d6",
+          "kind": "skill",
+          "actor_ref": "member1",
+          "skill": 1,
+          "target_ref": null
+        }
+      ],
+      "groups": [
+        {
+          "group_id": "c17ab2381f7944d29ce90a96fa469cca",
+          "owner_ref": "member2",
+          "required_counts": {
+            "B": 2
+          },
+          "gate_order": "BB",
+          "attack_sequence": [
+            {
+              "card_kind": "np",
+              "owner_ref": "member2"
+            },
+            {
+              "card_kind": "normal",
+              "owner_ref": "member2",
+              "color": "B",
+              "require_critical": false
+            },
+            {
+              "card_kind": "normal",
+              "owner_ref": "member2",
+              "color": "B",
+              "require_critical": false
+            }
+          ]
+        }
+      ],
+      "sl_actions": [],
+      "result_requirements": {
+        "require_break": false,
+        "break_target": null
+      }
+    },
+    {
+      "turn_id": "bf4174c15117433c9cb95f7bcdfee302",
+      "turn": 2,
+      "wave": 1,
+      "regular_actions": [],
+      "groups": [
+        {
+          "group_id": "b18263074df14490b576ada664640d5e",
+          "owner_ref": "member2",
+          "required_counts": {
+            "B": 2
+          },
+          "gate_order": "BB",
+          "attack_sequence": [
+            {
+              "card_kind": "np",
+              "owner_ref": "member2"
+            },
+            {
+              "card_kind": "normal",
+              "owner_ref": "member2",
+              "color": "B",
+              "require_critical": false
+            },
+            {
+              "card_kind": "normal",
+              "owner_ref": "member2",
+              "color": "B",
+              "require_critical": false
+            }
+          ]
+        }
+      ],
+      "sl_actions": [],
+      "result_requirements": {
+        "require_break": false,
+        "break_target": null
+      }
+    }
+  ],
+  "inactive_turns": [],
+  "recovery": {
+    "missing_cards": "retreat_and_restart_quest",
+    "unknown_observation": "pause_for_review",
+    "failed_attempt": "retry_groups_then_next_sl_skill",
+    "exhausted": "retreat_and_restart_quest"
+  }
+}

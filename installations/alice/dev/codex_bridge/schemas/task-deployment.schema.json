@@ -1,0 +1,57 @@
+{
+  "type": "object",
+  "required": [
+    "schema",
+    "root",
+    "state",
+    "task_id",
+    "device_connected",
+    "owner_bound",
+    "executing",
+    "automatic_resume"
+  ],
+  "properties": {
+    "schema": {
+      "const": "automata-task-deployment-status-1"
+    },
+    "root": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "state": {
+      "enum": [
+        "no_task",
+        "control_only",
+        "waiting_scope",
+        "starting",
+        "not_connected",
+        "device_bound",
+        "missing_trusted_fields",
+        "expired",
+        "other_task_running",
+        "disconnected_reconcile",
+        "stopped",
+        "waiting_action_scope"
+      ]
+    },
+    "device_connected": {
+      "type": "boolean"
+    },
+    "owner_bound": {
+      "type": "boolean"
+    },
+    "executing": {
+      "const": false
+    },
+    "automatic_resume": {
+      "const": false
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

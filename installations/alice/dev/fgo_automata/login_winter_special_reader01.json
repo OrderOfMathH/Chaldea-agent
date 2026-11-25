@@ -1,0 +1,7 @@
+{
+  "module": "login_bonus_consecutive03_v1",
+  "class": "WinterSpecialLoginBonus03",
+  "code_sha256": "398bed3831be5b2e2b80d88249619ed4eb135075683a19c3fdeb0ed4c77b9cef",
+  "assets_path": "recognition/login_bonus_winter_special03_v1/manifest.json",
+  "assets_sha256": "ce66d29cafeb8f06ee4f9297d975cf622df7a74b4ad8792c5cf0f571b9dbb34c"
+}

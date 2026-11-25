@@ -1,0 +1,15 @@
+# BBC File -> run test code. Loading creates a panel; it sends no game input.
+import sys
+import importlib
+from pathlib import Path
+_automata_root = Path.cwd().parent.parent
+if not (_automata_root / 'bbc_skill.py').is_file():
+    raise RuntimeError('Use the isolated runtime cwd: dev/fgo_automata/runtime/BBchannel')
+if getattr(self, '_automata_skill_window', None) is not None:
+    raise RuntimeError('Close the skill panel before reloading')
+sys.path.insert(0, str(_automata_root))
+import skill_step
+import bbc_skill
+importlib.reload(skill_step)
+importlib.reload(bbc_skill)
+bbc_skill.install(self, CT, _automata_root)

@@ -1,0 +1,119 @@
+{
+  "type": "object",
+  "properties": {
+    "saved": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "first_turn": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "last_turn": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "plan_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "first_turn",
+        "last_turn",
+        "plan_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "expected": {
+      "type": "object",
+      "properties": {
+        "saved_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "file_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "plan_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "plan_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {},
+        "scope": {
+          "type": "object",
+          "properties": {
+            "first_turn": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "last_turn": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "plan_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "first_turn",
+            "last_turn",
+            "plan_sha256"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "saved_path",
+        "file_sha256",
+        "plan_sha256",
+        "plan_id",
+        "revision",
+        "scope"
+      ],
+      "additionalProperties": false
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "device_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "authorization": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "mode": {
+      "enum": [
+        "production",
+        "offline"
+      ]
+    }
+  },
+  "required": [
+    "saved",
+    "scope",
+    "expected",
+    "request_id",
+    "device_id",
+    "authorization",
+    "mode"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

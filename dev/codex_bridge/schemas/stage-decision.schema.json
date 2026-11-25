@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "checkpoint_id",
+    "choice"
+  ],
+  "properties": {
+    "checkpoint_id": {
+      "type": "string"
+    },
+    "choice": {
+      "type": "string",
+      "enum": [
+        "continue_local",
+        "pause",
+        "stop"
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

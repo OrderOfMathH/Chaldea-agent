@@ -1,0 +1,50 @@
+{
+  "type": "object",
+  "properties": {
+    "host_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "token": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "method": {
+      "enum": [
+        "health",
+        "capabilities",
+        "preflight",
+        "start",
+        "start_trial",
+        "state",
+        "events",
+        "reconcile",
+        "checkpoint",
+        "pause",
+        "stop",
+        "shutdown",
+        "t1_call",
+        "model_fixture"
+      ]
+    },
+    "args": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "host_id",
+    "token",
+    "request_id",
+    "method",
+    "args"
+  ],
+  "additionalProperties": false,
+  "description": "Loopback operator protocol. token is local only. t1_call arguments are validated by original 01; model_fixture requires explicit offline_t1. MCP exposes neither.",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -1,0 +1,190 @@
+{
+  "type": "object",
+  "properties": {
+    "saved": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "first_turn": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "last_turn": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "plan_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "first_turn",
+        "last_turn",
+        "plan_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "expected": {
+      "type": "object",
+      "properties": {
+        "saved_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "file_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "plan_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "plan_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {},
+        "scope": {
+          "type": "object",
+          "properties": {
+            "first_turn": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "last_turn": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "plan_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "first_turn",
+            "last_turn",
+            "plan_sha256"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "saved_path",
+        "file_sha256",
+        "plan_sha256",
+        "plan_id",
+        "revision",
+        "scope"
+      ],
+      "additionalProperties": false
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "budget": {
+      "type": "object",
+      "properties": {
+        "max_inputs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        },
+        "close": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "launch": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "entries": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "retreats": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "support_refreshes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "ap": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "refills": {
+          "type": "integer",
+          "minimum": 0,
+          "const": 0
+        },
+        "quartz": {
+          "type": "integer",
+          "minimum": 0,
+          "const": 0
+        },
+        "command_spells": {
+          "type": "integer",
+          "minimum": 0,
+          "const": 0
+        },
+        "timeout_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1200000
+        }
+      },
+      "required": [
+        "max_inputs",
+        "close",
+        "launch",
+        "entries",
+        "retreats",
+        "support_refreshes",
+        "ap",
+        "refills",
+        "quartz",
+        "command_spells",
+        "timeout_ms"
+      ],
+      "additionalProperties": false
+    },
+    "mode": {
+      "enum": [
+        "trial",
+        "offline_t1"
+      ]
+    },
+    "run_generation": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "previous_task_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "saved",
+    "scope",
+    "expected",
+    "request_id",
+    "budget",
+    "mode"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -1,0 +1,9 @@
+# Copy only this entry if persistent registration is desired. Paths are absolute.
+# Default mode has no execute_next_step. Nothing in this config enables game input.
+[mcp_servers.chaldea_bridge06]
+command = 'C:/path/to/Chaldea-agent/dev/codex_bridge/.venv/Scripts/python.exe'
+args = ['C:/path/to/Chaldea-agent/dev/codex_bridge/server.py', '--session', 'C:/path/to/Chaldea-agent/dev/codex_bridge/runs/default']
+env = { PYTHONUTF8 = '1', PYTHONIOENCODING = 'utf-8' }
+startup_timeout_sec = 30
+tool_timeout_sec = 20
+enabled_tools = ['get_capabilities','validate_plan','load_plan_snapshot','get_state','observe','read_monitor','read_candidates','preview_next_step','get_operation','get_events','get_evidence','stop_session']

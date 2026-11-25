@@ -1,0 +1,74 @@
+{
+  "type": "object",
+  "properties": {
+    "max_inputs": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 200
+    },
+    "close": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "launch": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "entries": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "retreats": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "support_refreshes": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "ap": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "refills": {
+      "type": "integer",
+      "minimum": 0,
+      "const": 0
+    },
+    "quartz": {
+      "type": "integer",
+      "minimum": 0,
+      "const": 0
+    },
+    "command_spells": {
+      "type": "integer",
+      "minimum": 0,
+      "const": 0
+    },
+    "timeout_ms": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1200000
+    }
+  },
+  "required": [
+    "max_inputs",
+    "close",
+    "launch",
+    "entries",
+    "retreats",
+    "support_refreshes",
+    "ap",
+    "refills",
+    "quartz",
+    "command_spells",
+    "timeout_ms"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

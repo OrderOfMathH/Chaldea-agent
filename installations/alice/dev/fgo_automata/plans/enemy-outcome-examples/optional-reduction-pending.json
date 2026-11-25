@@ -1,0 +1,179 @@
+{
+  "schema_version": "automata-plan-1",
+  "plan_id": "e599cdb2eaf9498f9dd535ceb98d024e",
+  "revision": 1,
+  "executable": false,
+  "title": "独立可选减员/补位模板（未指定角色、不强加FSR）",
+  "party": [
+    {
+      "party_member_id": "member1",
+      "display_name": "待确认角色身份",
+      "initial_slot": 1
+    },
+    {
+      "party_member_id": "member2",
+      "display_name": "待确认角色身份",
+      "initial_slot": 2
+    },
+    {
+      "party_member_id": "member3",
+      "display_name": "待确认角色身份",
+      "initial_slot": 3
+    },
+    {
+      "party_member_id": "member4",
+      "display_name": "待确认角色身份",
+      "initial_slot": 4
+    },
+    {
+      "party_member_id": "member5",
+      "display_name": "待确认角色身份",
+      "initial_slot": 5
+    },
+    {
+      "party_member_id": "member6",
+      "display_name": "待确认角色身份",
+      "initial_slot": 6
+    }
+  ],
+  "turns": [
+    {
+      "turn_id": "bb80c30963f1461ea2ee048abbc99c5c",
+      "turn": 1,
+      "wave": 1,
+      "regular_actions": [],
+      "groups": [],
+      "sl_actions": [],
+      "result_requirements": {
+        "require_break": null,
+        "break_target": null
+      }
+    }
+  ],
+  "inactive_turns": [],
+  "recovery": {
+    "missing_cards": "retreat_and_restart_quest",
+    "unknown_observation": "pause_for_review",
+    "failed_attempt": "retry_groups_then_next_sl_skill",
+    "exhausted": "retreat_and_restart_quest"
+  },
+  "status_rules": {
+    "schema_version": "automata-status-rules-3",
+    "plan_binding": null,
+    "rules": [
+      {
+        "rule_id": "optional-reduction",
+        "enabled": null,
+        "intent": "可选减员/补位：先由玩家选必退/任一/禁止退场/真实后排到位与死因",
+        "checkpoint": {
+          "checkpoint_id": null,
+          "turn_id": "bb80c30963f1461ea2ee048abbc99c5c",
+          "wave": null,
+          "battle_turn": null,
+          "phase": "enemy_action_end",
+          "event": {
+            "kind": "after_enemy_action",
+            "action_ref": null,
+            "operation_id": null,
+            "skill_ref": null,
+            "attack_id": null,
+            "break_id": null,
+            "enemy_action_id": null,
+            "actor_enemy_ref": null,
+            "enemy_action_ref": null,
+            "np_ref": null
+          }
+        },
+        "target": {
+          "side": "ally",
+          "role_ref": null,
+          "entity_ref": null
+        },
+        "condition": {
+          "condition_id": "chosen-combination",
+          "op": "all",
+          "children": [
+            {
+              "condition_id": "must-retire",
+              "op": "member_retired",
+              "member_ref": null,
+              "cause": {
+                "mode": null,
+                "kind": null,
+                "enemy_ref": null,
+                "action_ref": null
+              }
+            },
+            {
+              "condition_id": "any-of-selected",
+              "op": "any",
+              "children": null
+            },
+            {
+              "condition_id": "must-not-retire",
+              "op": "member_not_retired",
+              "member_ref": null
+            },
+            {
+              "condition_id": "actual-reserve-entry",
+              "op": "member_entered_front",
+              "member_ref": null,
+              "entry_kind": "reserve_replacement",
+              "slot_policy": "pending",
+              "slot": null
+            }
+          ]
+        },
+        "requirements": {
+          "baseline_checkpoint_id": null,
+          "max_age_ms": null,
+          "baseline_max_age_ms": null,
+          "min_frames": null,
+          "coverage": null,
+          "settled_required": null,
+          "decision_deadline_ms": null
+        },
+        "recovery": {
+          "domain": null,
+          "checkpoint_ref": null,
+          "window_status": "pending",
+          "window_evidence_ref": null,
+          "max_elapsed_ms": null,
+          "already_effective_action_refs": null,
+          "retained_state_refs": null,
+          "replay_action_refs": null,
+          "perturbation": {
+            "kind": null,
+            "action_refs": null,
+            "group_refs": null
+          },
+          "budget": {
+            "mode": "pending",
+            "limit": null,
+            "same_result_limit": null
+          },
+          "repeat_changes_result": "unknown"
+        },
+        "branches": {
+          "pass": "continue",
+          "fail": "configured_sl",
+          "unknown": "pause"
+        },
+        "proposed_semantics": {
+          "actor_enemy_ref": "fsr-iori",
+          "excluded_victim_ref": "fsr-bx",
+          "other_front_slots_may_be_hit_or_retire": [
+            2,
+            3
+          ],
+          "other_retirement_required": false
+        }
+      }
+    ]
+  },
+  "script_input": {
+    "requires_user_confirmation": true,
+    "source_text": "2026-10-28 两选项均保留，细项待选择",
+    "review_status": "pending"
+  }
+}

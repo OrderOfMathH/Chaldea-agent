@@ -1,0 +1,217 @@
+{
+  "type": "object",
+  "properties": {
+    "trial": {
+      "type": "object",
+      "properties": {
+        "max_inputs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "leaf_limits": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "support_details": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "support_return": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "support_scroll": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "support_skill_panel": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "select_support": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1
+            },
+            "refresh_support": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        },
+        "costs": {
+          "type": "object",
+          "properties": {
+            "ap": {
+              "const": 0
+            },
+            "entries": {
+              "const": 0
+            },
+            "retreats": {
+              "const": 0
+            },
+            "refills": {
+              "const": 0
+            },
+            "quartz": {
+              "const": 0
+            },
+            "command_spells": {
+              "const": 0
+            }
+          },
+          "required": [
+            "ap",
+            "entries",
+            "retreats",
+            "refills",
+            "quartz",
+            "command_spells"
+          ],
+          "additionalProperties": false
+        },
+        "action_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "maxItems": 0
+        },
+        "initial_scene": {
+          "const": "support_list"
+        },
+        "stop_at": {
+          "const": {
+            "kind": "after_effect",
+            "action_ref": "select_support"
+          }
+        }
+      },
+      "required": [
+        "max_inputs",
+        "leaf_limits",
+        "costs",
+        "action_refs",
+        "initial_scene",
+        "stop_at"
+      ],
+      "additionalProperties": false
+    },
+    "lifecycle": {
+      "type": "object",
+      "properties": {
+        "close": {
+          "const": 0
+        },
+        "launch": {
+          "const": 0
+        },
+        "failure_branch": {
+          "enum": [
+            "critical",
+            "break",
+            "either",
+            "probe"
+          ]
+        },
+        "stop_at": {
+          "enum": [
+            "absence",
+            "launch",
+            "reconciled"
+          ]
+        }
+      },
+      "required": [
+        "close",
+        "launch",
+        "failure_branch",
+        "stop_at"
+      ],
+      "additionalProperties": false
+    },
+    "entry": {
+      "type": "object",
+      "properties": {
+        "quest_label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entry_mode": {
+          "const": "player_selected_initial"
+        },
+        "region": {
+          "const": "JP"
+        },
+        "allow_apples": {
+          "const": false
+        }
+      },
+      "required": [
+        "quest_label",
+        "entry_mode",
+        "region",
+        "allow_apples"
+      ],
+      "additionalProperties": false
+    },
+    "support_policy": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "schema": {
+              "const": "automata-run-support-reference06-1"
+            },
+            "request_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "schema",
+            "request_id"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "ap_amendment_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "stop_at": {
+      "const": "support_selected_then_observe_team"
+    },
+    "post_select_frames": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    }
+  },
+  "required": [
+    "trial",
+    "lifecycle",
+    "entry",
+    "support_policy",
+    "ap_amendment_id",
+    "stop_at",
+    "post_select_frames"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

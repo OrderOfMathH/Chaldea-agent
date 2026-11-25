@@ -1,0 +1,14 @@
+# One-frame observation; no game input functions are installed.
+import sys
+import importlib
+from pathlib import Path
+_automata_root = Path.cwd().parent.parent
+if not (_automata_root / 'bbc_card_observer.py').is_file():
+    raise RuntimeError('Use isolated runtime/BBchannel working directory')
+if getattr(self, '_automata_card_observer', None) is not None:
+    raise RuntimeError('Close existing observer before reloading')
+if str(_automata_root) not in sys.path:
+    sys.path.insert(0, str(_automata_root))
+import bbc_card_observer
+importlib.reload(bbc_card_observer)
+bbc_card_observer.install(self, CT, _automata_root)

@@ -1,0 +1,29 @@
+{
+  "type": "object",
+  "required": [
+    "task_id",
+    "events",
+    "next_cursor"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "seq",
+          "event"
+        ]
+      }
+    },
+    "next_cursor": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

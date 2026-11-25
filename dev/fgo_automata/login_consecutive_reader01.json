@@ -1,0 +1,7 @@
+{
+  "module": "login_bonus_consecutive03_v1",
+  "class": "ConsecutiveLoginBonus03",
+  "code_sha256": "398bed3831be5b2e2b80d88249619ed4eb135075683a19c3fdeb0ed4c77b9cef",
+  "assets_path": "recognition/login_bonus_consecutive03_v1/manifest.json",
+  "assets_sha256": "3f6a3cb3b7555d48a98a8d050766e7ae7e8eb23c75f5592417c65c3e0c07a6cd"
+}

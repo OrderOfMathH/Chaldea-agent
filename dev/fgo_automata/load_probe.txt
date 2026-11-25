@@ -1,0 +1,15 @@
+# BBC: File -> custom file. Execute in the isolated test installation only.
+import sys
+from pathlib import Path
+_automata_root = Path.cwd().parent.parent
+if not (_automata_root / 'bbc_probe.py').is_file():
+    raise RuntimeError('Start the isolated BBC from dev/fgo_automata/runtime/BBchannel')
+sys.path.insert(0, str(_automata_root))
+import bbc_probe
+import importlib
+if getattr(self, '_automata_probe_window', None) is not None:
+    raise RuntimeError('Close the existing probe panel before reloading')
+import probe_core
+importlib.reload(probe_core)
+importlib.reload(bbc_probe)
+bbc_probe.install(self, CT, _automata_root)

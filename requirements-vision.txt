@@ -1,0 +1,8 @@
+# CPython 3.10 x64; versions measured in the source application's environment.
+numpy==2.2.6
+opencv-python==4.12.0.88
+Pillow==12.2.0
+jsonschema==4.26.0
+requests==2.34.2
+PyYAML==6.0.3
+

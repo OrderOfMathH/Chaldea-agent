@@ -1,0 +1,39 @@
+{
+  "schema_version": "automata-adapter-effect-1",
+  "operation_id": "SYNTHETIC-operation",
+  "action_id": "SYNTHETIC-local-allowed-action",
+  "request_sha256": "e4dd6ae3e033d00fc69f5abe7467140f19d1d3b4db0d43176a85fe9bb5a9451f",
+  "owner": {
+    "owner_id": "SYNTHETIC-01",
+    "device_session_id": "SYNTHETIC-device-session",
+    "lease_id": "SYNTHETIC-lease",
+    "lease_generation": 1,
+    "host_id": "1111111111111111111111111111111111111111111111111111111111111111",
+    "boot_id": "2222222222222222222222222222222222222222222222222222222222222222",
+    "domain_id": "3333333333333333333333333333333333333333333333333333333333333333"
+  },
+  "post_binding": {
+    "session_id": "SYNTHETIC-session",
+    "plan_sha256": "dfa40aa2a15ee37f30a6edfb5b1935e0cdb96b8455026f2407abbfb217082875",
+    "quest_attempt_id": "SYNTHETIC-attempt",
+    "wave": 1,
+    "turn": 1,
+    "phase": "awaiting_observation",
+    "state_version": 2,
+    "identity_generation": 0,
+    "card_generation": 0
+  },
+  "post_frame": {
+    "frame_id": "SYNTHETIC-frame-2",
+    "frame_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+    "captured_ms": 1050
+  },
+  "post_observation_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+  "field_evidence_ids": [
+    "SYNTHETIC-cooldown-after"
+  ],
+  "outcome": "observed",
+  "source": "observed_frame",
+  "local_verifier_id": "SYNTHETIC-01-verifier",
+  "checkpoint_sha256": null
+}

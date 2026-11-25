@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:chaldea:automata-enemy-targets-1",
+  "title": "Optional enemy identities and ordered single-target intents in automata-plan-1",
+  "type": [
+    "object",
+    "null"
+  ],
+  "required": [
+    "schema_version",
+    "enemies",
+    "selections"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "automata-enemy-targets-1"
+    },
+    "plan_binding": {
+      "$ref": "#/$defs/binding"
+    },
+    "enemies": {
+      "type": "array",
+      "maxItems": 256,
+      "items": {
+        "$ref": "#/$defs/enemy"
+      }
+    },
+    "selections": {
+      "type": "array",
+      "maxItems": 1024,
+      "items": {
+        "$ref": "#/$defs/selection"
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "binding": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "plan_id": {
+          "$ref": "#/$defs/text"
+        },
+        "revision": {
+          "$ref": "#/$defs/count"
+        },
+        "semantic_sha256": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "enemy": {
+      "type": "object",
+      "properties": {
+        "enemy_id": {
+          "$ref": "#/$defs/text"
+        },
+        "display_name": {
+          "$ref": "#/$defs/text"
+        },
+        "wave": {
+          "$ref": "#/$defs/count"
+        },
+        "appearance_id": {
+          "$ref": "#/$defs/text"
+        },
+        "data_ref": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "provider": {
+              "$ref": "#/$defs/text"
+            },
+            "region": {
+              "$ref": "#/$defs/text"
+            },
+            "record_id": {
+              "$ref": "#/$defs/text"
+            },
+            "revision": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        }
+      }
+    },
+    "selection": {
+      "type": "object",
+      "properties": {
+        "selection_id": {
+          "$ref": "#/$defs/text"
+        },
+        "turn_id": {
+          "$ref": "#/$defs/text"
+        },
+        "wave": {
+          "$ref": "#/$defs/count"
+        },
+        "appearance_id": {
+          "$ref": "#/$defs/text"
+        },
+        "purpose": {
+          "$ref": "#/$defs/text"
+        },
+        "enemy_ref": {
+          "$ref": "#/$defs/text"
+        },
+        "effect_scope": {
+          "$ref": "#/$defs/text"
+        },
+        "interaction": {
+          "$ref": "#/$defs/text"
+        },
+        "policy": {
+          "$ref": "#/$defs/text"
+        },
+        "scope": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "kind": {
+              "$ref": "#/$defs/text"
+            },
+            "action_ref": {
+              "$ref": "#/$defs/text"
+            },
+            "group_ref": {
+              "$ref": "#/$defs/text"
+            },
+            "rule_ref": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        },
+        "at": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "kind": {
+              "$ref": "#/$defs/text"
+            },
+            "action_ref": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "type": "object",
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "plan_sha256": {
+      "type": "string",
+      "minLength": 1
+    },
+    "quest_attempt_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phase": {
+      "type": "string",
+      "minLength": 1
+    },
+    "frame_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "wave": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "turn": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "state_version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "party_generation": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "card_generation": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "captured_at": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "session_id",
+    "plan_sha256",
+    "quest_attempt_id",
+    "phase",
+    "frame_id",
+    "wave",
+    "turn",
+    "state_version",
+    "party_generation",
+    "card_generation",
+    "captured_at"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

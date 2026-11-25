@@ -1,0 +1,64 @@
+{
+  "type": "object",
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "plan_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "quest_attempt_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "wave": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "turn": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "phase": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "state_version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "identity_generation": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "card_generation": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "session_id",
+    "plan_sha256",
+    "quest_attempt_id",
+    "wave",
+    "turn",
+    "phase",
+    "state_version",
+    "identity_generation",
+    "card_generation"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -1,0 +1,86 @@
+{
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "automata-run-support-policy-input06-1"
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mode": {
+      "enum": [
+        "strict",
+        "explicit_temporary"
+      ]
+    },
+    "user_source": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "current_user_choice"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "run_generation": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "kind",
+        "text",
+        "reference",
+        "run_generation"
+      ],
+      "additionalProperties": false
+    },
+    "overrides": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "const": "any"
+          },
+          "value": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "mode",
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "issued": {
+      "type": "object"
+    },
+    "expires": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema",
+    "task_id",
+    "request_id",
+    "mode",
+    "user_source",
+    "overrides",
+    "issued",
+    "expires"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -1,0 +1,10 @@
+import sys
+from pathlib import Path
+_automata_root = Path.cwd().parent.parent
+if not (_automata_root / 'bbc_support_runtime.py').is_file():
+    raise RuntimeError('Please launch the isolated runtime from dev/fgo_automata/launch_probe.ps1')
+sys.path.insert(0, str(_automata_root))
+import importlib
+import bbc_support_runtime
+importlib.reload(bbc_support_runtime)
+bbc_support_runtime.install(self, _automata_root)

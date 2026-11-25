@@ -1,0 +1,130 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "automata-adapter-receipt-1"
+    },
+    "operation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "action_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "request_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "owner": {
+      "type": "object",
+      "properties": {
+        "owner_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "device_session_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "lease_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "lease_generation": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "host_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "boot_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "domain_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "owner_id",
+        "device_session_id",
+        "lease_id",
+        "lease_generation",
+        "host_id",
+        "boot_id",
+        "domain_id"
+      ],
+      "additionalProperties": false
+    },
+    "status": {
+      "enum": [
+        "scheduled",
+        "dispatched",
+        "returned",
+        "rejected",
+        "unknown"
+      ]
+    },
+    "dispatched_ms": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "returned_ms": {
+      "type": "number",
+      "minimum": 0
+    },
+    "transport_request_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "native_request_id_echoed": {
+      "type": "boolean"
+    },
+    "native_command": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "native_return": {},
+    "effect_confirmed": {
+      "const": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "operation_id",
+    "action_id",
+    "idempotency_key",
+    "request_sha256",
+    "owner",
+    "status",
+    "dispatched_ms",
+    "returned_ms",
+    "transport_request_id",
+    "native_request_id_echoed",
+    "native_command",
+    "native_return",
+    "effect_confirmed"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

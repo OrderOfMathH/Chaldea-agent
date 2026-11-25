@@ -1,0 +1,27 @@
+{
+  "schema": "automata-run-support-policy-input06-1",
+  "task_id": "00000000000000000000000000000000",
+  "request_id": "EXAMPLE-not-a-selection",
+  "mode": "strict",
+  "user_source": {
+    "kind": "current_user_choice",
+    "text": "EXAMPLE ONLY",
+    "reference": "EXAMPLE NOT USER AUTHORIZATION",
+    "run_generation": 0
+  },
+  "overrides": {},
+  "issued": {
+    "host_id": "EXAMPLE",
+    "boot_id": "EXAMPLE",
+    "domain_id": "EXAMPLE",
+    "unit": "ms",
+    "now_ms": 1000
+  },
+  "expires": {
+    "host_id": "EXAMPLE",
+    "boot_id": "EXAMPLE",
+    "domain_id": "EXAMPLE",
+    "unit": "ms",
+    "now_ms": 2000
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "automata-owned-host-response-1"
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "request_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "owner": {
+      "type": "object",
+      "properties": {
+        "owner_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "device_session_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "lease_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "lease_generation": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "host_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "boot_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "domain_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "owner_id",
+        "device_session_id",
+        "lease_id",
+        "lease_generation",
+        "host_id",
+        "boot_id",
+        "domain_id"
+      ],
+      "additionalProperties": false
+    },
+    "read_only": {
+      "const": true
+    },
+    "status": {
+      "enum": [
+        "returned",
+        "unavailable",
+        "rejected"
+      ]
+    },
+    "payload": {},
+    "device_actions": {
+      "const": 0
+    }
+  },
+  "required": [
+    "schema_version",
+    "request_id",
+    "request_sha256",
+    "owner",
+    "read_only",
+    "status",
+    "payload",
+    "device_actions"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

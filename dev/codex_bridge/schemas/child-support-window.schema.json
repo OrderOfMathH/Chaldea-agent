@@ -1,0 +1,211 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Existing child S0 observation request v1",
+  "description": "Local operator request only. Original lineage, full family, owner, frame and time checks are mandatory.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "request_id",
+    "parent_task_id",
+    "child_task_id",
+    "historical_request_id",
+    "continuation_id",
+    "checkpoint_sha256",
+    "creation_sha256",
+    "binding",
+    "run_family",
+    "expected_budget_sha256",
+    "operator",
+    "authorization_ref",
+    "declaration",
+    "issued",
+    "expires",
+    "max_frames",
+    "max_inputs",
+    "lifecycle_actions",
+    "device_config"
+  ],
+  "properties": {
+    "schema": {
+      "const": "automata-child-support-window06-1"
+    },
+    "request_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9]{1,32}$"
+    },
+    "parent_task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "child_task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "historical_request_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "continuation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "checkpoint_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "creation_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "binding": {
+      "type": "object"
+    },
+    "run_family": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "expected_budget_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "operator": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authorization_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "declaration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "source_ref",
+        "current_scene",
+        "visual_verified"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "current_scene": {
+          "type": "null"
+        },
+        "visual_verified": {
+          "const": false
+        }
+      }
+    },
+    "issued": {
+      "type": "object",
+      "required": [
+        "host_id",
+        "boot_id",
+        "domain_id",
+        "unit",
+        "now_ms"
+      ],
+      "properties": {
+        "host_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "boot_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "domain_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit": {
+          "const": "ms"
+        },
+        "now_ms": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "expires": {
+      "type": "object",
+      "required": [
+        "host_id",
+        "boot_id",
+        "domain_id",
+        "unit",
+        "now_ms"
+      ],
+      "properties": {
+        "host_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "boot_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "domain_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit": {
+          "const": "ms"
+        },
+        "now_ms": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "max_frames": {
+      "const": 1
+    },
+    "max_inputs": {
+      "const": 0
+    },
+    "lifecycle_actions": {
+      "const": 0
+    },
+    "device_config": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "install": {
+          "type": "string",
+          "minLength": 1
+        },
+        "instance": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "command_timeout_seconds": {
+          "const": 5
+        },
+        "binding_query": {
+          "enum": [
+            "bundled_v1",
+            "bundled_host_vm_v1"
+          ]
+        },
+        "capture_encoding": {
+          "const": "mumu_native_rgba_v1"
+        }
+      },
+      "required": [
+        "install",
+        "instance",
+        "command_timeout_seconds",
+        "binding_query",
+        "capture_encoding"
+      ]
+    }
+  }
+}

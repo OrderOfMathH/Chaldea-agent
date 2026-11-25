@@ -1,0 +1,78 @@
+{
+  "evidence_class": "independent isolated fixtures with real SQLite, recorded observations",
+  "rejected_build_decision": "C",
+  "rejected_reason": "Final SQL COMMIT returned after 1500 ms but checkpoint and success event are visible",
+  "final_build_decision": "A",
+  "cases": {
+    "sqlite-reader-lock": {
+      "frames": 1,
+      "status": null,
+      "error": "open_detail_commit_expired",
+      "commit_observed_ms": 2159,
+      "confirmed": false
+    },
+    "sqlite-late-ack": {
+      "frames": 1,
+      "status": null,
+      "error": "open_detail_commit_expired",
+      "commit_observed_ms": 1501,
+      "confirmed": false
+    },
+    "sqlite-lost-ack": {
+      "frames": 1,
+      "status": null,
+      "error": "fixture_original_commit_return_lost",
+      "commit_observed_ms": 116,
+      "confirmed": false
+    },
+    "sqlite-publication-lost": {
+      "frames": 1,
+      "status": null,
+      "error": "fixture_publication_interrupted",
+      "commit_observed_ms": 116,
+      "confirmed": false
+    },
+    "wrong-ticket": {
+      "frames": 0,
+      "status": null,
+      "error": "entry_effect_request_scope_changed",
+      "commit_observed_ms": null,
+      "confirmed": false
+    },
+    "release-change": {
+      "frames": 1,
+      "status": null,
+      "error": "open_detail_reader_release_changed",
+      "commit_observed_ms": null,
+      "confirmed": false
+    },
+    "sqlite-edge-ack": {
+      "frames": 1,
+      "status": "effect_verified",
+      "error": null,
+      "commit_observed_ms": 1500,
+      "confirmed": true
+    },
+    "sqlite-interim-read": {
+      "frames": 1,
+      "status": "effect_verified",
+      "error": null,
+      "commit_observed_ms": 729,
+      "confirmed": true
+    },
+    "sqlite-publication-late": {
+      "frames": 1,
+      "status": "effect_verified",
+      "error": null,
+      "commit_observed_ms": 116,
+      "confirmed": true
+    },
+    "unknown-equipped": {
+      "frames": 1,
+      "status": "blocked",
+      "error": null,
+      "commit_observed_ms": null,
+      "confirmed": false
+    }
+  }
+}

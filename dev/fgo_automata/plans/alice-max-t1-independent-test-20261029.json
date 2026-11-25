@@ -1,0 +1,467 @@
+{
+  "schema_version": "automata-plan-1",
+  "plan_id": "alice-max-t1-independent-test-20261029",
+  "revision": 1,
+  "executable": false,
+  "title": "有珠满值T1独立实机测试副本2026-10-29（未实测）",
+  "party": [
+    {
+      "party_member_id": "member1",
+      "display_name": "蛇女房",
+      "initial_slot": 1,
+      "is_support": false,
+      "data_ref": {
+        "provider": "atlasacademy",
+        "region": "JP",
+        "svt_id": 605200,
+        "collection_no": 463,
+        "display_ascension": "4",
+        "combat_ascension": null,
+        "skill_ids": [
+          2602450,
+          2603450,
+          2604650
+        ],
+        "skill_selection_status": "candidates_only_unconfirmed",
+        "np_ids": [
+          605201
+        ],
+        "revision_sha256": "9a6a4f91298403f8d7837e06ce2ba6fedfca516f088ce044b2f07784a65fca50"
+      },
+      "recognition_ref": null
+    },
+    {
+      "party_member_id": "member2",
+      "display_name": "久远寺有珠",
+      "initial_slot": 2,
+      "is_support": false,
+      "data_ref": {
+        "provider": "atlasacademy",
+        "region": "JP",
+        "svt_id": 505500,
+        "collection_no": 415,
+        "display_ascension": "4",
+        "combat_ascension": null,
+        "skill_ids": [
+          2358550,
+          2359350,
+          2344150
+        ],
+        "skill_selection_status": "candidates_only_unconfirmed",
+        "np_ids": [
+          505501
+        ],
+        "revision_sha256": "9a6a4f91298403f8d7837e06ce2ba6fedfca516f088ce044b2f07784a65fca50"
+      },
+      "recognition_ref": null
+    },
+    {
+      "party_member_id": "member3",
+      "display_name": "Kazuradrop",
+      "initial_slot": 3,
+      "is_support": false,
+      "data_ref": {
+        "provider": "atlasacademy",
+        "region": "JP",
+        "svt_id": 1001800,
+        "collection_no": 426,
+        "display_ascension": "3",
+        "combat_ascension": null,
+        "skill_ids": [
+          2421550,
+          2422550,
+          2423550
+        ],
+        "skill_selection_status": "candidates_only_unconfirmed",
+        "np_ids": [
+          1001801
+        ],
+        "revision_sha256": "9a6a4f91298403f8d7837e06ce2ba6fedfca516f088ce044b2f07784a65fca50"
+      },
+      "recognition_ref": null
+    },
+    {
+      "party_member_id": "member4",
+      "display_name": "幼体／提亚马特",
+      "initial_slot": 4,
+      "is_support": true,
+      "data_ref": {
+        "provider": "atlasacademy",
+        "region": "JP",
+        "svt_id": 205400,
+        "collection_no": 450,
+        "display_ascension": "3",
+        "combat_ascension": null,
+        "skill_ids": [
+          2545450,
+          2546450,
+          2547450
+        ],
+        "skill_selection_status": "candidates_only_unconfirmed",
+        "np_ids": [
+          205401
+        ],
+        "revision_sha256": "9a6a4f91298403f8d7837e06ce2ba6fedfca516f088ce044b2f07784a65fca50"
+      },
+      "recognition_ref": null
+    },
+    {
+      "party_member_id": "member5",
+      "display_name": "领主洛格雷斯",
+      "initial_slot": 5,
+      "is_support": false,
+      "data_ref": {
+        "provider": "atlasacademy",
+        "region": "JP",
+        "svt_id": 106500,
+        "collection_no": 461,
+        "display_ascension": "4",
+        "combat_ascension": null,
+        "skill_ids": [
+          2583650,
+          2584550,
+          2585148
+        ],
+        "skill_selection_status": "candidates_only_unconfirmed",
+        "np_ids": [
+          106501
+        ],
+        "revision_sha256": "9a6a4f91298403f8d7837e06ce2ba6fedfca516f088ce044b2f07784a65fca50"
+      },
+      "recognition_ref": null
+    },
+    {
+      "party_member_id": "member6",
+      "display_name": "终结的伊丽莎白",
+      "initial_slot": 6,
+      "is_support": false,
+      "data_ref": {
+        "provider": "atlasacademy",
+        "region": "JP",
+        "svt_id": 1102200,
+        "collection_no": 458,
+        "display_ascension": "4",
+        "combat_ascension": null,
+        "skill_ids": [
+          2573551,
+          2574650,
+          2575450
+        ],
+        "skill_selection_status": "candidates_only_unconfirmed",
+        "np_ids": [
+          1102201
+        ],
+        "revision_sha256": "9a6a4f91298403f8d7837e06ce2ba6fedfca516f088ce044b2f07784a65fca50"
+      },
+      "recognition_ref": null
+    }
+  ],
+  "turns": [
+    {
+      "turn_id": "ff4841b2b34a4ee8928d71e4e30958bc",
+      "turn": 1,
+      "wave": 1,
+      "regular_actions": [
+        {
+          "action_id": "0ca16fde1adc4bbcb2cfd055baa3f7e4",
+          "kind": "skill",
+          "actor_ref": "member1",
+          "skill": 3,
+          "target_ref": "member2",
+          "source": "S09_T1_image",
+          "target_status": "explicit_in_source"
+        },
+        {
+          "action_id": "1bf465c2ff02431fbb03b0308db7efab",
+          "kind": "skill",
+          "actor_ref": "member1",
+          "skill": 2,
+          "target_ref": "member2",
+          "source": "S09_T1_image",
+          "target_status": "explicit_in_source"
+        },
+        {
+          "action_id": "c440b403b1514431a0ce8d8354ca23a3",
+          "kind": "skill",
+          "actor_ref": "member1",
+          "skill": 1,
+          "target_ref": "member2",
+          "source": "S09_T1_image",
+          "target_status": "explicit_in_source"
+        },
+        {
+          "action_id": "t1-order-change",
+          "kind": "swap",
+          "out_ref": "member1",
+          "in_ref": "member6",
+          "source": "S09_order_change_and_master3_same_action",
+          "master_skill": 3
+        },
+        {
+          "action_id": "74b179486edd40638adb37e2b6b88151",
+          "kind": "skill",
+          "actor_ref": "member6",
+          "skill": 2,
+          "target_ref": null,
+          "source": "S09_T1_image",
+          "target_status": "local_catalog_no_single_target",
+          "source_target_status": "本地资料：无需选人；实际窗口待核验",
+          "local_skill_id": 2574650
+        },
+        {
+          "action_id": "30886ec460a84ef8ab80f3fd338c91ff",
+          "kind": "skill",
+          "actor_ref": "member6",
+          "skill": 3,
+          "target_ref": "member2",
+          "source": "S09_T1_image",
+          "target_status": "explicit_in_source"
+        },
+        {
+          "action_id": "e8848a7706304a72b85c04b8ad12d0e3",
+          "kind": "skill",
+          "actor_ref": "member6",
+          "skill": 1,
+          "target_ref": null,
+          "source": "S09_T1_image",
+          "target_status": "local_catalog_no_single_target",
+          "source_target_status": "本地资料：无需选人；实际窗口待核验",
+          "local_skill_id": 2573551
+        },
+        {
+          "action_id": "310be64c121f45bb890dddda0eff9f22",
+          "kind": "skill",
+          "actor_ref": "member2",
+          "skill": 1,
+          "target_ref": null,
+          "source": "S09_T1_image",
+          "target_status": "local_catalog_no_single_target",
+          "source_target_status": "本地资料：无需选人；实际窗口待核验",
+          "local_skill_id": 2358550
+        },
+        {
+          "action_id": "a8c29a2f9ca04a1685d44cadaf789ca5",
+          "kind": "skill",
+          "actor_ref": "member2",
+          "skill": 2,
+          "target_ref": null,
+          "source": "S09_T1_image",
+          "target_status": "local_catalog_no_single_target",
+          "source_target_status": "本地资料：无需选人；实际窗口待核验",
+          "local_skill_id": 2359350
+        },
+        {
+          "action_id": "eb87d54c4b7a418db333585158649ccb",
+          "kind": "skill",
+          "actor_ref": "member3",
+          "skill": 1,
+          "target_ref": null,
+          "source": "S09_T1_image",
+          "target_status": "local_catalog_no_single_target",
+          "source_target_status": "本地资料：无需选人；实际窗口待核验",
+          "local_skill_id": 2421550
+        }
+      ],
+      "groups": [
+        {
+          "group_id": "a10969e60aa64367b259a546c57772c4",
+          "owner_ref": "member2",
+          "required_counts": {
+            "Q": 1,
+            "A": 1,
+            "B": 1
+          },
+          "gate_order": "QAB",
+          "attack_sequence": [
+            {
+              "card_kind": "normal",
+              "owner_ref": "member2",
+              "color": "Q",
+              "require_critical": true
+            },
+            {
+              "card_kind": "normal",
+              "owner_ref": "member2",
+              "color": "A",
+              "require_critical": true
+            },
+            {
+              "card_kind": "normal",
+              "owner_ref": "member2",
+              "color": "B",
+              "require_critical": true
+            }
+          ]
+        },
+        {
+          "group_id": "475bac41143441b6a50c6e2e6523873a",
+          "owner_ref": "member2",
+          "required_counts": {
+            "B": 1,
+            "A": 2
+          },
+          "gate_order": "BAA",
+          "attack_sequence": [
+            {
+              "card_kind": "normal",
+              "owner_ref": "member2",
+              "color": "B",
+              "require_critical": true
+            },
+            {
+              "card_kind": "normal",
+              "owner_ref": "member2",
+              "color": "A",
+              "require_critical": true
+            },
+            {
+              "card_kind": "normal",
+              "owner_ref": "member2",
+              "color": "A",
+              "require_critical": true
+            }
+          ]
+        }
+      ],
+      "sl_actions": [
+        {
+          "action_id": "4f2e2325c5304598bbc099fdfb246675",
+          "kind": "skill",
+          "actor_ref": "member2",
+          "skill": 3,
+          "target_ref": null,
+          "source": "user_2026-10-23_SL_correction",
+          "target_status": "local_catalog_no_single_target",
+          "source_target_status": "本地资料：无需选人；实际窗口待核验",
+          "local_skill_id": 2344150
+        },
+        {
+          "action_id": "9709e4c881394234a38070926eb0d0b5",
+          "kind": "skill",
+          "actor_ref": "member3",
+          "skill": 2,
+          "target_ref": null,
+          "source": "user_2026-10-23_SL_correction",
+          "target_status": "local_catalog_no_single_target",
+          "source_target_status": "本地资料：无需选人；实际窗口待核验",
+          "local_skill_id": 2422550
+        }
+      ],
+      "result_requirements": {
+        "require_break": true,
+        "break_target": null,
+        "break_detection": "icon_or_bar"
+      }
+    }
+  ],
+  "inactive_turns": [],
+  "recovery": {
+    "missing_cards": "retreat_and_restart_quest",
+    "unknown_observation": "pause_for_review",
+    "failed_attempt": "retry_groups_then_next_sl_skill",
+    "exhausted": "retreat_and_restart_quest"
+  },
+  "mystic_code": {
+    "id": 210,
+    "display_name": "決戦用カルデア制服",
+    "region": "JP",
+    "enabled": true,
+    "level": 10,
+    "max_level": 10,
+    "source_sha256": "ce6560440673fad4f36f8e08a97b20b4b5d9e2e0e1c5f262943bbf47d8b857cf",
+    "source_url": "https://api.atlasacademy.io/export/JP/nice_mystic_code.json",
+    "bbc_ref": null,
+    "confirmation_source": "user_2026-10-23_master_screenshot_and_S09_Lv10"
+  },
+  "review_notes": [
+    "本剧本仅含T1。QAB优先、BAA其次，两组每张普通卡均必须实际暴击，且要求唯一Boss Break。",
+    "先核对五张牌；缺卡撤退重开。首轮按图完整技能及一次1↔6换人；先尝试可用组，再依次使用有珠3、藤蔓2作为SL技能。",
+    "重进保留既用技能冷却/效果；不重复常规技能。全部可用组/SL技能耗尽撤退重开，重进和刷新次数不限。",
+    "助战五宝泳装提亚马特、主技能10/10/10、魔性菩萨满破；等级/好友/灵基不限。其他从者及装备由玩家在游戏中设置。",
+    "御主礼装为决战用迦勒底制服Lv.10，Boss由游戏自动锁定；实际血条绑定尚待执行适配。",
+    "T1成功后停止，不释放T2技能；后续仅观察前排是否为提亚马特/有珠/藤蔓。停止范围仍需执行适配支持。",
+    "玩家要求已确认。当前运行接入未完成：本文件可加载编辑/交接，不是已经通过实战验收的自动执行脚本。"
+  ],
+  "support_conditions": {
+    "servant_id": {
+      "mode": "eq",
+      "value": 205400
+    },
+    "class_name": {
+      "mode": "eq",
+      "value": "archer"
+    },
+    "ascension": {
+      "mode": "any",
+      "value": null
+    },
+    "craft_essence_id": {
+      "mode": "eq",
+      "value": 9402100
+    },
+    "mlb": {
+      "mode": "eq",
+      "value": true
+    },
+    "servant_level": {
+      "mode": "any",
+      "value": null
+    },
+    "skill1": {
+      "mode": "eq",
+      "value": 10
+    },
+    "skill2": {
+      "mode": "eq",
+      "value": 10
+    },
+    "skill3": {
+      "mode": "eq",
+      "value": 10
+    },
+    "np_level": {
+      "mode": "eq",
+      "value": 5
+    },
+    "relation": {
+      "mode": "any",
+      "value": null
+    }
+  },
+  "quest_reentry": {
+    "enabled": true,
+    "quest_identity": "春日局的大奥 / 回忆战大奥 / 版本3/6（游戏导航待核对）",
+    "region": "JP",
+    "max_reentries": null,
+    "max_support_refreshes": null,
+    "timeout_ms": 180000
+  },
+  "scenario_review": {
+    "status": "pending",
+    "source": "user_2026-10-23_and_S09",
+    "boss_label": "愛欲の魔王",
+    "boss_screen_target": null,
+    "boss_targeting": {
+      "enemy_count": 1,
+      "selection": "game_auto",
+      "source": "user_2026-10-23_single_boss",
+      "manual_target_selection_required": false
+    },
+    "limits_status": "user_confirmed_unlimited_reentries_and_support_refreshes",
+    "critical_selection": "T1_all_three_required_user_confirmed",
+    "action_target_status": "source_and_local_catalog_checked_runtime_pending",
+    "user_configuration_confirmed": true
+  },
+  "execution_scope": {
+    "first_turn": 1,
+    "last_turn": 1,
+    "on_success": "stop",
+    "after_stop": "observe_front_only_no_T2_actions",
+    "expected_next_front": [
+      "member4",
+      "member2",
+      "member3"
+    ],
+    "adapter_enforcement": "pending"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "host_id": "00000000000000000000000000000000",
+  "token": "LOCAL_ENDPOINT_TOKEN_PLACEHOLDER________________________________",
+  "request_id": "operator-state-example-1",
+  "method": "state",
+  "args": {
+    "task_id": "00000000000000000000000000000000"
+  }
+}

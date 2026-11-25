@@ -1,0 +1,13 @@
+{
+  "max_inputs": 1,
+  "close": 0,
+  "launch": 0,
+  "entries": 0,
+  "retreats": 0,
+  "support_refreshes": 0,
+  "ap": 0,
+  "refills": 0,
+  "quartz": 0,
+  "command_spells": 0,
+  "timeout_ms": 60000
+}

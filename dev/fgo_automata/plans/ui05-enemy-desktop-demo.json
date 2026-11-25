@@ -1,0 +1,169 @@
+{
+  "schema_version": "automata-plan-1",
+  "plan_id": "c65880bbe0d147589096c3c5e1d53a90",
+  "revision": 2,
+  "executable": false,
+  "title": "敌方单选桌面验收",
+  "party": [
+    {
+      "party_member_id": "member1",
+      "display_name": "",
+      "initial_slot": 1
+    },
+    {
+      "party_member_id": "member2",
+      "display_name": "",
+      "initial_slot": 2
+    },
+    {
+      "party_member_id": "member3",
+      "display_name": "",
+      "initial_slot": 3
+    },
+    {
+      "party_member_id": "member4",
+      "display_name": "",
+      "initial_slot": 4
+    },
+    {
+      "party_member_id": "member5",
+      "display_name": "",
+      "initial_slot": 5
+    },
+    {
+      "party_member_id": "member6",
+      "display_name": "",
+      "initial_slot": 6
+    }
+  ],
+  "turns": [
+    {
+      "turn_id": "f1b27025de114e8284c2c251fa9e9e3d",
+      "turn": 1,
+      "wave": 1,
+      "regular_actions": [
+        {
+          "action_id": "b5ba88cd4f064a27bbea5cf6dcc376a6",
+          "kind": "skill",
+          "actor_ref": "member1",
+          "skill": 1,
+          "target_ref": null
+        }
+      ],
+      "groups": [],
+      "sl_actions": [],
+      "result_requirements": {
+        "require_break": true,
+        "break_target": null
+      }
+    },
+    {
+      "turn_id": "a1b8a29879d6412b9742cff8346e1d8e",
+      "turn": 2,
+      "wave": 1,
+      "regular_actions": [],
+      "groups": [],
+      "sl_actions": [],
+      "result_requirements": {
+        "require_break": null,
+        "break_target": null
+      }
+    }
+  ],
+  "inactive_turns": [],
+  "recovery": {
+    "missing_cards": "retreat_and_restart_quest",
+    "unknown_observation": "pause_for_review",
+    "failed_attempt": "retry_groups_then_next_sl_skill",
+    "exhausted": "retreat_and_restart_quest"
+  },
+  "enemy_targets": {
+    "schema_version": "automata-enemy-targets-1",
+    "plan_binding": {
+      "plan_id": "c65880bbe0d147589096c3c5e1d53a90",
+      "revision": 2,
+      "semantic_sha256": "19118257165584bd27101ea461a72f67354bdb0e34d1ecc3be4f8b0ed467ab7d"
+    },
+    "enemies": [
+      {
+        "enemy_id": "foe-50024efea6f0477098ab7a511c154a73",
+        "display_name": "敌方A · 技能目标",
+        "wave": 1,
+        "appearance_id": "initial",
+        "data_ref": null
+      },
+      {
+        "enemy_id": "foe-59e2b8bd8b424b4f8e0925e57ee3ada5",
+        "display_name": "敌方B · 攻击与检查",
+        "wave": 1,
+        "appearance_id": "initial",
+        "data_ref": null
+      }
+    ],
+    "selections": [
+      {
+        "selection_id": "target-4fe7155a4dba4c5088b91092d021ec0d",
+        "turn_id": "f1b27025de114e8284c2c251fa9e9e3d",
+        "wave": 1,
+        "appearance_id": "initial",
+        "purpose": "attack",
+        "enemy_ref": "foe-59e2b8bd8b424b4f8e0925e57ee3ada5",
+        "policy": "explicit",
+        "effect_scope": "focus_only",
+        "interaction": "current_focus",
+        "scope": {
+          "kind": "turn",
+          "action_ref": null,
+          "group_ref": null,
+          "rule_ref": null
+        },
+        "at": {
+          "kind": "turn_start",
+          "action_ref": null
+        }
+      },
+      {
+        "selection_id": "target-1ef39b6b0f8a44a59ad8320b75d2fccb",
+        "turn_id": "f1b27025de114e8284c2c251fa9e9e3d",
+        "wave": 1,
+        "appearance_id": "initial",
+        "purpose": "skill",
+        "enemy_ref": "foe-50024efea6f0477098ab7a511c154a73",
+        "policy": "explicit",
+        "effect_scope": "single",
+        "interaction": "selection_dialog",
+        "scope": {
+          "kind": "skill",
+          "action_ref": "b5ba88cd4f064a27bbea5cf6dcc376a6",
+          "group_ref": null,
+          "rule_ref": null
+        },
+        "at": {
+          "kind": "before_action",
+          "action_ref": "b5ba88cd4f064a27bbea5cf6dcc376a6"
+        }
+      },
+      {
+        "selection_id": "target-01c12ddf4063457b9aa1e18888d2f170",
+        "turn_id": "f1b27025de114e8284c2c251fa9e9e3d",
+        "wave": 1,
+        "appearance_id": "initial",
+        "purpose": "break_check",
+        "enemy_ref": "foe-59e2b8bd8b424b4f8e0925e57ee3ada5",
+        "policy": "explicit",
+        "effect_scope": "single",
+        "interaction": "observe_only",
+        "scope": {
+          "kind": "check",
+          "action_ref": null,
+          "group_ref": null,
+          "rule_ref": null
+        },
+        "at": {
+          "kind": "check",
+          "action_ref": null
+        }
+      }
+    ]
+  }
+}

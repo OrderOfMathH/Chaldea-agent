@@ -1,0 +1,7 @@
+{
+  "module": "team_formation03_v3",
+  "code_sha256": "ca8c355ef004a1520bd094ea7fb91f22de10acf799bd4c7b7c7195d6021cd591",
+  "assets_path": "recognition/team_formation03_v3/manifest.json",
+  "assets_sha256": "011b5a4b8e200ed2be81b7eb253bb48f87665523928011aeae7406fca20321d5",
+  "class": "FormationNavigation03"
+}
