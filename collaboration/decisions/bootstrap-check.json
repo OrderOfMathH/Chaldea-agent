@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-26",
+  "repo": "OrderOfMathH/Chaldea-agent",
+  "visibility": "private",
+  "remote_tips_at_inventory": {
+    "main": "be1d796c792b961f8d558ff21fd71963c35e09a2",
+    "develop": "be1d796c792b961f8d558ff21fd71963c35e09a2",
+    "codex-handoff-v1.0.1": "be1d796c792b961f8d558ff21fd71963c35e09a2"
+  },
+  "package_zip_vs_manifest_vs_git": {
+    "equal_files": 1233,
+    "differences": 0
+  },
+  "experiment_commit": "b36ecdf3bfaeca9c2a063a10e6db5180e7edc353",
+  "historical_worktrees_checked": 7,
+  "historical_worktrees_dirty_at_inventory": 0,
+  "capability_receipt": "S2-08-CAP",
+  "verified_commands": [
+    {
+      "command": "py -3 -B -X utf8 collaboration/test_board.py -v",
+      "tests": 8,
+      "exit": 0,
+      "environment": "temporary filesystem / Git / synthetic decisions"
+    },
+    {
+      "command": "py -3 -B -X utf8 collaboration/board.py check",
+      "exit": 0,
+      "actual_pilot_state": "CHANGES_REQUIRED"
+    }
+  ],
+  "pilot_actual": [
+    "prior Antigravity experiment and proposal r0 located",
+    "independent 00 decision returned on r0 for product changes"
+  ],
+  "not_observed": [
+    "r1 delivery or plan approval",
+    "new P0-01 product candidate",
+    "five-role product merge",
+    "unattended Work/IDE/Codex round trip",
+    "current device frame"
+  ]
+}

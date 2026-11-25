@@ -1,0 +1,60 @@
+{
+  "tasks": [
+    {
+      "id": "P0-01",
+      "base": "b36ecdf3bfaeca9c2a063a10e6db5180e7edc353",
+      "branch": "ticket/T1-E-RESUME",
+      "write_paths": [
+        "dev/codex_bridge/task_service.py",
+        "dev/codex_bridge/current_entry_grant.py",
+        "dev/codex_bridge/task_bootstrap.py",
+        "dev/fgo_automata/execution_entry_continue.py",
+        "dev/fgo_automata/alice_s1_team_handoff.py",
+        "dev/fgo_automata/current_team_entry01.py",
+        "dev/fgo_automata/current_t1_events01.py"
+      ],
+      "events": [
+        {
+          "state": "BACKLOG",
+          "owner": "Coordinator",
+          "evidence": "collaboration/tasks/P0-01.md",
+          "change": "沿用原实验编号，产品接续单独验收。"
+        },
+        {
+          "state": "PLANNING",
+          "owner": "Planner",
+          "evidence": "collaboration/tasks/P0-01.md",
+          "change": "导入已有 Antigravity 技术建议，保留原作者及提交。"
+        },
+        {
+          "state": "PLAN_REVIEW",
+          "owner": "Codex 00",
+          "evidence": "collaboration/plans/P0-01-r0.md",
+          "change": "按原字节审 r0 的产品实施建议，非重复代码审查。"
+        },
+        {
+          "state": "CHANGES_REQUIRED",
+          "owner": "Planner",
+          "evidence": "collaboration/reviews/P0-01-plan-r0.json",
+          "change": "首次退回：权限绑定、同队证据和公开链验证三处须修订。"
+        }
+      ]
+    }
+  ],
+  "bootstrap_receipts": [
+    {
+      "id": "S2-08-CAP",
+      "owner": "原 08 Antigravity 开发协作",
+      "received_by": "Codex 00",
+      "status": "received",
+      "scope": "接口只读盘点",
+      "evidence": "collaboration/CAPABILITIES.md"
+    },
+    {
+      "id": "S2-00-SETUP",
+      "owner": "Codex 00",
+      "scope": "协作机制及试点方案审查",
+      "evidence": "collaboration/decisions/bootstrap-check.json"
+    }
+  ]
+}
