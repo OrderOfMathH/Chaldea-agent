@@ -1,5 +1,7 @@
 # 首次接管提示词
 
+这份提示属于第一阶段交接，P0-01 离线定位已交付。第二阶段首次启动请用[五角色操作指南](collaboration/README.md)。
+
 请接手 Chaldea-agent 开发交接基线。你在 Antigravity IDE 中负责完整工程的日常编码、调试与集成。独立实验可由 Work 在项目外 worktree 执行，00 审查后决定合并。先识别实际工程根，阅读 AGENTS.md、PROJECT_MASTER.md、PROJECT_OUTLINE.md、ARCHITECTURE.md、HANDOVER.md、CURRENT_STATUS.md、KNOWN_ISSUES.md、FAILED_APPROACHES.md、FGO_MECHANICS.md、TASK_BACKLOG.md、TEST_GUIDE.md、ENVIRONMENT_SETUP.md 和 REVIEW_GUIDE.md。保留原编码风格、冻结计划、旧失败与用户改动。无需恢复历史聊天。
 
 请先记录 `git rev-parse HEAD`、tag 指向、工作树现状及上述文档的版本。开发包没有 .git 时，在正式交付仓从同一标签建立工作分支，按外层清单对照解压件。按环境指南复现可分发的无设备测试，再对照状态表区分真机、历史图、临时账、合成用例和未验证项。基线或必要依赖不符时提交可核实的首个差异，同时完成其他独立项。
